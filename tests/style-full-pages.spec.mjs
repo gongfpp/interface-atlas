@@ -86,8 +86,10 @@ for (const locale of locales) for (const slug of STYLE_SLUGS) {
       const button = experience.locator(`[data-scene-width="${width}px"]`);
       await button.click();
       await expect(button).toHaveAttribute('aria-pressed', 'true');
-      await expect.poll(() => frame.locator('body').evaluate(() => innerWidth)).toBe(width);
-      expect((await iframe.boundingBox()).width).toBe(width);
+      await expect.poll(async () => ({
+        viewport: await frame.locator('body').evaluate(() => innerWidth),
+        element: (await iframe.boundingBox())?.width,
+      })).toEqual({ viewport: width, element: width });
       await assertNoOverflow(frame, `${slug} iframe ${width}`);
     }
     await experience.locator('[data-scene-width="100%"] ').click();
