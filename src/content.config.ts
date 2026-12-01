@@ -96,6 +96,7 @@ const baseSchema = z
     category: z.array(z.string()).default([]),
 
     description: bilingualText,
+    seo_title: bilingualText.optional(),
 
     use_when: bilingualList.min(1),
     avoid_when: bilingualList.min(1),
@@ -190,6 +191,7 @@ const baseSchema = z
       .object({
         css: z.array(z.string()).min(1),
         notes: bilingualText,
+        example: z.object({ title: bilingualText, summary: bilingualText, css: z.string().min(1).optional() }).optional(),
       })
       .optional(),
 

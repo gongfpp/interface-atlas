@@ -21,8 +21,12 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "以\"少即是多\"为准则的视觉语言：用大量留白、克制的黑白灰配色与有限字体层级 来凸显内容本身，删除一切装饰性元素，层级完全依靠空间、字重与疏密建立。 安静、克制、内容至上是它的气质。",
-    "en": "A visual language built on \"less is more\": generous whitespace, a restrained monochrome palette and very few type scales let the content speak. All decoration is stripped away; hierarchy is created purely by space, weight and rhythm. Quiet, restrained, content-first."
+    "zh": "看极简风网页如何用留白、字体层级和黑白配色突出主行动。LUMO 整页示例可交互，支持 390px 和 320px 手机预览，可对照首屏、产品规格和选购流程的布局。",
+    "en": "Try a minimalist landing page with a working product demo. Compare desktop and mobile layouts, whitespace, type and the primary action."
+  },
+  "seo_title": {
+    "zh": "极简风网页设计示例与手机布局",
+    "en": "Minimalist Website Design Example and Mobile Layout"
   },
   "use_when": [
     {
@@ -175,6 +179,16 @@
     "notes": {
       "zh": "核心是排版与留白：建立 3 档以内的字号层级与克制的行高；配色收敛到黑 白 灰 外加至多一个强调色；边框只用 1px 发丝线或干脆用留白分隔；按钮以实心黑或 描边两种形态为主，禁用投影与渐变。先删到不能再删，再谈精致。",
       "en": "Typography and whitespace carry the design: at most three type sizes with restrained line-height; a palette of black, white, grey plus at most one accent; separate with 1px hairlines or pure space instead of boxes; buttons are solid black or outlined, no shadows or gradients. Remove everything first, then refine what remains."
+    },
+    "example": {
+      "title": {
+        "zh": "LUMO 极简风落地页示例",
+        "en": "Minimalist landing page example: LUMO"
+      },
+      "summary": {
+        "zh": "桌面首屏让大标题和设备照片分担注意力，黑色主按钮清楚标出下一步。点「立即体验」进入产品系列，再打开选购查看规格和款式。切到 390px 或 320px，照片移到文案下方，检验窄屏是否仍先读到标题和主行动。用于自己的网页时，可以先定主行动和版面顺序，再决定哪些分隔线和装饰可删。",
+        "en": "The desktop hero balances a large headline with a product photograph. The black primary button marks the next step. Follow Explore Lumo into the collection, then open the shop to inspect specs and finishes. At 390px or 320px the photograph moves below the copy. Check whether the headline and primary action still come first, then use the same test on your own layout before trimming decoration."
+      }
     }
   },
   "prompts": {

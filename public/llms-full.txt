@@ -4242,9 +4242,9 @@ dark 与 variants 复用 generic-style-pages.css 已有工作区选择器，不�
 - Type: styles · Aliases: 毛玻璃 · 苹果那种透明玻璃效果 · 玻璃拟态 · 磨砂玻璃 · 玻璃效果 · 半透明模糊背景 · Frosted Glass · Glassmorphism UI
 - Page: /styles/glassmorphism · JSON: /api/concept/styles/glassmorphism.json · MD: /styles/glassmorphism.md
 
-**What / 这是什么:** 用半透明磨砂玻璃质感表示悬浮层级的视觉语言：backdrop-filter 背景模糊 + 低透明度 填充 + 一圈细窄的白色高光描边，让面板像磨砂玻璃片一样透出底下的色彩与图形。 它强调"层"——玻璃之下必须有可透出的丰富背景，否则质感无从谈起。
+**What / 这是什么:** 用 CSS 的 backdrop-filter、半透明填充和细描边做出磨砂玻璃卡片。上手体验 Aurora 的完整页面，再参考实现示例检查不支持模糊时的降级和文字对比度。
 
-**What (en):** A visual language that expresses floating layers as frosted glass: a blurred backdrop (backdrop-filter), a low-opacity fill and a thin white rim of light. Panels literally reveal the vivid background beneath them, so the style is about depth — it only works over rich, colorful content worth revealing.
+**What (en):** Build a glassmorphism CSS card with backdrop-filter. Try the live Aurora example, check contrast, and add a fallback for browsers without blur.
 
 **When to use:** 背景是渐变 照片或彩色内容，需要透出层次；弹层 播放器 系统级悬浮面板，要轻盈不要沉闷；想延续 macOS iOS 的材质语言获得熟悉感
 
@@ -4382,9 +4382,9 @@ dark 与 variants 复用 generic-style-pages.css 已有工作区选择器，不�
 - Type: styles · Aliases: 极简风 · 简约风格 · 性冷淡风 · 大量留白那种设计 · 性冷淡设计 · Minimal · Minimalist Design · Less is more
 - Page: /styles/minimalism · JSON: /api/concept/styles/minimalism.json · MD: /styles/minimalism.md
 
-**What / 这是什么:** 以"少即是多"为准则的视觉语言：用大量留白、克制的黑白灰配色与有限字体层级 来凸显内容本身，删除一切装饰性元素，层级完全依靠空间、字重与疏密建立。 安静、克制、内容至上是它的气质。
+**What / 这是什么:** 看极简风网页如何用留白、字体层级和黑白配色突出主行动。LUMO 整页示例可交互，支持 390px 和 320px 手机预览，可对照首屏、产品规格和选购流程的布局。
 
-**What (en):** A visual language built on "less is more": generous whitespace, a restrained monochrome palette and very few type scales let the content speak. All decoration is stripped away; hierarchy is created purely by space, weight and rhythm. Quiet, restrained, content-first.
+**What (en):** Try a minimalist landing page with a working product demo. Compare desktop and mobile layouts, whitespace, type and the primary action.
 
 **When to use:** 内容为王的产品——阅读、写作、摄影、作品集；想传达专业、克制、高端的品牌气质；元素少而结构清晰的页面（官网首屏、详情页）
 

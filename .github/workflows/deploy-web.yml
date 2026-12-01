@@ -71,6 +71,7 @@ jobs:
         env:
           PUBLIC_SITE_URL: https://gongfpp.github.io
           PUBLIC_BASE_PATH: /interface-atlas-web
+          PUBLIC_CANONICAL_SITE_URL: https://atlas.gongfpp.icu
           # GitHub Pages 无 Functions/KV 后端，关闭查询落库，避免 404
           PUBLIC_LOG_API: 'off'
           PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
@@ -83,6 +84,7 @@ jobs:
         env:
           PUBLIC_SITE_URL: https://atlas.gongfpp.icu
           PUBLIC_BASE_PATH: /
+          PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION }}
           PUBLIC_LOG_API: 'off'
           PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
 
@@ -142,6 +144,7 @@ jobs:
         env:
           PUBLIC_SITE_URL: https://interface-atlas-9po.pages.dev
           PUBLIC_BASE_PATH: /
+          PUBLIC_CANONICAL_SITE_URL: https://atlas.gongfpp.icu
           PUBLIC_LOG_API: 'off'
           PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
       - name: Deploy Cloudflare Pages

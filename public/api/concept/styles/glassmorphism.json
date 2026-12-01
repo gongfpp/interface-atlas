@@ -21,8 +21,12 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "用半透明磨砂玻璃质感表示悬浮层级的视觉语言：backdrop-filter 背景模糊 + 低透明度 填充 + 一圈细窄的白色高光描边，让面板像磨砂玻璃片一样透出底下的色彩与图形。 它强调\"层\"——玻璃之下必须有可透出的丰富背景，否则质感无从谈起。",
-    "en": "A visual language that expresses floating layers as frosted glass: a blurred backdrop (backdrop-filter), a low-opacity fill and a thin white rim of light. Panels literally reveal the vivid background beneath them, so the style is about depth — it only works over rich, colorful content worth revealing."
+    "zh": "用 CSS 的 backdrop-filter、半透明填充和细描边做出磨砂玻璃卡片。上手体验 Aurora 的完整页面，再参考实现示例检查不支持模糊时的降级和文字对比度。",
+    "en": "Build a glassmorphism CSS card with backdrop-filter. Try the live Aurora example, check contrast, and add a fallback for browsers without blur."
+  },
+  "seo_title": {
+    "zh": "玻璃拟态 CSS 卡片示例与整页演示",
+    "en": "Glassmorphism CSS Example: Glass Card and Live Page"
   },
   "use_when": [
     {
@@ -170,6 +174,17 @@
     "notes": {
       "zh": "玻璃三要素：半透明填充（白色 10%～40% 透明度）、backdrop-filter blur(8~24px)、 顶部 1px 半透明白描边制造玻璃厚度。深色底上玻璃效果最典型，可再叠一层顶部 内发光。务必用 @supports 为不支持 backdrop-filter 的环境准备降级（提高填充 不透明度）。文字对比度要按模糊后的实际背景校验。",
       "en": "Three ingredients: a translucent fill (white at 10–40% opacity), backdrop-filter blur(8–24px), and a 1px translucent white top rim that sells the glass thickness. It shines on dark backgrounds — add an inner top glow. Always gate with @supports and fall back to a more opaque fill where backdrop-filter is unsupported. Verify text contrast against the blurred result, not the raw backdrop."
+    },
+    "example": {
+      "title": {
+        "zh": "玻璃拟态卡片的 CSS 示例",
+        "en": "Glassmorphism CSS card example"
+      },
+      "summary": {
+        "zh": "把 glass-card 类放在覆盖渐变或图片背景的卡片上。默认用实色保证文字可读，浏览器支持 backdrop-filter 时才降低填充不透明度并模糊卡片后方。Aurora 的演示把磨砂用在悬浮面板上，可以切到深色和手机视口对照文字与背景。",
+        "en": "Add the glass-card class to a panel over a gradient or image. Start with a solid fill so the text stays legible, then make it translucent and blur the backdrop where the browser supports it. In Aurora, try the dark mode and phone view to see how the foreground reads against the frosted panels."
+      },
+      "css": ".glass-card {\n  padding: 1.25rem;\n  border: 1px solid rgb(255 255 255 / 0.35);\n  border-radius: 1rem;\n  color: #f8fafc;\n  background: #172036;\n}\n\n@supports (backdrop-filter: blur(1px)) {\n  .glass-card {\n    background: rgb(23 32 54 / 0.66);\n    backdrop-filter: blur(16px);\n  }\n}"
     }
   },
   "prompts": {

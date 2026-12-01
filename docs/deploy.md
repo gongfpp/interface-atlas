@@ -16,6 +16,8 @@
 
 验收运行在 Playwright 官方镜像 `mcr.microsoft.com/playwright:v1.63.0-noble` 中，镜像已包含对应浏览器及系统依赖，不再现场通过 Ubuntu 软件源安装。升级锁文件中的 `@playwright/test` 时，必须同步更新镜像版本与工作流中的版本检查；版本不匹配会直接阻断验收。完整浏览器测试不变。
 
+发布失败后先定位失败的用例和断言，做针对性复验后再触发完整发布。交付以目标公网 URL 的实际结果为准，记录源码提交、Actions 回执和线上验收，分别标明各步状态。涉及动画的用例应等待目标状态，再检查真实视口和元素尺寸。
+
 ### 预览部署（feature 分支）
 
 `deploy-preview.yml` 手动触发并选择 feature 分支时，把该分支构建到公开仓库的子目录 `/interface-atlas-web/preview/<branch>/`：
@@ -26,7 +28,8 @@
 - 跨仓库推送用 SSH Deploy Key：公开仓库 Settings → Deploy keys 加一把可写 key（title `interface-atlas-deploy`）；私钥存源仓库 Secret `WEB_DEPLOY_KEY`。
 - 构建命令 `npm run build:fast`（复用已提交的关键词搜索索引，无需在 CI 生成），并注入：
   - `PUBLIC_SITE_URL=https://gongfpp.github.io`
-  - `PUBLIC_BASE_PATH=/interface-atlas-web`（所有站内链接/资源/robots/sitemap/canonical 都会带此前缀）
+  - `PUBLIC_BASE_PATH=/interface-atlas-web`（站内链接与资源带此前缀）
+  - `PUBLIC_CANONICAL_SITE_URL=https://atlas.gongfpp.icu`（镜像页面的 canonical 和 hreflang 指向正式域名）
   - `PUBLIC_LOG_API=off`（GitHub Pages 无 Functions/KV，关闭查询落库，避免 404）
 - 公开仓库 Pages 设置：Source = **Deploy from a branch** → `main` / `/`（legacy），不需要 workflow；构建产物根带 `.nojekyll`（禁用 Jekyll，保留 Astro 的 `/_astro/`）。
 - 手动触发：源仓库 Actions → **Deploy site to interface-atlas-web** → Run workflow。
@@ -48,6 +51,8 @@
 - Root directory：`_edgeone`；Output directory：`./`；框架 Other；安装与构建命令留空。
 - 源仓库发布工作流分别构建 GitHub 子路径版与腾讯云根路径版，后者保存在成品仓库 `_edgeone/`，不是手工修改成品。腾讯云沿用现有 Git 自动发布。
 - 根路径构建使用 `PUBLIC_SITE_URL=https://atlas.gongfpp.icu`、`PUBLIC_BASE_PATH=/`、`PUBLIC_LOG_API=off`；canonical、API 链接和 sitemap 跟随正式域名。
+- `PUBLIC_GOOGLE_SITE_VERIFICATION` 由源码仓库同名 GitHub Actions Variable 提供，验证标签仅输出到 EdgeOne 正式域根首页。
+- 只有正式域提供 sitemap，独立视口和风格演示等 `noindex` 路由不在其中。镜像仍可访问及被抓取，便于搜索引擎读取 canonical，并将同语言的重复页面合并到正式域。
 - `_edgeone/_astro` 与 GitHub 根目录 `_astro` 分别保留旧 hash 资源，以兼容 HTML 缓存。
 - 不能把成品仓库根目录直接挂到此域名，否则 HTML 会请求 `/interface-atlas-web/_astro/...` 并返回 404。
 
@@ -59,7 +64,7 @@
 
 - 在源仓库配置 GitHub Secret `CLOUDFLARE_API_TOKEN`（需本账号 Pages 编辑权限），以及 Variable `CLOUDFLARE_ACCOUNT_ID`。凭据值不入库。
 - `deploy-cloudflare` 在完整检查通过后使用 Node 22、`npm ci`、`npm run build`，然后用固定版本 Wrangler 上传 `dist/`。
-- 构建设置 `PUBLIC_BASE_PATH=/`、`PUBLIC_SITE_URL=https://interface-atlas-9po.pages.dev`、`PUBLIC_LOG_API=off`。
+- 构建设置 `PUBLIC_BASE_PATH=/`、`PUBLIC_SITE_URL=https://interface-atlas-9po.pages.dev`、`PUBLIC_LOG_API=off`，并使用 `PUBLIC_CANONICAL_SITE_URL=https://atlas.gongfpp.icu`。
 - 从 `dist/` 内执行上传，仅部署静态成品，不自动启用源码目录中的 Functions 或 KV。三站沿用同一份自建 Umami 配置和可选 Web Analytics 构建变量。
 
 ### 可选 KV 后端（当前镜像未启用）

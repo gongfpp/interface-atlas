@@ -5,7 +5,7 @@ import '@/styles/page-motion.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import SearchDialog from '@/islands/SearchDialog';
-import { type Locale, localePath, withBase } from '@/lib/i18n';
+import { type Locale, localePath, stripBase, withBase } from '@/lib/i18n';
 import { analyticsIdentityScript } from '@/lib/analytics-identity';
 import { analyticsScriptConfig } from '@/lib/analytics-config';
 
@@ -22,7 +22,17 @@ interface Props {
 }
 
 const { title, description, locale, enPath, autoOpenSearch = false, stickyHeader = true } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonicalSite = import.meta.env.PUBLIC_CANONICAL_SITE_URL;
+const searchUrl = (path: string) => new URL(canonicalSite ? stripBase(path) : path, canonicalSite || Astro.site);
+const canonical = searchUrl(Astro.url.pathname);
+const alternates = enPath && {
+  zh: searchUrl(`${localePath(enPath, 'zh').replace(/\/+$/, '')}/`),
+  en: searchUrl(`${localePath(enPath, 'en').replace(/\/+$/, '')}/`),
+};
+const googleSiteVerification = import.meta.env.PUBLIC_PREVIEW !== 'true' &&
+  Astro.site?.origin === 'https://atlas.gongfpp.icu' && Astro.url.pathname === '/'
+  ? import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION
+  : undefined;
 const analyticsConfig = analyticsScriptConfig({
   origin: Astro.site?.origin || Astro.url.origin,
 });
@@ -45,10 +55,11 @@ const themeScript = `
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
     {import.meta.env.PUBLIC_PREVIEW === 'true' && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    {enPath && <link rel="alternate" hreflang="zh" href={new URL(localePath(enPath, 'zh'), Astro.site)} />}
-    {enPath && <link rel="alternate" hreflang="en" href={new URL(localePath(enPath, 'en'), Astro.site)} />}
+    {alternates && <link rel="alternate" hreflang="zh" href={alternates.zh} />}
+    {alternates && <link rel="alternate" hreflang="en" href={alternates.en} />}
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <script is:inline set:html={themeScript} />
     <script is:inline>

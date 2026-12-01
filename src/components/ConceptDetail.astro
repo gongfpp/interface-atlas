@@ -45,10 +45,11 @@ const references = (await getCollection('gallery')).filter(g => g.data.status ==
 const unifiedLab = Boolean(d.demo && !styleSpec && concept.conceptType !== 'motion');
 const sectionTitle = 'mb-4 font-serif text-xl font-semibold';
 const card = 'rounded-xl border border-line bg-raised p-5';
+const defaultTitle = `${d.name[locale]}（${d.name[otherLocale]}）· ${TYPE_LABELS[concept.conceptType][locale]}`;
 ---
 
 <BaseLayout
-  title={`${d.name[locale]}（${d.name[otherLocale]}）· ${TYPE_LABELS[concept.conceptType][locale]} · 界面图谱`}
+  title={d.seo_title ? `${d.seo_title[locale]} · ${locale === 'zh' ? '界面图谱' : 'Interface Atlas'}` : `${defaultTitle} · 界面图谱`}
   description={d.description[locale].slice(0, 150)}
   locale={locale}
   enPath={`/${concept.conceptType}/${concept.id}`}
@@ -235,6 +236,16 @@ const card = 'rounded-xl border border-line bg-raised p-5';
           </div>
           <p class="text-sm leading-relaxed text-ink-2">{d.implementation.notes[locale]}</p>
         </div>
+        {d.implementation.example && (
+          <div class={`${card} mt-4 min-w-0`}>
+            <h3 class="mb-2 font-semibold">{d.implementation.example.title[locale]}</h3>
+            <p class="max-w-3xl text-sm leading-relaxed text-ink-2">{d.implementation.example.summary[locale]}</p>
+            {d.implementation.example.css && (
+              <pre tabindex="0" class="mt-4 max-w-full overflow-x-auto rounded bg-code-bg p-4 text-xs leading-relaxed"><code>{d.implementation.example.css}</code></pre>
+            )}
+            {d.demo && <a class="mt-4 inline-block text-sm text-accent underline" href="#playground">{locale === 'zh' ? '体验上面的整页示例' : 'Try the interactive page example'}</a>}
+          </div>
+        )}
       </section>
     )}
 
