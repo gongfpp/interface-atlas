@@ -450,7 +450,10 @@ async function referenceFlow(root, slug, locale) {
   } else throw new Error(`遗漏参考语义流：${slug}`);
 
   if (slug !== 'retro-web') {
-    await sceneAction(root, 'nav-1').click();
+    const nav = sceneAction(root, 'nav-1');
+    // Return to the header before clicking so the browser finishes scrolling the control into view first.
+    await nav.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await nav.click();
     const section = root.locator('#scene-section-1');
     await expect(section).toBeFocused();
     // Focus is set immediately. Wait for the smooth scroll before Playwright scrolls the footer into view.
