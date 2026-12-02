@@ -23,7 +23,7 @@ const nav = slug === 'swiss-style' ? ['WORK', 'STUDIO', 'APPROACH', 'CONTACT']
 ---
 
 <!-- 同一页面用于静态封面与独立交互视口；只在交互视口启用语义控件。 -->
-<div class:list={['reference-scene', `scene-${slug}`]} data-style-scene={slug} data-scene-locale={locale} data-scene-interactive={interactive ? 'true' : undefined}>
+<div class:list={['reference-scene', `scene-${slug}`]} data-style-scene={slug} data-scene-locale={locale} data-scene-interactive={interactive ? 'true' : undefined} tabindex={interactive ? -1 : undefined}>
   <div class="scene-browser" aria-hidden="true">
     <i></i><i></i><i></i><span class="browser-arrows">‹　›</span>
     <span class="browser-address">{brand.toLowerCase().replaceAll(' ', '')} / {l('设计样张','design study')}</span><span>⋮</span>

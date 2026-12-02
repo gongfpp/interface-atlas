@@ -451,9 +451,20 @@ async function referenceFlow(root, slug, locale) {
 
   if (slug !== 'retro-web') {
     await sceneAction(root, 'nav-1').click();
-    await expect(root.locator('#scene-section-1')).toBeFocused();
+    const section = root.locator('#scene-section-1');
+    await expect(section).toBeFocused();
+    // Focus is set immediately. Wait for the smooth scroll before Playwright scrolls the footer into view.
+    await expect.poll(() => section.evaluate(element => {
+      const documentRoot = document.documentElement;
+      const margin = Number.parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+      const padding = Number.parseFloat(getComputedStyle(documentRoot).scrollPaddingTop) || 0;
+      const top = scrollY + element.getBoundingClientRect().top - margin - padding;
+      const target = Math.max(0, Math.min(top, documentRoot.scrollHeight - documentRoot.clientHeight));
+      return Math.abs(scrollY - target);
+    })).toBeLessThan(2);
   }
   await sceneAction(root, 'home').click();
+  await expect(root).toBeFocused();
   await expect.poll(() => root.evaluate(() => scrollY)).toBe(0);
 }
 

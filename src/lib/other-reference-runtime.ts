@@ -145,7 +145,12 @@ export function initOtherReference(root: HTMLElement) {
   root.addEventListener('click',event=>{
     const target=(event.target as HTMLElement).closest<HTMLElement>('[data-scene-action]'); if(!target||!root.contains(target))return;
     const action=target.dataset.sceneAction!;
-    if(action==='home'){close();window.scrollTo({top:0});}
+    if(action==='home') {
+      opener = null;
+      close();
+      root.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
     else if(action.startsWith('nav-')||action==='primary')section(action==='primary'?0:Number(action.slice(4)));
     else if(action==='lumo-shop'){product=0;showProduct(target);}
     else if(action==='lumo-next'||action==='lumo-previous'){
