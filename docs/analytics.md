@@ -7,7 +7,7 @@
 | 问题 | 事件与查看方式 |
 | --- | --- |
 | 首页最常点到哪个页面？ | `home-navigation` → `destination`，按次数排序；`region` / `source` 区分首屏、风格、任务、搜索和随机探索入口。统计的是跳转意图，`new_tab` 标识新标签页。 |
-| 实际从哪一页来？ | `page-arrival` → `from`；配合 Umami 自动 pageview 和 Journey。直接访问或浏览器隐藏来源时 `from` 为空。 |
+| 实际从哪一页来？ | `page-arrival` → `from`；配合 PVUV 自动 pageview。直接访问或浏览器隐藏来源时 `from` 为空。 |
 | 最常离开哪个页面？ | `page-leave` → `page`；它表示离开当前文档，包含站内跳转、站外跳转、后退、刷新和关闭。离站/会话结束应结合 Journey 最后页面分析。 |
 | 读了多久、是否挂后台？ | `page-leave` → `elapsed_ms` 为打开总时长，`visible_ms` 为前台可见时长，`active_ms` 为近 30 秒有输入/点击/滚动的活跃时长，单位均为毫秒。活跃时间是近似值，静止阅读超过 30 秒仍计入可见时间。 |
 | 阅读到了哪里？ | `scroll-depth` → `depth` 为 25/50/75/100 里程碑；`section-view` → `region` 为进入视口中部的内容区块；离开事件的 `max_scroll` 为正文底部最高可见百分比。 |
