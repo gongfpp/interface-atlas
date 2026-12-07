@@ -69,7 +69,7 @@ export const analyticsIdentityScript = `(${installAnalyticsIdentity.toString()})
 
 export function analyticsVisitor() {
   if (!analyticsUpgradeEnabled()) return;
-  if (!window.umami && !document.querySelector('script[data-website-id]')) return;
+  if (!(window as Window & { pvuv?: unknown }).pvuv && !document.querySelector('script[data-site]')) return;
   if (!window.iaAnalyticsVisitor) installAnalyticsIdentity();
   return window.iaAnalyticsVisitor?.();
 }
