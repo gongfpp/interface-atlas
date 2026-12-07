@@ -15,7 +15,7 @@ const fixture='https://stats.gongfpp.icu/_qa/analytics-20261027/fixture/';
 async function setup(page,{late=false,gpc=false}={}){
  await page.addInitScript(({late,gpc})=>{
   Object.defineProperty(navigator,'globalPrivacyControl',{configurable:true,value:gpc});
-  window.__events=[];window.__install=()=>{window.umami={track(name,data){window.__events.push({name,data});return Promise.resolve();}};window.dispatchEvent(new Event('ia:analytics-ready'));};
+  window.__events=[];window.__install=()=>{window.pvuv=(cmd,name,data)=>{if(cmd==='event')window.__events.push({name,data});return Promise.resolve();};window.pvuv.track=(name,data)=>{window.__events.push({name,data});return Promise.resolve();};window.dispatchEvent(new Event('ia:analytics-ready'));};
   if(!late)window.__install();
  },{late,gpc});
  await page.route('**/*',async route=>{
@@ -26,7 +26,7 @@ async function setup(page,{late=false,gpc=false}={}){
   else if(url.pathname==='/identity.js')body=compile('src/lib/analytics-identity.ts');
   else if(url.pathname==='/analytics.js')body=compile('src/lib/analytics.ts');
   else if(url.pathname==='/i18n.js')body="export const stripBase=p=>p;export const withBase=p=>p;";
-  else {type='text/html';body=`<!doctype html><html lang="zh-CN" data-analytics-qa="true"><head><script>${identityScript}</script><script>${privacyScript}</script><script data-website-id="synthetic-fixture"></script></head><body><main><section data-track-region="fixture"><button data-track-label="test">test</button><input value="private-content-not-collected"></section></main><script type="module">import * as tracking from '/track.js';import {startAnalytics} from '/analytics.js';window.__tracking=tracking;window.__stop=startAnalytics();window.__ready=true;</script></body></html>`;}
+  else {type='text/html';body=`<!doctype html><html lang="zh-CN" data-analytics-qa="true"><head><script>${identityScript}</script><script>${privacyScript}</script><script data-site="synthetic-fixture"></script></head><body><main><section data-track-region="fixture"><button data-track-label="test">test</button><input value="private-content-not-collected"></section></main><script type="module">import * as tracking from '/track.js';import {startAnalytics} from '/analytics.js';window.__tracking=tracking;window.__stop=startAnalytics();window.__ready=true;</script></body></html>`;}
   await route.fulfill({status:200,contentType:type,body});
  });
  await page.goto(fixture);await page.waitForFunction(()=>window.__ready);
@@ -96,7 +96,7 @@ test('DNT 与自主排除同样过滤自动及自定义事件，服务故障不�
  await page.evaluate(()=>{Object.defineProperty(window,'doNotTrack',{configurable:true,value:undefined});localStorage.setItem('umami.disabled','1');window.__tracking.track('blocked');});
  expect((await events(page)).length).toBe(before);
  expect(await page.evaluate(()=>window.iaAnalyticsBeforeSend('event',{}))).toBeNull();
- await page.evaluate(()=>{localStorage.removeItem('umami.disabled');window.umami.track=()=>Promise.reject(Error('synthetic offline'));window.__tracking.track('synthetic');});
+ await page.evaluate(()=>{localStorage.removeItem('umami.disabled');window.pvuv=()=>Promise.reject(Error('synthetic offline'));window.__tracking.track('synthetic');});
  await page.locator('button').click();
 });
 
