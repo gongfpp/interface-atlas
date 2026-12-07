@@ -1,0 +1,320 @@
+{
+  "id": "retro-futurism",
+  "type": "styles",
+  "status": "published",
+  "name": {
+    "zh": "复古未来主义",
+    "en": "Retro-Futurism"
+  },
+  "aliases": [
+    "复古未来主义",
+    "复古未来风",
+    "太空时代风",
+    "原子时代设计",
+    "七八十年代科幻风",
+    "落日灰壳那种怀旧科技",
+    "Atompunk",
+    "Raygun Gothic"
+  ],
+  "category": [
+    "Style",
+    "Visual Language"
+  ],
+  "description": {
+    "zh": "\"过去的人想象中的未来\"的视觉语言：奶油橙棕的暖色底、粗圆角机身、轨道线 与星球贴纸、像素化屏幕与 CRT 荧光，乐观却已过时的科技感。它把登机舱 仪表盘、老式家电与太空竞赛海报揉成一种温暖的怀旧未来。",
+    "en": "The future as imagined by the past: cream-orange-brown warm palettes, chunky rounded casings, orbit lines and planet decals, pixel screens and CRT phosphor — optimistic tech that has aged. Space-age dashboards, vintage appliances and space-race posters fold into one warm nostalgic future."
+  },
+  "use_when": [
+    {
+      "zh": "游戏 音乐 与怀旧科技主题的品牌叙事",
+      "en": "Games, music and nostalgia-tech brand storytelling"
+    },
+    {
+      "zh": "需要温暖乐观的未来感，拒绝冰冷的赛博叙事",
+      "en": "Futures that feel warm and optimistic instead of cold-cyber"
+    },
+    {
+      "zh": "概念产品 活动页，\"过去的明天\"是故事本身",
+      "en": "Concept pages where \"yesterday's tomorrow\" is the story"
+    }
+  ],
+  "avoid_when": [
+    {
+      "zh": "现代工具型产品，旧机身隐喻降低效率感知",
+      "en": "Modern productivity tools — vintage casing metaphors hurt perceived efficiency"
+    },
+    {
+      "zh": "极简高端品牌，复古装饰稀释品牌信号",
+      "en": "Minimal premium brands where retro garnish dilutes the signal"
+    },
+    {
+      "zh": "需要无障碍大对比的场景，暖色低对比组合常见",
+      "en": "Accessibility-critical contexts — warm palettes often run low contrast"
+    }
+  ],
+  "tags": [
+    "retro-futurism",
+    "space-age",
+    "nostalgia",
+    "optimism",
+    "vintage-tech"
+  ],
+  "variants": [
+    {
+      "id": "atompunk",
+      "name": {
+        "zh": "原子时代",
+        "en": "Atompunk"
+      },
+      "note": {
+        "zh": "五六十年代太空竞赛，轨道线与火箭",
+        "en": "50s–60s space race — orbit lines and rockets"
+      }
+    },
+    {
+      "id": "cassette",
+      "name": {
+        "zh": "卡带未来",
+        "en": "Cassette Futurism"
+      },
+      "note": {
+        "zh": "七八十年代 CRT 与米色机身仪表盘",
+        "en": "70s–80s CRTs on beige dashboard casings"
+      }
+    },
+    {
+      "id": "synth",
+      "name": {
+        "zh": "合成器落日",
+        "en": "Synth Sunset"
+      },
+      "note": {
+        "zh": "落日条纹网格地平线，与 Y2K 相邻",
+        "en": "Sunset stripes over grid horizons — adjacent to Y2K"
+      }
+    }
+  ],
+  "applicable_components": [
+    "button",
+    "card",
+    "progress-bar",
+    "input"
+  ],
+  "related": [
+    {
+      "id": "y2k",
+      "relation": "similar_to"
+    },
+    {
+      "id": "cyberpunk",
+      "relation": "similar_to"
+    },
+    {
+      "id": "aurora",
+      "relation": "similar_to"
+    },
+    {
+      "id": "glassmorphism",
+      "relation": "similar_to"
+    },
+    {
+      "id": "card",
+      "relation": "affects"
+    }
+  ],
+  "demo": {
+    "component": "retro-futurism",
+    "modes": [
+      "default",
+      "dark",
+      "variants"
+    ]
+  },
+  "playground": {
+    "task": {
+      "zh": "播放电台由用户手势启动 WebAudio 合成单音；可播放/暂停、选择三曲、调节音量。电台、巡演、磁带、REC 有对应内容，明确本地合成并非真实广播或录音上传。",
+      "en": "Play the radio starts a WebAudio synthesized tone after a user gesture. Play/pause, choose among three tracks and adjust volume. Radio, Tour, Tapes and REC reveal content; disclose local synthesis, not live broadcasting or recording uploads."
+    },
+    "checks": [
+      {
+        "zh": "逐一操作 SYNTH-84 原导航和主 CTA，检查对应内容与返回路径，不只是点击提示。",
+        "en": "Use SYNTH-84’s original navigation and primary CTAs; inspect content and return paths, not just click notices."
+      },
+      {
+        "zh": "完成上述 SYNTH-84 操作后修改输入或撤销，检查结果与状态同步。",
+        "en": "Complete the SYNTH-84 task, then change inputs or undo and inspect the matching result/state."
+      },
+      {
+        "zh": "用键盘和 390px / 320px 检查重排、焦点、校验；区分工具栏重载和内部清空，核对刷新后状态复位。",
+        "en": "Check reflow, focus and validation with keyboard and 390px / 320px viewports; distinguish toolbar reload from in-page clearing and inspect reset-on-reload boundaries."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Wikipedia — Retrofuturism",
+      "url": "https://en.wikipedia.org/wiki/Retrofuturism"
+    },
+    {
+      "name": "Wikipedia — Cassette futurism",
+      "url": "https://en.wikipedia.org/wiki/Cassette_futurism"
+    }
+  ],
+  "implementation": {
+    "css": [
+      "background: linear-gradient(#F5E6C8, #E8B87A)",
+      "border-radius: 24px",
+      "box-shadow: inset",
+      "repeating-linear-gradient",
+      "font-family: monospace"
+    ],
+    "notes": {
+      "zh": "色板锁在暖调：奶油 #F2E4C2 杏橙 #E8965A 陶土棕 #8A4B2E 配一点湖蓝 #3D7A99 点缀；机身感来自大圆角（20px+）+ 双重内阴影（上亮下暗）模拟 塑料厚度；轨道线用细椭圆边框，网格地平线用 repeating-linear-gradient； 文字可混用宽体几何无衬线与等宽屏显字。深色模式转为 CRT：暖黑底加荧光 琥珀或青色屏显字。",
+      "en": "Lock the palette to warm tones: cream #F2E4C2, apricot #E8965A, terracotta #8A4B2E with a dash of lake blue #3D7A99. Casing comes from big radii (20px+) plus a double inset shadow (lit top, dark bottom) faking plastic thickness; orbit lines are thin ellipse borders; grid horizons use repeating-linear-gradient. Mix wide geometric sans with mono screen type. Dark mode goes CRT — warm black with phosphor amber or cyan type."
+    }
+  },
+  "prompts": {
+    "basic": {
+      "zh": "用复古未来主义（Retro-Futurism）设计界面：奶油橙棕暖色底、粗圆角机身感 卡片、轨道线与像素屏幕点缀，呈现\"过去想象的未来\"。",
+      "en": "\"Design an interface in Retro-Futurism style: cream-orange-brown warm ground, chunky rounded casing cards, orbit lines and pixel-screen accents — the future as imagined by the past.\""
+    },
+    "design": {
+      "zh": "复古未来设计规范：底色奶油 #F2E4C2 到杏橙 #E8965A 渐变；卡片大圆角 24px，上缘亮 内下缘暗的双重内阴影模拟塑料机身；按钮为胶囊形 或方形 大按钮，配湖蓝 #3D7A99 点缀；轨道线用 1px 椭圆，网格地平线用横向 repeating-linear-gradient；标题宽体几何无衬线，数据用等宽屏显字； 深色模式为 CRT 暖黑底 + 荧光琥珀字。",
+      "en": "\"Retro-futurism spec: cream #F2E4C2 to apricot #E8965A gradient ground; cards at 24px radii with a double inset shadow (lit top edge, dark bottom) for plastic casing; pill or chunky square buttons with lake blue #3D7A99 accents; 1px ellipse orbit lines and a repeating-linear-gradient grid horizon; wide geometric sans headings, mono screen numerals. Dark mode: CRT warm black with phosphor amber.\""
+    },
+    "implementation": {
+      "zh": "以 /styles/retro-futurism/ 为整页入口。标题表达：TOMORROW / 1984；页面气质：过去的想象，正在成为新的界面。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"title title title\" \"art art art\" \"prompt variants controls\" \"notes notes notes\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 原子时代、卡带未来、合成器落日，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 240ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。",
+      "en": "Build the full /en/styles/retro-futurism/ page. Display direction: TOMORROW / 1984; Yesterday imagined tomorrow.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"title title title\" \"art art art\" \"prompt variants controls\" \"notes notes notes\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Atompunk, Cassette Futurism, Synth Sunset. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 240ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page."
+    },
+    "agent": {
+      "zh": "以 /styles/retro-futurism/ 为整页入口。标题表达：TOMORROW / 1984；页面气质：过去的想象，正在成为新的界面。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"title title title\" \"art art art\" \"prompt variants controls\" \"notes notes notes\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 原子时代、卡带未来、合成器落日，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 240ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。\n\n先核对设计稿的构图、比例、字体、素材、组件和交互，再修改代码。不要把生成图当成可点击网页或实机截图；素材不含伪按钮与伪文字。验证首页始终可见可点、弹层历史、编辑保留、复制失败、键盘、移动端溢出与减少动态效果。使用 tests/atlas-pages.spec.mjs 保存真实浏览器截图与操作结果，报告未达成项。",
+      "en": "Build the full /en/styles/retro-futurism/ page. Display direction: TOMORROW / 1984; Yesterday imagined tomorrow.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"title title title\" \"art art art\" \"prompt variants controls\" \"notes notes notes\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Atompunk, Cassette Futurism, Synth Sunset. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 240ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page.\n\nCompare composition, proportions, typography, artwork and interactions before changing code. Never treat a generated image as a functional page or runtime screenshot. Verify Home visibility, dialog history, preserved edits, clipboard failure, keyboard, narrow layouts and reduced motion. Capture actual screenshots and outcomes with tests/atlas-pages.spec.mjs and report remaining gaps."
+    }
+  },
+  "style_spec": {
+    "typography": {
+      "zh": "等宽铬金标题，全大写",
+      "en": "Mono chrome caps display"
+    },
+    "color": {
+      "zh": "深紫渐变 #140A33→#7A1F63 × 粉 #FF71CE",
+      "en": "Deep purple gradient to #7A1F63 with pink #FF71CE"
+    },
+    "border": {
+      "zh": "1px 霓虹粉描边",
+      "en": "1px neon pink outlines"
+    },
+    "shadow": {
+      "zh": "霓虹光晕",
+      "en": "Neon glow"
+    },
+    "spacing": {
+      "zh": "网格地平线式构图",
+      "en": "Horizon-grid composition"
+    },
+    "motion": {
+      "zh": "200–300ms 的霓虹渐亮与扫描线位移，尊重 prefers-reduced-motion",
+      "en": "200–300ms neon warm-up and scanline drift; honour prefers-reduced-motion"
+    },
+    "states": {
+      "zh": "hover 增强铬金与粉光晕；focus 用粉色可见亮环；active 压低亮度；disabled 去光降饱和；error 用洋红霓虹",
+      "en": "Hover brightens the chrome and pink glow; focus shows a visible pink ring; active lowers brightness; disabled loses glow and saturation; error uses magenta neon"
+    }
+  },
+  "preview": {
+    "order": 16,
+    "keywords": {
+      "en": "SYNTH 84",
+      "zh": "霓虹渐变 · 复古日落"
+    },
+    "url": "https://synthwave84.fm",
+    "scene": "generic",
+    "brand": "SYNTH-84",
+    "nav": [
+      {
+        "zh": "电台",
+        "en": "Radio"
+      },
+      {
+        "zh": "巡演",
+        "en": "Tour"
+      },
+      {
+        "zh": "磁带",
+        "en": "Tapes"
+      }
+    ],
+    "navExt": [
+      {
+        "zh": "REC ●",
+        "en": "REC ●"
+      }
+    ],
+    "heroTitle": {
+      "zh": "DRIVE INTO",
+      "en": "DRIVE INTO"
+    },
+    "heroTitle2": {
+      "zh": "THE SUNSET",
+      "en": "THE SUNSET"
+    },
+    "heroSub": {
+      "zh": "回到 1984 年想象的未来。",
+      "en": "Return to the future imagined in 1984."
+    },
+    "cta": {
+      "zh": "播放电台",
+      "en": "Play the radio"
+    },
+    "heroCaption": {
+      "zh": "合成器 · 网格地平线 · 铬金标题",
+      "en": "Synths · Grid horizons · Chrome type"
+    },
+    "features": [
+      {
+        "t": {
+          "zh": "日落渐变",
+          "en": "Sunset gradient"
+        },
+        "s": {
+          "zh": "粉紫橙三段",
+          "en": "Pink, purple and orange"
+        }
+      },
+      {
+        "t": {
+          "zh": "透视网格",
+          "en": "Perspective grid"
+        },
+        "s": {
+          "zh": "无尽公路感",
+          "en": "An endless road ahead"
+        }
+      },
+      {
+        "t": {
+          "zh": "铬金字",
+          "en": "Chrome type"
+        },
+        "s": {
+          "zh": "金属反光标题",
+          "en": "Reflective metallic headlines"
+        }
+      }
+    ],
+    "panel": "chart",
+    "tokens": {
+      "bg": "linear-gradient(180deg,#140A33 0%,#3D1170 62%,#7A1F63 100%)",
+      "fg": "#FFE8F6",
+      "sub": "#DEC6DF",
+      "accent": "#FF71CE",
+      "accentFg": "#2A0A2E",
+      "card": "rgba(255,113,206,.12)",
+      "cardBorder": "rgba(255,113,206,.45)",
+      "radius": "6px",
+      "font": "'SF Mono', Menlo, monospace",
+      "upper": true,
+      "heroSize": "22px"
+    }
+  }
+}

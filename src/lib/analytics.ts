@@ -41,7 +41,7 @@ function targetProps(element: Element): TrackProps {
 }
 
 export function startAnalytics() {
-  if (!analyticsAllowed() || (!window.umami && !document.querySelector('script[data-website-id]'))) return;
+  if (!analyticsAllowed() || (!window.pvuv && !document.querySelector('script[data-site]'))) return;
   let started = performance.now();
   let lastTick = started;
   let lastActivity = started;

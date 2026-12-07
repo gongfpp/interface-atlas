@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "minimalism",
+    "name": "极简主义",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/minimalism.html"
+  },
+  {
+    "slug": "swiss-style",
+    "name": "瑞士国际主义",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/swiss-style.html"
+  },
+  {
+    "slug": "editorial",
+    "name": "杂志编辑风",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/editorial.html"
+  },
+  {
+    "slug": "glassmorphism",
+    "name": "玻璃拟态",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/glassmorphism.html"
+  },
+  {
+    "slug": "bento-grid",
+    "name": "便当盒网格",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/bento-grid.html"
+  },
+  {
+    "slug": "neumorphism",
+    "name": "新拟物",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/neumorphism.html"
+  },
+  {
+    "slug": "skeuomorphism",
+    "name": "拟物化",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/skeuomorphism.html"
+  },
+  {
+    "slug": "brutalism",
+    "name": "粗野主义",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/brutalism.html"
+  },
+  {
+    "slug": "neobrutalism",
+    "name": "新粗野主义",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/neobrutalism.html"
+  },
+  {
+    "slug": "retro-web",
+    "name": "复古互联网",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/retro-web.html"
+  },
+  {
+    "slug": "flat-design",
+    "name": "扁平设计",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/flat-design.html"
+  },
+  {
+    "slug": "bauhaus",
+    "name": "包豪斯",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/bauhaus.html"
+  },
+  {
+    "slug": "y2k",
+    "name": "Y2K 千禧美学",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/y2k.html"
+  },
+  {
+    "slug": "cyberpunk",
+    "name": "赛博朋克",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/cyberpunk.html"
+  },
+  {
+    "slug": "memphis",
+    "name": "孟菲斯",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/memphis.html"
+  },
+  {
+    "slug": "retro-futurism",
+    "name": "复古未来主义",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/retro-futurism.html"
+  },
+  {
+    "slug": "claymorphism",
+    "name": "黏土风",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/claymorphism.html"
+  },
+  {
+    "slug": "aurora",
+    "name": "极光渐变",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/aurora.html"
+  },
+  {
+    "slug": "organic",
+    "name": "有机自然",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/organic.html"
+  },
+  {
+    "slug": "art-deco",
+    "name": "装饰艺术",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/art-deco.html"
+  },
+  {
+    "slug": "corporate-memphis",
+    "name": "企业孟菲斯",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/corporate-memphis.html"
+  },
+  {
+    "slug": "hand-drawn",
+    "name": "手绘风",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/hand-drawn.html"
+  },
+  {
+    "slug": "liquid-glass",
+    "name": "液态玻璃",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/liquid-glass.html"
+  },
+  {
+    "slug": "pixel-art",
+    "name": "像素风",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/pixel-art.html"
+  },
+  {
+    "slug": "vaporwave",
+    "name": "蒸汽波",
+    "mode": "第二轮 · 差异化提案",
+    "page": "pages/vaporwave.html"
+  }
+]

@@ -1,12 +1,8 @@
 # 访问与行为统计
 
-三个正式入口（`atlas.gongfpp.icu`、`gongfpp.github.io/interface-atlas-web/`、`interface-atlas-9po.pages.dev`）统一使用 `https://stats.gongfpp.icu/script.js` 和既有 Atlas 网站 ID `8a45a53d-1a44-40a1-886f-21a7a06e8c4c`。配置由 `src/lib/analytics-config.ts` 管理，不再依赖旧 Cloud 构建变量，也不回退到 Cloud。历史 Cloud 数据保留，不把其浏览量合并为访客数。
+生产站使用 [PVUV.ai](https://www.pvuv.ai/)，网站 ID 由源仓库 Actions Variables 中的 `PUBLIC_PVUV_SITE_ID` 配置。GitHub Pages 没有日志接收端，所有行为统计直接发给 PVUV；`PUBLIC_LOG_API=off`，不向静态站的 `/api/log-*` 发送请求。原有 Umami 接入已于 2026-12-07 移除；下表中的事件名和属性仍由本站代码通过 `pvuv('event', name, props)` 上报，后台展示、漏斗与可用报告以 PVUV 为准。
 
-正式增强还须实际运行于精确 HTTPS origin、GitHub 项目路径和 HTML `data-analytics-upgrade=true`；预览停采。原生脚本 `data-domains` 再锁域，`data-host-url` 明确指向自建实例。`stats.gongfpp.icu/_qa/analytics-20261027/` 的显式 `data-analytics-qa=true` 只供独立 QA website ID，不是生产通道。不启用第二 tracker，不添加手工 pageview。GitHub Pages 无日志接收端，仍 `PUBLIC_LOG_API=off`。
-
-三站页脚只读 `https://stats.gongfpp.icu/api/journey/v1/public-counts/atlas` 的匿名汇总，以灰色小字展示采集以来累计访客，保留今日访客和近 5 分钟活动访客估算。累计为已记录的同站匿名身份去重，不是页面浏览量或永久唯一自然人数；身份 90 天到期、清除存储或更换浏览器后可能重新计数，不跨域拼接身份。部分覆盖标注已知下界。真实 0 显示 0，服务失败、契约不符或过期结果显示 `—`。仅前台每分钟读取，隐藏和离页取消请求，不发送身份或凭据。页脚“问题与建议”保留公开源码仓库 Issues 链接。
-
-在 [自建统计后台](https://stats.gongfpp.icu/) 登录已有账号，选择界面图谱。网站概览查看访客、来源、设备和热门页面，Events 属性查看事件分布；通过 `channel` 区分三个发布来源。后台访问凭据不进入公开站点。
+在 PVUV 控制台选择 `atlas.gongfpp.icu` 站点，查看访问量、访客、来源、设备、地区和热门页面；自定义事件在 Goals / Events 中按名称和属性查看。站点不公开统计后台或访问凭据。
 
 | 问题 | 事件与查看方式 |
 | --- | --- |
@@ -22,28 +18,22 @@
 | 哪些 Prompt 被带走？ | `prompt-copy` 记录成功复制的 concept / layer / style / mode / variant / source；Agent 任务为 `layer=agent`。图库另有 `prompt_locale`，参考册使用 `notebook-copy`。普通按钮点击仅表示尝试，不能当作复制成功。 |
 | 在哪里手动复制、剪切、粘贴？ | `clipboard-copy` / `clipboard-cut` / `clipboard-paste` → region / target / label，只记录操作位置。程序复制另外记录 API 成功结果；站外粘贴与具体外部 Coding Agent 无法被本站观察。 |
 | 哪些选择被改变？ | `control-change` 记录选择控件的位置，不记录输入值。关键实验室、Prompt 和动效操作通过可读 label 标识；ui-click 的 `state_before` 保存操作前的 aria 状态。 |
-| 加载慢不慢？ | Umami 脚本启用 `data-performance=true`，由该服务采集浏览器支持的 Core Web Vitals。 |
+| 加载慢不慢？ | PVUV 脚本采集浏览器支持的 Core Web Vitals，并可在站点后台查看。 |
 
 所有自定义事件附带 `page`、`locale`、`page_type` 和 `schema=2`，以及 `session_id`、`visit_id`、`page_step`、`sequence`、`session_sequence`、`event_time`、`session_started`、`entry_page`、`entry_source`、`embedded`。因此成功复制、搜索等业务事件也能与访问和点击串联，而非各自独立计数。
 
-`session_id` 为随机匿名编号，仅通过当前标签页的 sessionStorage 跨页面保存，不识别真实人。30 分钟无真实页面操作后，下一次操作或返回前台轮换会话，同时封存旧访问快照、建立新 visit 并重置累计计时；心跳和隐藏快照不能续期。`visit_id` 每次进入页面、闲置会话恢复及 BFCache 恢复时更新，`sequence` 是本次访问内顺序，`session_sequence` 是标签页内跨页面顺序。存储受限时仍上报本页事件，但跨页面关联可能不完整。`embedded=true` 标识设备预览 iframe，分析主浏览路径时应排除它。
-
-正式三站仅使用当前站点内、90 天到期的随机匿名访客号，在上述增强路径以 `ia:analytics:visitor:v1` 存入当前 origin 的 localStorage；`visitor_id` 和 `visitor_born_at` 成对附带到 schema2 事件。期限从创建时固定计算，不随访问续期；到期、损坏或关闭统计后重新启用时换号，不跨站、跨域、浏览器或设备关联。关闭统计、DNT、GPC、预览时不创建不上报，并尽力清理旧本地统计身份；存储不可读/写时不生成可上报的长期身份，仍保留原有匿名会话能力。无访客号的旧事件或存储受限事件不能当作长期用户留存样本。
-
-head 中的同步身份准备与 Umami `before-send` 共用一个身份读取器，在首个自动 pageview 发出前设置 `payload.id`，自定义事件附带同一个 visitor_id；不增加 identify 请求、第二个 tracker 或手工 pageview。到期边界晚到的旧事件不挂到后来出生的新身份，保留匿名路径。仅新版本实际生效且有成熟 cohort 后才可计算同源 D1/D7，不补造历史留存。
-
-自定义事件另带 `project=interface-atlas`、实际 `hostname` 和精确来源映射的 `channel`（github-pages / edgeone-pages / cloudflare-pages / unknown）。不同来源不拼成同一用户。技术心跳、可见性、滚动与区块曝光不作为业务成功计数；复制以成功回执计，表单提交/普通点击只表明操作意图。
+`session_id` 为随机匿名编号，仅通过当前标签页的 sessionStorage 跨页面保存，不写持久用户 ID，不识别真实人。新页面发现先前会话超过 30 分钟没有记录时换号；持续打开的页面保持编号，避免把同一页累计时长拆进两个会话。`visit_id` 每次进入页面及 BFCache 恢复时更新，`sequence` 是本页顺序，`session_sequence` 是标签页内跨页面顺序。存储受限时仍上报本页事件，但跨页面关联可能不完整。`embedded=true` 标识设备预览 iframe，分析主浏览路径时应排除它。
 
 在 Events 的属性筛选中按 `session_id` 查看一段匿名访问，按 `session_sequence`（或采集时的 `event_time`）排序；将同一 `visit_id` 的到达、停留快照、操作和离开合并，即得到“来源 → 页面与停留 → 点击/复制/粘贴 → 跳转 → 下一页 → 最后页面”。首页去向按 `home-navigation.destination` 统计；点击量按 `ui-click` 统计。比较页面阅读时长时，每个 visit_id 取最后的 visible_ms / active_ms 再按 page 汇总，而非累加所有快照。只有切后台而没有后续记录时，最后页面是推测的流失位置；不能证明当时已经关闭标签页。
 
 前台每 30 秒上报 `page-engagement`，其中 `visible_delta_ms` / `active_delta_ms` 为相对上一次心跳的增量，其他时长字段为本次访问累计值。切后台时上报 `page-hidden`，回前台上报 `page-resume`。**不能把心跳、隐藏、离开事件中的累计时长直接相加**；完整访问使用 `page-leave`，缺少离开事件时用同一 `visit_id` 的最后快照，心跳增量可用于观察进行中的访问。短于 30 秒的访问由离开/隐藏快照覆盖。
 
-`pagehide` 每次仅结算一次；BFCache 返回重新建立访问 ID 和计时周期，不重复注册监听。浏览器强退、系统杀进程、断网、拦截插件或服务额度限制仍可能导致漏报，无法从浏览器可靠区分“关闭标签”与“关闭整个浏览器”。`page-hidden` 不是退出。Umami 当前脚本使用 `fetch(..., { keepalive: true })` 发送事件，早期操作在脚本加载前最多暂存 100 条、等待 30 秒，失败不阻塞产品功能。
+`pagehide` 每次仅结算一次；BFCache 返回重新建立访问 ID 和计时周期，不重复注册监听。浏览器强退、系统杀进程、断网、拦截插件或服务额度限制仍可能导致漏报，无法从浏览器可靠区分“关闭标签”与“关闭整个浏览器”。`page-hidden` 不是退出。事件在脚本加载前由本站内存队列暂存，最多 100 条、等待 30 秒；PVUV 脚本加载后按序补发，失败不阻塞产品功能。
 
-不读取输入值、按键内容、参考册正文、评论或剪贴板正文；手动复制仅用选区所在 DOM 定位，不读取选中文字。查询参数与 hash 不进入自动 pageview。区块/操作标签由代码明确标记，便于后续给重要入口补充可读名称。页面页脚有统计说明；自定义事件与 Umami `data-before-send` 钩子同时尊重 GPC、Do Not Track 和 `localStorage['umami.disabled']='1'`。隐私关闭时丢弃晚加载队列，不在重新启用时补报。`PUBLIC_PREVIEW=true` 时不注入统计脚本、不采集事件。非正式域名的本地构建不采集，测试通过替身验证，不把自动回归访问送到生产统计。
+不读取输入值、按键内容、参考册正文、评论或剪贴板正文；手动复制仅用选区所在 DOM 定位，不读取选中文字。查询参数与 hash 不进入自动 pageview。区块/操作标签由代码明确标记，便于后续给重要入口补充可读名称。页面页脚有统计说明；尊重 Do Not Track 和 `localStorage['pvuv.disabled']='1'`（兼容旧键 `umami.disabled`）。`PUBLIC_PREVIEW=true` 时不注入统计脚本、不采集事件。未配置 PVUV 的本地构建不采集，测试通过替身验证，不把自动回归访问送到生产统计。
 
 ## 验证与发布
 
 `tests/analytics.spec.mjs` 覆盖首页点击及下一页来源、时长与后台排除、滚动去重、搜索原文排除及键盘跳转、BFCache 事件恢复、排除设置、预览停采、脚本延迟及故障。时长使用浏览器虚拟时钟，隐藏和 BFCache 恢复使用生命周期事件模拟；普通首页到详情页的跳转及离开使用真实导航。
 
-发布仍由 `.github/workflows/deploy-web.yml` 在同一提交上验证后增量构建到公开仓库；不能只根据源码 push 判断线上生效。发布后检查线上 HTML 的统计属性和新脚本，并实际观察 Umami 接收事件。已有数据不会补出此次增加的历史字段，新增统计只从新版本生效时开始。
+发布仍由 `.github/workflows/deploy-web.yml` 在同一提交上验证后增量构建到公开仓库；不能只根据源码 push 判断线上生效。发布后检查线上 HTML 的统计属性和新脚本，并实际观察 PVUV 接收事件。已有数据不会补出此次增加的历史字段，新增统计只从新版本生效时开始。

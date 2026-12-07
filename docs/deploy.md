@@ -14,10 +14,6 @@
 
 `deploy-web.yml` 的 `verify` job 执行 unit / check / lint / build / test:smoke / search:test。`build-and-deploy` 与 `deploy-cloudflare` 都通过 `needs: verify` 依赖它：**同一提交的检查不通过就不会发布**。腾讯云只消费前者生成的成品，因此同样受门禁约束。手动触发等同于三站正式发布。
 
-验收运行在 Playwright 官方镜像 `mcr.microsoft.com/playwright:v1.63.0-noble` 中，镜像已包含对应浏览器及系统依赖，不再现场通过 Ubuntu 软件源安装。升级锁文件中的 `@playwright/test` 时，必须同步更新镜像版本与工作流中的版本检查；版本不匹配会直接阻断验收。完整浏览器测试不变。
-
-发布失败后先定位失败的用例和断言，做针对性复验后再触发完整发布。交付以目标公网 URL 的实际结果为准，记录源码提交、Actions 回执和线上验收，分别标明各步状态。涉及动画的用例应等待目标状态，再检查真实视口和元素尺寸。
-
 ### 预览部署（feature 分支）
 
 `deploy-preview.yml` 手动触发并选择 feature 分支时，把该分支构建到公开仓库的子目录 `/interface-atlas-web/preview/<branch>/`：
@@ -28,8 +24,7 @@
 - 跨仓库推送用 SSH Deploy Key：公开仓库 Settings → Deploy keys 加一把可写 key（title `interface-atlas-deploy`）；私钥存源仓库 Secret `WEB_DEPLOY_KEY`。
 - 构建命令 `npm run build:fast`（复用已提交的关键词搜索索引，无需在 CI 生成），并注入：
   - `PUBLIC_SITE_URL=https://gongfpp.github.io`
-  - `PUBLIC_BASE_PATH=/interface-atlas-web`（站内链接与资源带此前缀）
-  - `PUBLIC_CANONICAL_SITE_URL=https://atlas.gongfpp.icu`（镜像页面的 canonical 和 hreflang 指向正式域名）
+  - `PUBLIC_BASE_PATH=/interface-atlas-web`（所有站内链接/资源/robots/sitemap/canonical 都会带此前缀）
   - `PUBLIC_LOG_API=off`（GitHub Pages 无 Functions/KV，关闭查询落库，避免 404）
 - 公开仓库 Pages 设置：Source = **Deploy from a branch** → `main` / `/`（legacy），不需要 workflow；构建产物根带 `.nojekyll`（禁用 Jekyll，保留 Astro 的 `/_astro/`）。
 - 手动触发：源仓库 Actions → **Deploy site to interface-atlas-web** → Run workflow。
@@ -40,9 +35,13 @@
 
 ### GitHub Pages 访客统计
 
-三个正式站点统一使用 `src/lib/analytics-config.ts` 中的自建统计地址与公开网站 ID。旧 `PUBLIC_UMAMI_SRC` / `PUBLIC_UMAMI_ID` / `PUBLIC_EDGEONE_UMAMI_*` 不再参与构建，避免缺失变量时回退到 Cloud。预览不采集，自动 pageview 排除查询参数与 hash。完整事件和计数口径见 [访问与行为统计](./analytics.md)。
+analytics 变量要配在**源仓库** **Settings → Secrets and variables → Actions → Variables**（随 `deploy-web.yml` 注入构建）：
 
-可选的 Cloudflare Web Analytics 仍由 `PUBLIC_CF_BEACON_TOKEN` 独立控制。
+- `PUBLIC_PVUV_SITE_ID`：PVUV.ai 网站 ID（本站在 PVUV 控制台的 site_id）
+- 可选 `PUBLIC_CF_BEACON_TOKEN`：Cloudflare Web Analytics token（支持非 Cloudflare 站点，无 cookie）
+
+配好后重新运行 “Deploy site to interface-atlas-web” 工作流即可生效；未配置则自动跳过。访问/时长/退出、全局点击、首页去向、区块曝光、搜索结果与复制事件，以及后台查看方式、指标口径和漏报边界见 [访问与行为统计](./analytics.md)。预览不采集，自动 pageview 排除查询参数与 hash。
+命令行设置：`gh variable set PUBLIC_PVUV_SITE_ID --body '…'`。
 
 ## 腾讯云 EdgeOne Makers
 
@@ -51,8 +50,6 @@
 - Root directory：`_edgeone`；Output directory：`./`；框架 Other；安装与构建命令留空。
 - 源仓库发布工作流分别构建 GitHub 子路径版与腾讯云根路径版，后者保存在成品仓库 `_edgeone/`，不是手工修改成品。腾讯云沿用现有 Git 自动发布。
 - 根路径构建使用 `PUBLIC_SITE_URL=https://atlas.gongfpp.icu`、`PUBLIC_BASE_PATH=/`、`PUBLIC_LOG_API=off`；canonical、API 链接和 sitemap 跟随正式域名。
-- `PUBLIC_GOOGLE_SITE_VERIFICATION` 由源码仓库同名 GitHub Actions Variable 提供，验证标签仅输出到 EdgeOne 正式域根首页。
-- 只有正式域提供 sitemap，独立视口和风格演示等 `noindex` 路由不在其中。镜像仍可访问及被抓取，便于搜索引擎读取 canonical，并将同语言的重复页面合并到正式域。
 - `_edgeone/_astro` 与 GitHub 根目录 `_astro` 分别保留旧 hash 资源，以兼容 HTML 缓存。
 - 不能把成品仓库根目录直接挂到此域名，否则 HTML 会请求 `/interface-atlas-web/_astro/...` 并返回 404。
 
@@ -64,8 +61,8 @@
 
 - 在源仓库配置 GitHub Secret `CLOUDFLARE_API_TOKEN`（需本账号 Pages 编辑权限），以及 Variable `CLOUDFLARE_ACCOUNT_ID`。凭据值不入库。
 - `deploy-cloudflare` 在完整检查通过后使用 Node 22、`npm ci`、`npm run build`，然后用固定版本 Wrangler 上传 `dist/`。
-- 构建设置 `PUBLIC_BASE_PATH=/`、`PUBLIC_SITE_URL=https://interface-atlas-9po.pages.dev`、`PUBLIC_LOG_API=off`，并使用 `PUBLIC_CANONICAL_SITE_URL=https://atlas.gongfpp.icu`。
-- 从 `dist/` 内执行上传，仅部署静态成品，不自动启用源码目录中的 Functions 或 KV。三站沿用同一份自建 Umami 配置和可选 Web Analytics 构建变量。
+- 构建设置 `PUBLIC_BASE_PATH=/`、`PUBLIC_SITE_URL=https://interface-atlas-9po.pages.dev`、`PUBLIC_LOG_API=off`。
+- 从 `dist/` 内执行上传，仅部署静态成品，不自动启用源码目录中的 Functions 或 KV。三站沿用同一组 PVUV / Web Analytics 构建变量。
 
 ### 可选 KV 后端（当前镜像未启用）
 
@@ -79,7 +76,12 @@
 
 ### Umami 埋点（PRD §27a）
 
-当前静态发布使用源码内的自建 Umami 配置；Cloudflare 控制台运行时变量不参与静态 HTML 编译。行为事件直接发送至 `stats.gongfpp.icu`；`/api/log-*` 为另一个只有启用 Functions 才可用的通道，当前镜像仍关闭。事件和隐私边界见 [访问与行为统计](./analytics.md)。
+当前静态发布在源仓库 GitHub Actions → Variables 配置以下构建变量；Cloudflare 控制台的运行时环境变量不会重新编译已上传的 HTML：
+
+- `PUBLIC_UMAMI_SRC`: 如 `https://analytics.example.com/script.js`
+- `PUBLIC_UMAMI_ID`: Umami 网站 ID
+
+两个都配置后，BaseLayout 自动注入脚本。行为事件直接发给 Umami；`/api/log-*` + sendBeacon 为独立的查询原文/复制聚合落库通道，只有 Cloudflare Functions 部署启用。完整事件清单与指标口径见 [访问与行为统计](./analytics.md)。
 
 ### 访客统计（Cloudflare Web Analytics）
 

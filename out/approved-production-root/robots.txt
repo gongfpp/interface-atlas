@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dev.interface-atlas-9po.pages.dev/sitemap-index.xml

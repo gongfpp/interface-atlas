@@ -75,6 +75,7 @@ jobs:
           # GitHub Pages 无 Functions/KV 后端，关闭查询落库，避免 404
           PUBLIC_LOG_API: 'off'
           PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
+          PUBLIC_PVUV_SITE_ID: ${{ vars.PUBLIC_PVUV_SITE_ID }}
 
       # EdgeOne 从同一公开成品仓库读取专用目录，避免把 GitHub 的子路径用于根域名。
       - name: Build EdgeOne root site
@@ -87,6 +88,7 @@ jobs:
           PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION }}
           PUBLIC_LOG_API: 'off'
           PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
+          PUBLIC_PVUV_SITE_ID: ${{ vars.PUBLIC_PVUV_SITE_ID }}
 
       - name: Publish to gongfpp/interface-atlas-web
         env:
@@ -147,6 +149,7 @@ jobs:
           PUBLIC_CANONICAL_SITE_URL: https://atlas.gongfpp.icu
           PUBLIC_LOG_API: 'off'
           PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
+          PUBLIC_PVUV_SITE_ID: ${{ vars.PUBLIC_PVUV_SITE_ID }}
       - name: Deploy Cloudflare Pages
         working-directory: dist
         run: npx --yes wrangler@4.152.0 pages deploy . --project-name interface-atlas --branch main --commit-hash "$GITHUB_SHA" --commit-dirty=false

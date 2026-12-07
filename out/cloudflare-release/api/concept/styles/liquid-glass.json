@@ -1,0 +1,327 @@
+{
+  "id": "liquid-glass",
+  "type": "styles",
+  "status": "published",
+  "name": {
+    "zh": "液态玻璃",
+    "en": "Liquid Glass"
+  },
+  "aliases": [
+    "液态玻璃",
+    "苹果新玻璃",
+    "厚玻璃折射",
+    "玻璃透镜效果",
+    "Liquid Glass",
+    "refractive glass UI"
+  ],
+  "category": [
+    "Style",
+    "Visual Language"
+  ],
+  "description": {
+    "zh": "用厚折射玻璃层、镜面高光与液体形变表示「功能浮层」的视觉语言。玻璃像一块厚透镜， 折射底下的内容并反射环境光，边缘带 lensing 变形；强调材质的体积与流动性。",
+    "en": "Thick refractive glass layers, specular highlights and liquid morphing as a functional overlay look. The glass is a thick lens — it bends content beneath and reflects the room, with edge lensing distortion. Volume and fluidity of the material are the point."
+  },
+  "use_when": [
+    {
+      "zh": "需要与系统级导航 控制条 浮层保持同一材质语言",
+      "en": "Navigation, toolbars and overlays that must share the system material language"
+    },
+    {
+      "zh": "底下是彩色照片或丰富内容，折射透出层次才有意义",
+      "en": "Over colorful photos or rich content worth refracting"
+    },
+    {
+      "zh": "想要「厚玻璃片」的体积感，而不是一层薄雾",
+      "en": "When you want the volume of a thick glass slab, not a thin veil"
+    }
+  ],
+  "avoid_when": [
+    {
+      "zh": "长文本密集区，折射与高光会持续干扰阅读",
+      "en": "Long-form reading where refraction and highlights keep interrupting"
+    },
+    {
+      "zh": "低端设备与性能敏感场景，实时折射开销大",
+      "en": "Performance-sensitive or older devices — live refraction is expensive"
+    },
+    {
+      "zh": "只需要轻量磨砂分层，那用玻璃拟态更省",
+      "en": "Light frosted layering only — glassmorphism is cheaper and clearer"
+    }
+  ],
+  "tags": [
+    "glass",
+    "refraction",
+    "material",
+    "depth",
+    "apple"
+  ],
+  "variants": [
+    {
+      "id": "sheet",
+      "name": {
+        "zh": "片状透镜",
+        "en": "Sheet lens"
+      },
+      "note": {
+        "zh": "大面积厚玻璃板，边缘 lensing 明显",
+        "en": "Large thick slabs with obvious edge lensing"
+      }
+    },
+    {
+      "id": "capsule",
+      "name": {
+        "zh": "胶囊按钮",
+        "en": "Button capsule"
+      },
+      "note": {
+        "zh": "小尺寸胶囊控制件，镜面高光集中",
+        "en": "Small capsule controls with concentrated speculars"
+      }
+    },
+    {
+      "id": "full-panel",
+      "name": {
+        "zh": "全幅面板",
+        "en": "Full panel"
+      },
+      "note": {
+        "zh": "侧栏 系统条级别大块玻璃，吸收环境色",
+        "en": "Sidebar- or toolbar-scale glass that absorbs ambient color"
+      }
+    }
+  ],
+  "applicable_components": [
+    "navbar",
+    "modal",
+    "drawer",
+    "popover",
+    "button"
+  ],
+  "related": [
+    {
+      "id": "glassmorphism",
+      "relation": "similar_to"
+    },
+    {
+      "id": "skeuomorphism",
+      "relation": "similar_to"
+    },
+    {
+      "id": "aurora",
+      "relation": "used_with"
+    },
+    {
+      "id": "navbar",
+      "relation": "affects"
+    },
+    {
+      "id": "modal",
+      "relation": "affects"
+    },
+    {
+      "id": "button",
+      "relation": "affects"
+    }
+  ],
+  "confusable": [
+    {
+      "id": "glassmorphism",
+      "note": {
+        "zh": "玻璃拟态是薄磨砂模糊（backdrop blur 一片雾）；液态玻璃是厚折射透镜，边缘变形并带镜面高光。",
+        "en": "Glassmorphism is thin frosted blur (a veil of blur); liquid-glass is a thick refractive lens with edge distortion and speculars."
+      }
+    }
+  ],
+  "demo": {
+    "component": "liquid-glass",
+    "modes": [
+      "default",
+      "dark",
+      "variants"
+    ]
+  },
+  "playground": {
+    "task": {
+      "zh": "体验折射进入材质试样，调整材质、厚度、角度实时查看变化并保存配方；光学、材质、价格各有内容，明确高光折射只是网页近似，并非真实光学模拟。",
+      "en": "Explore refraction opens material sampling. Adjust material, thickness and angle, preview live and save a recipe. Optics, Materials and Pricing reveal content; refraction/speculars are web approximations, not physical optical simulation."
+    },
+    "checks": [
+      {
+        "zh": "逐一操作 Lumen 原导航和主 CTA，检查对应内容与返回路径，不只是点击提示。",
+        "en": "Use Lumen’s original navigation and primary CTAs; inspect content and return paths, not just click notices."
+      },
+      {
+        "zh": "完成上述 Lumen 操作后修改输入或撤销，检查结果与状态同步。",
+        "en": "Complete the Lumen task, then change inputs or undo and inspect the matching result/state."
+      },
+      {
+        "zh": "用键盘和 390px / 320px 检查重排、焦点、校验；区分工具栏重载和内部清空，核对刷新后状态复位。",
+        "en": "Check reflow, focus and validation with keyboard and 390px / 320px viewports; distinguish toolbar reload from in-page clearing and inspect reset-on-reload boundaries."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Apple — Liquid Glass technology overview",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "name": "WWDC25 — Meet Liquid Glass",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/219"
+    }
+  ],
+  "implementation": {
+    "css": [
+      "backdrop-filter: blur() saturate()",
+      "box-shadow: inset 高光 + 外投影",
+      "border: 1px solid rgba(255,255,255,0.5)",
+      "background: rgba(255,255,255,0.12)",
+      "border-radius: 999px"
+    ],
+    "notes": {
+      "zh": "厚度感来自三层：低透明填充 + backdrop-filter blur(20px) saturate(180%) + 顶部 1px 镜面高光内阴影 与底部暗边内阴影。边缘 lensing 近似用较厚的半透明白描边 + 外圈极浅放大后的底色。 真折射需要 SVG filter 或 canvas，Web 里通常用高光与饱和度补偿暗示。玻璃必须浮在彩色内容上。 深色模式用深色填充，高光保持。",
+      "en": "Thickness comes from three layers: low-opacity fill + backdrop-filter blur(20px) saturate(180%) + an inset top specular and a darker inset bottom edge. Edge lensing is approximated with a thicker translucent white rim plus a faint tint of the magnified backdrop. True refraction needs SVG filters or canvas; on the web, speculars and saturation sell it. Glass must float over colorful content. Dark mode darkens the fill and keeps the speculars."
+    }
+  },
+  "prompts": {
+    "basic": {
+      "zh": "用液态玻璃风格（Liquid Glass）设计界面：厚折射玻璃浮层、镜面高光、边缘 lensing 变形，浮在彩色内容之上。",
+      "en": "Design an interface in Liquid Glass style: thick refractive glass overlays with specular highlights and edge lensing, floating above colorful content."
+    },
+    "design": {
+      "zh": "液态玻璃设计规范：底层放彩色照片或渐变；玻璃填充 rgba(255,255,255,0.12) 深色模式 rgba(20,20,30,0.35)； backdrop-filter blur(20px) saturate(180%)；顶部 inset 0 1px 0 rgba(255,255,255,0.7) 镜面高光， 底部 inset 0 -1px 0 rgba(0,0,0,0.15)；1px 半透明白描边；圆角 20px 或胶囊 999px； 控制件浮在独立功能层，内容区保持通透。",
+      "en": "\"Liquid Glass spec: colorful photo or gradient beneath; glass filled rgba(255,255,255,0.12) or rgba(20,20,30,0.35) in dark; backdrop-filter blur(20px) saturate(180%); inset 0 1px 0 rgba(255,255,255,0.7) top specular and inset 0 -1px 0 rgba(0,0,0,0.15) bottom edge; 1px translucent white rim; radii 20px or 999px pills; controls float on their own functional layer while content stays clear.\""
+    },
+    "implementation": {
+      "zh": "以 /styles/liquid-glass/ 为整页入口。标题表达：LIGHT / REFRACTED；页面气质：让光在界面中流动。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"title title variants\" \"art art controls\" \"art art notes\" \"prompt prompt prompt\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 片状透镜、胶囊按钮、全幅面板，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 220ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。",
+      "en": "Build the full /en/styles/liquid-glass/ page. Display direction: LIGHT / REFRACTED; Let light flow through the interface.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"title title variants\" \"art art controls\" \"art art notes\" \"prompt prompt prompt\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Sheet lens, Button capsule, Full panel. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 220ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page."
+    },
+    "agent": {
+      "zh": "以 /styles/liquid-glass/ 为整页入口。标题表达：LIGHT / REFRACTED；页面气质：让光在界面中流动。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"title title variants\" \"art art controls\" \"art art notes\" \"prompt prompt prompt\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 片状透镜、胶囊按钮、全幅面板，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 220ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。\n\n先核对设计稿的构图、比例、字体、素材、组件和交互，再修改代码。不要把生成图当成可点击网页或实机截图；素材不含伪按钮与伪文字。验证首页始终可见可点、弹层历史、编辑保留、复制失败、键盘、移动端溢出与减少动态效果。使用 tests/atlas-pages.spec.mjs 保存真实浏览器截图与操作结果，报告未达成项。",
+      "en": "Build the full /en/styles/liquid-glass/ page. Display direction: LIGHT / REFRACTED; Let light flow through the interface.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"title title variants\" \"art art controls\" \"art art notes\" \"prompt prompt prompt\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Sheet lens, Button capsule, Full panel. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 220ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page.\n\nCompare composition, proportions, typography, artwork and interactions before changing code. Never treat a generated image as a functional page or runtime screenshot. Verify Home visibility, dialog history, preserved edits, clipboard failure, keyboard, narrow layouts and reduced motion. Capture actual screenshots and outcomes with tests/atlas-pages.spec.mjs and report remaining gaps."
+    }
+  },
+  "style_spec": {
+    "typography": {
+      "zh": "系统无衬线，玻璃上的字重略轻",
+      "en": "System sans, slightly lighter weight on glass"
+    },
+    "color": {
+      "zh": "由底层内容决定玻璃色相，高光近白",
+      "en": "Hue inherited from the content beneath, speculars near-white"
+    },
+    "border": {
+      "zh": "1px 半透明白描边，暗示折射边缘",
+      "en": "1px translucent white rims suggesting refraction edges"
+    },
+    "shadow": {
+      "zh": "顶部镜面内高光 + 大范围柔和外投影",
+      "en": "Top inset specular plus a wide soft outer shadow"
+    },
+    "spacing": {
+      "zh": "20px+ 圆角或胶囊，控制件独立浮层",
+      "en": "20px+ radii or pills, controls on a separate floating layer"
+    },
+    "motion": {
+      "zh": "250–400ms ease-out 的折射位移与高光滑动，尊重 prefers-reduced-motion",
+      "en": "250–400ms ease-out refraction shifts and specular slide; honour prefers-reduced-motion"
+    },
+    "states": {
+      "zh": "hover 高光沿边缘滑动并轻微放大；focus 用白色可见亮环；active 压低折射；disabled 降透明去高光；error 用红调折射且仅淡入颜色",
+      "en": "Hover slides the specular along the rim and scales slightly; focus shows a visible white ring; active lowers refraction; disabled loses opacity and speculars; error tints refraction red, fading colour only"
+    }
+  },
+  "preview": {
+    "order": 23,
+    "keywords": {
+      "zh": "厚玻璃 · 折射 · 高光",
+      "en": "THICK REFRACTIVE GLASS"
+    },
+    "url": "lumen.glass",
+    "scene": "aurora",
+    "brand": "Lumen",
+    "nav": [
+      {
+        "zh": "光学",
+        "en": "Optics"
+      },
+      {
+        "zh": "材质",
+        "en": "Materials"
+      },
+      {
+        "zh": "价格",
+        "en": "Pricing"
+      }
+    ],
+    "heroTitle": {
+      "zh": "让界面",
+      "en": "Let the interface"
+    },
+    "heroTitle2": {
+      "zh": "变成一块厚玻璃",
+      "en": "become thick glass"
+    },
+    "heroSub": {
+      "zh": "折射内容，反射环境，边缘会流动。",
+      "en": "Refract content, reflect the surroundings and let edges flow."
+    },
+    "cta": {
+      "zh": "体验折射 →",
+      "en": "Explore refraction →"
+    },
+    "heroCaption": {
+      "zh": "REFRACT. REFLECT. MORPH.",
+      "en": "REFRACT. REFLECT. MORPH."
+    },
+    "features": [
+      {
+        "t": {
+          "zh": "厚折射",
+          "en": "Deep refraction"
+        },
+        "s": {
+          "zh": "像透镜",
+          "en": "Lens-like depth"
+        }
+      },
+      {
+        "t": {
+          "zh": "镜面高光",
+          "en": "Specular highlights"
+        },
+        "s": {
+          "zh": "顶边一线光",
+          "en": "A bright rim of light"
+        }
+      },
+      {
+        "t": {
+          "zh": "边缘流动",
+          "en": "Flowing edges"
+        },
+        "s": {
+          "zh": "lensing 变形",
+          "en": "Lensing distortion"
+        }
+      }
+    ],
+    "panel": "mountain",
+    "tokens": {
+      "bg": "linear-gradient(145deg,#FF9A8B 0%,#A18CD1 45%,#6DD5FA 100%)",
+      "fg": "#FFFFFF",
+      "sub": "rgba(255,255,255,.78)",
+      "accent": "rgba(255,255,255,.92)",
+      "accentFg": "#1A1030",
+      "card": "rgba(255,255,255,.14)",
+      "cardBorder": "rgba(255,255,255,.5)",
+      "radius": "22px",
+      "blur": "blur(20px) saturate(180%)",
+      "shadow": "inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(0,0,0,.15), 0 8px 24px rgba(0,0,0,.18)",
+      "font": "SF Pro Display, Helvetica Neue, PingFang SC, sans-serif",
+      "heroSize": "24px"
+    }
+  }
+}

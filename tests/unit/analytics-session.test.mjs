@@ -12,7 +12,7 @@ function rig({late=false,gpc=false,blockedStorage=false,upgraded=true,origin='ht
  const localStorage=disk(),sessionStorage=disk(),document=new EventTarget(),window=new EventTarget(),navigator={globalPrivacyControl:gpc,doNotTrack:undefined};
  Object.assign(document,{documentElement:{dataset:upgraded?{analyticsQa:'true',analyticsUpgrade:'true'}:{},lang:'zh-CN',scrollHeight:1600},body:{},visibilityState:'visible',referrer:'',querySelector:()=>({dataset:{websiteId:'synthetic'}}),querySelectorAll:()=>[],hasFocus:()=>true});
  Object.assign(window,{location:new URL(origin),innerWidth:800,innerHeight:600,scrollY:0,getSelection:()=>null,localStorage,sessionStorage});window.self=window.top=window;
- const install=()=>{window.umami={track(name,data){events.push({name,data:structuredClone(data)});return Promise.resolve();}};};if(!late)install();
+ const install=()=>{window.pvuv=(cmd,name,data)=>{if(cmd!=='event')return;events.push({name,data:structuredClone(data)});};};if(!late)install();
  const schedule=(fn,delay,repeat)=>{const id=++next;timers.set(id,{fn,at:performanceTime+delay,delay,repeat});return id;};
  class ClockDate extends Date{static now(){return time;}}
  const context=createContext({window,document,navigator,localStorage,sessionStorage,location:window.location,innerWidth:800,innerHeight:600,scrollY:0,crypto:{randomUUID},Date:ClockDate,performance:{now:()=>performanceTime},Element:class{},IntersectionObserver:class{observe(){}disconnect(){}},Promise,URL,
@@ -71,7 +71,7 @@ test('GPC/DNT/自排除同时过滤自定义与自动 tracker；初始 GPC 不�
 
 test('晚加载队列遇隐私关闭后丢弃，失败发送不阻断；存储不可用仍可使用',()=>{
  const r=rig({late:true});r.start();r.track.track('synthetic');assert.equal(r.events.length,0);r.navigator.globalPrivacyControl=true;r.track.flushTracking();r.navigator.globalPrivacyControl=false;r.install();r.track.flushTracking();assert.equal(r.events.length,0);
- r.track.track('new');assert.equal(r.events.length,1);r.window.umami.track=()=>{throw Error('synthetic offline');};assert.doesNotThrow(()=>r.track.track('offline'));
+ r.track.track('new');assert.equal(r.events.length,1);r.window.pvuv=()=>{throw Error('synthetic offline');};assert.doesNotThrow(()=>r.track.track('offline'));
  const blocked=rig({blockedStorage:true});assert.doesNotThrow(()=>blocked.start());assert.ok(blocked.events.length>0);
 });
 

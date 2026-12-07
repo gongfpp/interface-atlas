@@ -1,0 +1,324 @@
+{
+  "id": "bento-grid",
+  "type": "styles",
+  "status": "published",
+  "name": {
+    "zh": "便当盒网格",
+    "en": "Bento Grid"
+  },
+  "aliases": [
+    "便当盒布局",
+    "便当格网格",
+    "Bento网格",
+    "苹果发布会那种格子布局",
+    "拼块仪表盘",
+    "不等宽卡片网格",
+    "Bento Box Layout",
+    "Bento Grid"
+  ],
+  "category": [
+    "Style",
+    "Layout"
+  ],
+  "description": {
+    "zh": "把界面装进便当盒的布局语言：一组圆角矩形像分格便当一样拼合，各格跨度不同 ——大格承载主内容，小格陈列数据与点缀，格与格之间留窄缝对齐同一套网格。 它是卡片网格的升级：用面积差异直接表达信息优先级。",
+    "en": "A layout language that packs the interface like a bento box: rounded tiles of varying spans snap to one grid with narrow gutters — big cells carry the hero content, small cells hold stats and garnish. A card-grid upgrade where area itself encodes priority."
+  },
+  "use_when": [
+    {
+      "zh": "仪表盘 个人主页 产品概览，内容模块多且优先级分明",
+      "en": "Dashboards, profile pages and product overviews with mixed-priority modules"
+    },
+    {
+      "zh": "功能特性展示页，一格一卖点整齐陈列",
+      "en": "Feature showcases — one tile, one selling point"
+    },
+    {
+      "zh": "想用面积对比引导视觉动线，避免均质卡片海洋",
+      "en": "Guiding the eye with area contrast instead of uniform card rows"
+    }
+  ],
+  "avoid_when": [
+    {
+      "zh": "内容长度不可控时，格子会被撑破或大量留空",
+      "en": "Unpredictable content lengths that overflow or hollow out tiles"
+    },
+    {
+      "zh": "小屏只放得下一列，便当结构失去意义",
+      "en": "Narrow screens that collapse to one column and void the bento structure"
+    },
+    {
+      "zh": "顺序阅读的长文场景，网格拼接会打断叙事",
+      "en": "Sequential long-form reading where tiling breaks the narrative"
+    }
+  ],
+  "tags": [
+    "bento",
+    "grid",
+    "layout",
+    "tiles",
+    "dashboard"
+  ],
+  "variants": [
+    {
+      "id": "keynote",
+      "name": {
+        "zh": "发布会式",
+        "en": "Keynote"
+      },
+      "note": {
+        "zh": "苹果发布会风格，大图大字大格子",
+        "en": "Apple keynote style — big tiles, big type, product heroes"
+      }
+    },
+    {
+      "id": "dashboard",
+      "name": {
+        "zh": "仪表盘式",
+        "en": "Dashboard"
+      },
+      "note": {
+        "zh": "数据格为主，迷你图表与指标卡拼合",
+        "en": "Data-first — stat tiles and mini charts packed together"
+      }
+    },
+    {
+      "id": "profile",
+      "name": {
+        "zh": "个人主页式",
+        "en": "Profile"
+      },
+      "note": {
+        "zh": "头像 简介 社交链接混搭的个人便当",
+        "en": "Personal bento mixing avatar, bio and link tiles"
+      }
+    }
+  ],
+  "applicable_components": [
+    "card",
+    "avatar",
+    "progress-bar",
+    "badge",
+    "table"
+  ],
+  "related": [
+    {
+      "id": "card",
+      "relation": "affects"
+    },
+    {
+      "id": "minimalism",
+      "relation": "similar_to"
+    },
+    {
+      "id": "glassmorphism",
+      "relation": "similar_to"
+    },
+    {
+      "id": "dashboard",
+      "relation": "used_with"
+    },
+    {
+      "id": "aurora",
+      "relation": "similar_to"
+    }
+  ],
+  "demo": {
+    "component": "bento-grid",
+    "modes": [
+      "default",
+      "dark",
+      "variants"
+    ]
+  },
+  "playground": {
+    "task": {
+      "zh": "开始使用与免费注册进入本地工作区；切换日历月份和日期，新增/完成任务，编辑保存笔记；登录说明演示身份，不伪装真实注册或云同步。",
+      "en": "Get started opens the local workspace. Change calendar month and date, add/complete tasks and edit/save notes. Login explains demo identity without claiming real signup or cloud sync."
+    },
+    "checks": [
+      {
+        "zh": "逐一操作 ◉ Tasko 原导航和主 CTA，检查对应内容与返回路径，不只是点击提示。",
+        "en": "Use ◉ Tasko’s original navigation and primary CTAs; inspect content and return paths, not just click notices."
+      },
+      {
+        "zh": "完成上述 ◉ Tasko 操作后修改输入或撤销，检查结果与状态同步。",
+        "en": "Complete the ◉ Tasko task, then change inputs or undo and inspect the matching result/state."
+      },
+      {
+        "zh": "用键盘和 390px / 320px 检查重排、焦点、校验；区分工具栏重载和内部清空，核对刷新后状态复位。",
+        "en": "Check reflow, focus and validation with keyboard and 390px / 320px viewports; distinguish toolbar reload from in-page clearing and inspect reset-on-reload boundaries."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Bento Grids — gallery of bento layouts",
+      "url": "https://bentogrids.com/"
+    },
+    {
+      "name": "Apple Newsroom",
+      "url": "https://www.apple.com/newsroom/"
+    }
+  ],
+  "implementation": {
+    "css": [
+      "display: grid",
+      "grid-template-columns: repeat(4, 1fr)",
+      "grid-auto-rows",
+      "grid-column: span 2",
+      "border-radius: 16px",
+      "gap"
+    ],
+    "notes": {
+      "zh": "先定网格再装内容：常用 4 列（移动端 2 列）× 若干等高行，行高用 grid-auto-rows 固定；主格 span 2×2，次格 2×1 或 1×1；gap 收窄到 8～16px 保证\"一整盒\"的整体感；所有格子统一圆角（14～20px）与内边距（16～24px）。 每格只放一个主题：大格做主视觉，小格做指标；格子数量 5～9 个为宜， 少于 4 个失去拼贴感，多于 10 个变成仪表盘噪音。",
+      "en": "Grid first, content second: typically 4 columns (2 on mobile) with grid-auto-rows fixing row height; hero cells span 2×2, secondary 2×1 or 1×1; keep gap tight at 8–16px so the box reads as one object; unify radii (14–20px) and padding (16–24px) across cells. One topic per tile — heroes big, stats small. Aim for 5–9 tiles: fewer than 4 loses the collage, more than 10 becomes dashboard noise."
+    }
+  },
+  "prompts": {
+    "basic": {
+      "zh": "用便当盒网格（Bento Grid）布局设计界面：圆角格子按不同跨度拼合在一套 网格上，大格承载主内容，小格陈列指标与点缀，窄缝对齐。",
+      "en": "\"Design an interface with a Bento Grid layout: rounded tiles of varying spans on one grid, big cells for hero content, small cells for stats and garnish, tight aligned gutters.\""
+    },
+    "design": {
+      "zh": "便当盒布局设计规范：4 列网格（移动端 2 列），grid-auto-rows 固定行高； 主格 2×2，辅助格 2×1 或 1×1；gap 12px，圆角统一 16px，内边距统一 20px； 格内一题一格，层级靠面积不靠边框；格子底色可用纯色 浅灰或深色卡面， 主格可承载图片或渐变；总格数控制在 5～9 个。",
+      "en": "\"Bento spec: a 4-column grid (2 on mobile) with fixed grid-auto-rows; hero cells 2×2, secondary 2×1 or 1×1; 12px gap, uniform 16px radii and 20px padding; one topic per tile; hierarchy via area, not borders; tile fills in solid, light grey or dark card tones, heroes may carry imagery or gradients; 5–9 tiles total.\""
+    },
+    "implementation": {
+      "zh": "以 /styles/bento-grid/ 为整页入口。标题表达：EVERYTHING IN ITS PLACE；页面气质：让每个内容，都有自己的位置。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"notes title art controls\" \"variants title art controls\" \"prompt prompt prompt controls\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 发布会式、仪表盘式、个人主页式，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 220ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。",
+      "en": "Build the full /en/styles/bento-grid/ page. Display direction: EVERYTHING IN ITS PLACE; A place for every little thing.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"notes title art controls\" \"variants title art controls\" \"prompt prompt prompt controls\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Keynote, Dashboard, Profile. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 220ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page."
+    },
+    "agent": {
+      "zh": "以 /styles/bento-grid/ 为整页入口。标题表达：EVERYTHING IN ITS PLACE；页面气质：让每个内容，都有自己的位置。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"notes title art controls\" \"variants title art controls\" \"prompt prompt prompt controls\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 发布会式、仪表盘式、个人主页式，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 220ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。\n\n先核对设计稿的构图、比例、字体、素材、组件和交互，再修改代码。不要把生成图当成可点击网页或实机截图；素材不含伪按钮与伪文字。验证首页始终可见可点、弹层历史、编辑保留、复制失败、键盘、移动端溢出与减少动态效果。使用 tests/atlas-pages.spec.mjs 保存真实浏览器截图与操作结果，报告未达成项。",
+      "en": "Build the full /en/styles/bento-grid/ page. Display direction: EVERYTHING IN ITS PLACE; A place for every little thing.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"notes title art controls\" \"variants title art controls\" \"prompt prompt prompt controls\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Keynote, Dashboard, Profile. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 220ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page.\n\nCompare composition, proportions, typography, artwork and interactions before changing code. Never treat a generated image as a functional page or runtime screenshot. Verify Home visibility, dialog history, preserved edits, clipboard failure, keyboard, narrow layouts and reduced motion. Capture actual screenshots and outcomes with tests/atlas-pages.spec.mjs and report remaining gaps."
+    }
+  },
+  "style_spec": {
+    "typography": {
+      "zh": "系统无衬线，卡片内大数字",
+      "en": "System sans with big in-card numerals"
+    },
+    "color": {
+      "zh": "浅灰底 #F5F5F7 × 白卡 × 紫 #5B5BD6",
+      "en": "Light grey #F5F5F7, white cards, violet #5B5BD6"
+    },
+    "border": {
+      "zh": "1px #E5E7EB 卡片描边",
+      "en": "1px #E5E7EB card borders"
+    },
+    "shadow": {
+      "zh": "1px 微投影保持层次",
+      "en": "1px micro shadows for depth"
+    },
+    "spacing": {
+      "zh": "16px 圆角 + 10px 网格间距",
+      "en": "16px radius, ~10px grid gaps"
+    },
+    "motion": {
+      "zh": "160–200ms ease-out 的卡片抬升与阴影过渡",
+      "en": "160–200ms ease-out card lift and shadow transition"
+    },
+    "states": {
+      "zh": "hover 轻微上浮并加深投影；focus 用紫色可见外框；active 回落到平面；disabled 降不透明；error 用红色描边",
+      "en": "Hover lifts slightly and deepens the shadow; focus shows a visible violet ring; active settles back flat; disabled reduces opacity; error uses a red border"
+    }
+  },
+  "preview": {
+    "order": 5,
+    "keywords": {
+      "en": "MODULAR & FLEX",
+      "zh": "模块化 · 一切尽在掌控"
+    },
+    "url": "https://tasko.app",
+    "scene": "tasko",
+    "brand": "◉ Tasko",
+    "nav": [
+      {
+        "zh": "产品",
+        "en": "Product"
+      },
+      {
+        "zh": "模板",
+        "en": "Templates"
+      },
+      {
+        "zh": "资源",
+        "en": "Resources"
+      },
+      {
+        "zh": "定价",
+        "en": "Pricing"
+      }
+    ],
+    "navExt": [
+      {
+        "zh": "登录",
+        "en": "Log in"
+      },
+      {
+        "zh": "免费注册",
+        "en": "Sign up free"
+      }
+    ],
+    "heroTitle": {
+      "zh": "高效生活",
+      "en": "Productive living"
+    },
+    "heroTitle2": {
+      "zh": "从有序开始",
+      "en": "starts with order"
+    },
+    "heroSub": {
+      "zh": "Tasko 帮助你管理任务、笔记与日程，让每一天更专注、更有意义。",
+      "en": "Tasko organizes tasks, notes and schedules for more focused, meaningful days."
+    },
+    "cta": {
+      "zh": "开始使用 →",
+      "en": "Get started →"
+    },
+    "features": [
+      {
+        "t": {
+          "zh": "任务 5",
+          "en": "Tasks 5"
+        },
+        "s": {
+          "zh": "今日待完成",
+          "en": "Due today"
+        }
+      },
+      {
+        "t": {
+          "zh": "笔记 12",
+          "en": "Notes 12"
+        },
+        "s": {
+          "zh": "记录灵感",
+          "en": "Capture ideas"
+        }
+      },
+      {
+        "t": {
+          "zh": "专注 3h24m",
+          "en": "Focus 3h24m"
+        },
+        "s": {
+          "zh": "比上周 +40%",
+          "en": "+40% from last week"
+        }
+      }
+    ],
+    "tokens": {
+      "bg": "#F5F5F7",
+      "fg": "#17181C",
+      "sub": "#83858D",
+      "accent": "#5B5BD6",
+      "accentFg": "#fff",
+      "card": "#FFFFFF",
+      "cardBorder": "#E5E7EB",
+      "radius": "16px",
+      "shadow": "0 1px 3px rgba(0,0,0,.06)",
+      "font": "'Helvetica Neue', 'PingFang SC', 'Noto Sans CJK SC', sans-serif"
+    }
+  }
+}

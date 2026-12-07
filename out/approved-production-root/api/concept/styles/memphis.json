@@ -1,0 +1,325 @@
+{
+  "id": "memphis",
+  "type": "styles",
+  "status": "published",
+  "name": {
+    "zh": "孟菲斯风格",
+    "en": "Memphis Design"
+  },
+  "aliases": [
+    "孟菲斯风格",
+    "孟菲斯设计",
+    "八十年代波普风",
+    "波点波浪线装饰风",
+    "彩色几何涂鸦风",
+    "水磨石撞色风",
+    "Memphis Milano",
+    "Postmodern Pop"
+  ],
+  "category": [
+    "Style",
+    "Visual Language"
+  ],
+  "description": {
+    "zh": "反功能主义的后现代视觉语言：波浪线 圆点 锯齿 斑点等天真涂鸦元素，与高饱和 撞色、黑色粗描边一起铺满画面，故意打破网格与秩序。它拥抱廉价与热闹，用 \"丑得快乐\"对抗优雅的现代主义。",
+    "en": "The postmodern anti-functionalist language: squiggles, dots, zigzags and confetti spots in saturated clashing colors with bold black outlines, deliberately breaking grids and order. It embraces the cheap and the festive — happily ugly against modernist good taste."
+  },
+  "use_when": [
+    {
+      "zh": "潮流 玩具 派对 音乐节等需要欢乐能量的场景",
+      "en": "Streetwear, toys, parties and festivals that need joyful energy"
+    },
+    {
+      "zh": "儿童与创意教育产品，热闹无攻击性",
+      "en": "Children and creative education products — festive, non-threatening"
+    },
+    {
+      "zh": "短期营销活动，需要一眼难忘的视觉记忆点",
+      "en": "Short campaigns that must be unforgettable at a glance"
+    }
+  ],
+  "avoid_when": [
+    {
+      "zh": "需要长时间专注使用的工具与阅读产品",
+      "en": "Tools and reading products used for long focused sessions"
+    },
+    {
+      "zh": "品牌调性高级 克制 或面向严肃决策者",
+      "en": "Premium, restrained brands or serious decision-makers"
+    },
+    {
+      "zh": "信息密集界面，装饰密度会淹没功能",
+      "en": "Dense interfaces where decoration drowns function"
+    }
+  ],
+  "tags": [
+    "memphis",
+    "postmodern",
+    "pop",
+    "playful",
+    "pattern"
+  ],
+  "variants": [
+    {
+      "id": "classic",
+      "name": {
+        "zh": "经典孟菲斯",
+        "en": "Classic Memphis"
+      },
+      "note": {
+        "zh": "Ettore Sottsass 式黑白底 大色块 波浪",
+        "en": "Ettore Sottsass — black-and-white ground, big blobs, squiggles"
+      }
+    },
+    {
+      "id": "terrazzo",
+      "name": {
+        "zh": "水磨石",
+        "en": "Terrazzo"
+      },
+      "note": {
+        "zh": "碎片斑点铺满底面，密度取胜",
+        "en": "Confetti fragments across the surface — density as texture"
+      }
+    },
+    {
+      "id": "neo-memphis",
+      "name": {
+        "zh": "新孟菲斯",
+        "en": "Neo-Memphis"
+      },
+      "note": {
+        "zh": "网页化改良，留白增多 描边变细",
+        "en": "Web-adapted — more whitespace, thinner outlines"
+      }
+    }
+  ],
+  "applicable_components": [
+    "button",
+    "card",
+    "badge",
+    "alert"
+  ],
+  "related": [
+    {
+      "id": "bauhaus",
+      "relation": "similar_to"
+    },
+    {
+      "id": "neobrutalism",
+      "relation": "similar_to"
+    },
+    {
+      "id": "y2k",
+      "relation": "similar_to"
+    },
+    {
+      "id": "button",
+      "relation": "affects"
+    },
+    {
+      "id": "card",
+      "relation": "affects"
+    }
+  ],
+  "demo": {
+    "component": "memphis",
+    "modes": [
+      "default",
+      "dark",
+      "variants"
+    ]
+  },
+  "playground": {
+    "task": {
+      "zh": "开派对后填写名称、人数、配色生成邀请卡，可修改重新生成；家居、图案、派对、意大利制造各有内容，不发送真实邀请。",
+      "en": "Start the party, enter a name, guest count and colors and generate an invitation; edit and regenerate it. Homeware, Patterns, Party and Made in Italy reveal content; no invitations are sent."
+    },
+    "checks": [
+      {
+        "zh": "逐一操作 Milano '88 原导航和主 CTA，检查对应内容与返回路径，不只是点击提示。",
+        "en": "Use Milano '88’s original navigation and primary CTAs; inspect content and return paths, not just click notices."
+      },
+      {
+        "zh": "完成上述 Milano '88 操作后修改输入或撤销，检查结果与状态同步。",
+        "en": "Complete the Milano '88 task, then change inputs or undo and inspect the matching result/state."
+      },
+      {
+        "zh": "用键盘和 390px / 320px 检查重排、焦点、校验；区分工具栏重载和内部清空，核对刷新后状态复位。",
+        "en": "Check reflow, focus and validation with keyboard and 390px / 320px viewports; distinguish toolbar reload from in-page clearing and inspect reset-on-reload boundaries."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Memphis Milano",
+      "url": "https://memphis-milano.com/"
+    },
+    {
+      "name": "Wikipedia — Memphis Group",
+      "url": "https://en.wikipedia.org/wiki/Memphis_Group"
+    }
+  ],
+  "implementation": {
+    "css": [
+      "background-image: radial-gradient",
+      "border: 3px solid #000",
+      "box-shadow: 5px 5px 0",
+      "border-radius: 50%",
+      "clip-path"
+    ],
+    "notes": {
+      "zh": "经典配方：黑白几何底纹（波点用 radial-gradient 平铺，条纹用 repeating- linear-gradient）垫底；主体元素用高饱和撞色（柠檬黄 珊瑚红 湖蓝 紫罗兰） + 2～3px 黑描边 + 偏移实心阴影；波浪线与锯齿用 SVG 或 clip-path，数量 控制在 3～5 个防止失控。深色模式把黑底反转成墨蓝，保持撞色饱和度。",
+      "en": "The classic recipe: a black-and-white geometric ground (dots via tiled radial-gradient, stripes via repeating-linear-gradient); elements in saturated clashes (lemon, coral, lake blue, violet) with 2–3px black outlines and offset solid shadows; squiggles and zigzags as SVG or clip-path, capped at three to five. Dark mode swaps black for ink blue and keeps the saturation."
+    }
+  },
+  "prompts": {
+    "basic": {
+      "zh": "用孟菲斯风格（Memphis Design）设计界面：波浪线 圆点 锯齿涂鸦元素与高饱和 撞色，黑色描边与偏移阴影，热闹反秩序的后现代气质。",
+      "en": "\"Design an interface in Memphis Design style: squiggles, dots and zigzags in saturated clashing colors with bold black outlines and offset shadows — festive, anti-order, postmodern.\""
+    },
+    "design": {
+      "zh": "孟菲斯设计规范：底面用黑白波点或条纹几何纹样；主体色块用柠檬黄 #FFD53D 珊瑚红 #FF6B6B 湖蓝 #4D96FF 紫罗兰 #B388FF，全部 3px 黑描边加 5px 偏移 实心阴影；点缀波浪线 锯齿与三角 圆 小方等涂鸦元素 3～5 个；文字粗壮 无衬线可略倾斜；深色模式底改墨蓝 #14143C，撞色保持饱和。",
+      "en": "\"Memphis spec: a black-and-white dot or stripe geometric ground; blocks in lemon #FFD53D, coral #FF6B6B, lake blue #4D96FF, violet #B388FF with 3px black borders and 5px offset solid shadows; three to five squiggles, zigzags and confetti shapes; chunky sans type, slightly tilted OK. Dark mode on ink blue #14143C with saturation kept.\""
+    },
+    "implementation": {
+      "zh": "以 /styles/memphis/ 为整页入口。标题表达：BREAK THE GRID.；页面气质：用几何、色彩与不规则打破秩序。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"title title variants\" \"notes art controls\" \"notes prompt prompt\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 经典孟菲斯、水磨石、新孟菲斯，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 180ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。",
+      "en": "Build the full /en/styles/memphis/ page. Display direction: BREAK THE GRID.; Colour, geometry and a little disorder.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"title title variants\" \"notes art controls\" \"notes prompt prompt\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Classic Memphis, Terrazzo, Neo-Memphis. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 180ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page."
+    },
+    "agent": {
+      "zh": "以 /styles/memphis/ 为整页入口。标题表达：BREAK THE GRID.；页面气质：用几何、色彩与不规则打破秩序。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"title title variants\" \"notes art controls\" \"notes prompt prompt\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 经典孟菲斯、水磨石、新孟菲斯，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 180ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。\n\n先核对设计稿的构图、比例、字体、素材、组件和交互，再修改代码。不要把生成图当成可点击网页或实机截图；素材不含伪按钮与伪文字。验证首页始终可见可点、弹层历史、编辑保留、复制失败、键盘、移动端溢出与减少动态效果。使用 tests/atlas-pages.spec.mjs 保存真实浏览器截图与操作结果，报告未达成项。",
+      "en": "Build the full /en/styles/memphis/ page. Display direction: BREAK THE GRID.; Colour, geometry and a little disorder.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"title title variants\" \"notes art controls\" \"notes prompt prompt\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Classic Memphis, Terrazzo, Neo-Memphis. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 180ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page.\n\nCompare composition, proportions, typography, artwork and interactions before changing code. Never treat a generated image as a functional page or runtime screenshot. Verify Home visibility, dialog history, preserved edits, clipboard failure, keyboard, narrow layouts and reduced motion. Capture actual screenshots and outcomes with tests/atlas-pages.spec.mjs and report remaining gaps."
+    }
+  },
+  "style_spec": {
+    "typography": {
+      "zh": "无衬线粗标题，随性排版",
+      "en": "Bold sans with playful type"
+    },
+    "color": {
+      "zh": "奶油底 × 粉 #FF5C8A 黄 #FFD23F 青 #3EC6A8",
+      "en": "Cream base; pink #FF5C8A, yellow #FFD23F, teal #3EC6A8"
+    },
+    "border": {
+      "zh": "2px 黑边",
+      "en": "2px black outlines"
+    },
+    "shadow": {
+      "zh": "4px 4px 0 位移硬投影",
+      "en": "4px 4px 0 offset hard shadows"
+    },
+    "spacing": {
+      "zh": "故意歪斜、错位排布",
+      "en": "Deliberately tilted, misaligned"
+    },
+    "motion": {
+      "zh": "150ms 的轻微弹跳位移，短 ease-out，尊重 prefers-reduced-motion",
+      "en": "150ms light bouncy offsets with a short ease-out; honour prefers-reduced-motion"
+    },
+    "states": {
+      "zh": "hover 错位并加深硬投影；focus 用 2px 黑色可见外框；active 位移贴合投影；disabled 去色不位移；error 用粉红强调",
+      "en": "Hover offsets and deepens the hard shadow; focus shows a visible 2px black frame; active shifts flush to the shadow; disabled desaturates without shifting; error uses a pink accent"
+    }
+  },
+  "preview": {
+    "order": 15,
+    "keywords": {
+      "en": "PLAY & REPEAT",
+      "zh": "撞色 · 波点 · 顽皮"
+    },
+    "url": "https://milano-88.it",
+    "scene": "generic",
+    "brand": "Milano '88",
+    "nav": [
+      {
+        "zh": "家居",
+        "en": "Homeware"
+      },
+      {
+        "zh": "图案",
+        "en": "Patterns"
+      },
+      {
+        "zh": "派对",
+        "en": "Party"
+      }
+    ],
+    "navExt": [
+      {
+        "zh": "意大利制造",
+        "en": "Made in Italy"
+      }
+    ],
+    "heroTitle": {
+      "zh": "PLAY &",
+      "en": "PLAY &"
+    },
+    "heroTitle2": {
+      "zh": "REPEAT!",
+      "en": "REPEAT!"
+    },
+    "heroSub": {
+      "zh": "八十年代的顽皮几何。",
+      "en": "Playful geometry from the eighties."
+    },
+    "cta": {
+      "zh": "开派对",
+      "en": "Start the party"
+    },
+    "heroCaption": {
+      "zh": "波点 · 折线 · 甜品色",
+      "en": "Polka dots · Zigzags · Candy colors"
+    },
+    "features": [
+      {
+        "t": {
+          "zh": "撞色格纹",
+          "en": "Clashing checks"
+        },
+        "s": {
+          "zh": "粉蓝黄绿",
+          "en": "Pink, blue, yellow and green"
+        }
+      },
+      {
+        "t": {
+          "zh": "几何贴纸",
+          "en": "Geometric stickers"
+        },
+        "s": {
+          "zh": "圆点与折线",
+          "en": "Dots and zigzags"
+        }
+      },
+      {
+        "t": {
+          "zh": "歪斜排版",
+          "en": "Offbeat typography"
+        },
+        "s": {
+          "zh": "故意不整齐",
+          "en": "Deliberately uneven"
+        }
+      }
+    ],
+    "panel": "shapes",
+    "tokens": {
+      "bg": "#FFF4E3",
+      "fg": "#232323",
+      "sub": "#8A7A66",
+      "accent": "#FF5C8A",
+      "accentFg": "#fff",
+      "card": "#FFFFFF",
+      "cardBorder": "#232323",
+      "radius": "2px",
+      "shadow": "4px 4px 0 #232323",
+      "font": "'Helvetica Neue', 'PingFang SC', 'Noto Sans CJK SC', sans-serif",
+      "heroSize": "24px",
+      "triCards": [
+        "#FF5C8A",
+        "#FFD23F",
+        "#3EC6A8"
+      ]
+    }
+  }
+}

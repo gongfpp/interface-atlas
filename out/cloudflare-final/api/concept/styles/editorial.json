@@ -1,0 +1,319 @@
+{
+  "id": "editorial",
+  "type": "styles",
+  "status": "published",
+  "name": {
+    "zh": "杂志编辑风",
+    "en": "Editorial"
+  },
+  "aliases": [
+    "杂志编辑风",
+    "杂志风",
+    "编辑排版风",
+    "报刊风格",
+    "首字下沉那种排版",
+    "衬线大标题风",
+    "Magazine Layout",
+    "Editorial Design"
+  ],
+  "category": [
+    "Style",
+    "Visual Language"
+  ],
+  "description": {
+    "zh": "把页面当作杂志版面经营的视觉语言：衬线大标题、首字下沉、细分栏、章节 编号与发丝分隔线，图文穿插而节奏如翻页。黑白灰为底、衬线与无衬线搭配， 用版式语言讲故事，而非用装饰堆砌氛围。",
+    "en": "A visual language that lays out the page like a magazine spread: serif display headings, drop caps, hairline column rules, issue numbering and generous margins, with imagery woven into a page-turning rhythm. Black, white and grey grounds, serif-and-sans pairing — the layout tells the story, not ornament."
+  },
+  "use_when": [
+    {
+      "zh": "内容型产品：长文 数字杂志 作品集 品牌刊物",
+      "en": "Content products — long-form, digital magazines, portfolios, brand journals"
+    },
+    {
+      "zh": "品牌想传达文化质感与文字的尊严",
+      "en": "Brands that want cultural gravitas and respect for the written word"
+    },
+    {
+      "zh": "图片与文字有明确主次关系的叙事页面",
+      "en": "Narrative pages with a clear image-text hierarchy"
+    }
+  ],
+  "avoid_when": [
+    {
+      "zh": "任务型工具界面，效率优先于阅读体验",
+      "en": "Task-oriented tools where efficiency beats reading experience"
+    },
+    {
+      "zh": "需要快速扫读的仪表盘与列表",
+      "en": "Dashboards and lists meant for rapid scanning"
+    },
+    {
+      "zh": "团队缺乏排版功底，劣质衬线会暴露无遗",
+      "en": "Teams without typographic skill — bad serif work exposes itself"
+    }
+  ],
+  "tags": [
+    "editorial",
+    "magazine",
+    "typography",
+    "serif",
+    "longform"
+  ],
+  "variants": [
+    {
+      "id": "broadsheet",
+      "name": {
+        "zh": "大报风",
+        "en": "Broadsheet"
+      },
+      "note": {
+        "zh": "报纸多栏密排，黑白摄影与细栏线",
+        "en": "Newspaper columns, dense setting, B&W photography, hairline rules"
+      }
+    },
+    {
+      "id": "glossymag",
+      "name": {
+        "zh": "光面杂志",
+        "en": "Glossy Magazine"
+      },
+      "note": {
+        "zh": "大图大字留白多，时尚刊物气质",
+        "en": "Big imagery, display type, generous whitespace — fashion monthly"
+      }
+    },
+    {
+      "id": "digital-first",
+      "name": {
+        "zh": "数字编辑风",
+        "en": "Digital Editorial"
+      },
+      "note": {
+        "zh": "网页化改良，衬线标题配现代正文排版",
+        "en": "Web-adapted — serif display with modern body typography"
+      }
+    }
+  ],
+  "applicable_components": [
+    "card",
+    "navbar",
+    "breadcrumb",
+    "pagination"
+  ],
+  "related": [
+    {
+      "id": "swiss-style",
+      "relation": "similar_to"
+    },
+    {
+      "id": "minimalism",
+      "relation": "similar_to"
+    },
+    {
+      "id": "documentation",
+      "relation": "used_with"
+    },
+    {
+      "id": "card",
+      "relation": "affects"
+    },
+    {
+      "id": "navbar",
+      "relation": "affects"
+    }
+  ],
+  "demo": {
+    "component": "editorial",
+    "modes": [
+      "default",
+      "dark",
+      "variants"
+    ]
+  },
+  "playground": {
+    "task": {
+      "zh": "阅读更多进入文章目录；打开「群山间的清晨」「城市漫游指南」「慢下来的周末」「与陶艺师的一次午后谈话」全文，收藏/取消收藏并返回。关键词搜索过滤四篇文章并显示数量，清空无匹配关键词恢复目录；专栏、生活、旅行、人物、关于各有内容。",
+      "en": "Read the journal opens the index. Read Morning in the mountains, The art of wandering, A slower weekend and An afternoon with a potter, save/unsave and return. Search filters four stories and reports counts; clear a no-match query to restore them. Journal, Living, Travel, People and About reveal content."
+    },
+    "checks": [
+      {
+        "zh": "逐一操作 The Paper Room 原导航和主 CTA，检查对应内容与返回路径，不只是点击提示。",
+        "en": "Use The Paper Room’s original navigation and primary CTAs; inspect content and return paths, not just click notices."
+      },
+      {
+        "zh": "完成上述 The Paper Room 操作后修改输入或撤销，检查结果与状态同步。",
+        "en": "Complete The Paper Room task, then change inputs or undo and inspect the matching result/state."
+      },
+      {
+        "zh": "用键盘和 390px / 320px 检查重排、焦点、校验；区分工具栏重载和内部清空，核对刷新后状态复位。",
+        "en": "Check reflow, focus and validation with keyboard and 390px / 320px viewports; distinguish toolbar reload from in-page clearing and inspect reset-on-reload boundaries."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Butterick's Practical Typography",
+      "url": "https://practicaltypography.com/"
+    },
+    {
+      "name": "Wikipedia — Editorial design",
+      "url": "https://en.wikipedia.org/wiki/Editorial_design"
+    }
+  ],
+  "implementation": {
+    "css": [
+      "font-family: Georgia",
+      "font-variant-numeric: oldstyle-nums",
+      "column-count",
+      "border-top: 1px solid",
+      "text-indent"
+    ],
+    "notes": {
+      "zh": "字体是主角：标题用高对比衬线（Playfair/Georgia），正文衬线或人文无衬线， 行长控制在 60～75 字符；首字下沉用 float 加 3～4 行高度；分隔只用发丝线 （1px）与留白，配小型大写字母的眉题（letter-spacing 0.15em）；编号用 老式数字。黑白摄影或单色调图片优先，深色模式用暖黑底保持纸感。",
+      "en": "Type carries it: high-contrast serif display (Playfair/Georgia), serif or humanist sans body at 60–75 characters per line; drop caps float over 3–4 lines; separate with 1px hairlines and whitespace plus small-caps eyebrows at 0.15em tracking; oldstyle numerals for numbering. Prefer black-and-white or duotone imagery; dark mode uses warm black to keep the paper feel."
+    }
+  },
+  "prompts": {
+    "basic": {
+      "zh": "用杂志编辑风（Editorial）设计界面：衬线大标题、首字下沉、发丝分隔线与 章节编号，像经营杂志版面一样排版内容。",
+      "en": "\"Design an interface in Editorial style: serif display headings, drop caps, hairline rules and issue numbering — lay out content like a magazine spread.\""
+    },
+    "design": {
+      "zh": "编辑风设计规范：底色纸白 #FAF8F4，文字近黑 #1A1816；标题用高对比衬线 36px+，眉题用小型大写加宽字距；正文衬线 17px/1.75，行长 60～75 字符； 首字下沉 3 行；分隔用 1px 发丝线与章节编号（罗马数字或老式数字）；图片 黑白或单色调；深色模式暖黑底 #17150F 配米白文字。",
+      "en": "\"Editorial spec: paper white #FAF8F4 ground, near-black #1A1816 text; high-contrast serif headings 36px+, small-caps eyebrows with wide tracking; serif body 17px/1.75 at 60–75 characters; 3-line drop caps; 1px hairlines with Roman or oldstyle numerals; B&W or duotone imagery. Dark mode: warm black #17150F with cream text.\""
+    },
+    "implementation": {
+      "zh": "以 /styles/editorial/ 为整页入口。标题表达：THE INTERFACE REVIEW；页面气质：好的界面，也能像杂志一样动人。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"title title title\" \"notes art variants\" \"controls prompt prompt\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 大报风、光面杂志、数字编辑风，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 180ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。",
+      "en": "Build the full /en/styles/editorial/ page. Display direction: THE INTERFACE REVIEW; Interfaces can be a kind of literature.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"title title title\" \"notes art variants\" \"controls prompt prompt\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Broadsheet, Glossy Magazine, Digital Editorial. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 180ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page."
+    },
+    "agent": {
+      "zh": "以 /styles/editorial/ 为整页入口。标题表达：THE INTERFACE REVIEW；页面气质：好的界面，也能像杂志一样动人。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"title title title\" \"notes art variants\" \"controls prompt prompt\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 大报风、光面杂志、数字编辑风，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 180ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。\n\n先核对设计稿的构图、比例、字体、素材、组件和交互，再修改代码。不要把生成图当成可点击网页或实机截图；素材不含伪按钮与伪文字。验证首页始终可见可点、弹层历史、编辑保留、复制失败、键盘、移动端溢出与减少动态效果。使用 tests/atlas-pages.spec.mjs 保存真实浏览器截图与操作结果，报告未达成项。",
+      "en": "Build the full /en/styles/editorial/ page. Display direction: THE INTERFACE REVIEW; Interfaces can be a kind of literature.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"title title title\" \"notes art variants\" \"controls prompt prompt\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Broadsheet, Glossy Magazine, Digital Editorial. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 180ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page.\n\nCompare composition, proportions, typography, artwork and interactions before changing code. Never treat a generated image as a functional page or runtime screenshot. Verify Home visibility, dialog history, preserved edits, clipboard failure, keyboard, narrow layouts and reduced motion. Capture actual screenshots and outcomes with tests/atlas-pages.spec.mjs and report remaining gaps."
+    }
+  },
+  "style_spec": {
+    "typography": {
+      "zh": "斜体衬线大标题 + 衬线正文",
+      "en": "Italic serif headlines with serif body"
+    },
+    "color": {
+      "zh": "暖纸底 #FBF9F4 × 墨色 × 棕色强调",
+      "en": "Warm paper #FBF9F4, ink text, brown accents"
+    },
+    "border": {
+      "zh": "细分割线代替卡片框",
+      "en": "Hairline rules instead of card boxes"
+    },
+    "shadow": {
+      "zh": "仅照片卡带轻微投影",
+      "en": "Soft shadow on photo cards only"
+    },
+    "spacing": {
+      "zh": "分栏排版，行距宽松",
+      "en": "Multi-column layout, airy leading"
+    },
+    "motion": {
+      "zh": "150–200ms 的淡入与下划线过渡，克制不弹跳",
+      "en": "150–200ms fades and underline transitions, restrained, no bounce"
+    },
+    "states": {
+      "zh": "hover 显示下划线并转棕；focus 用墨色点线可见外框；active 下沉一像素；disabled 降为浅灰；error 用棕色强调并加斜体提示",
+      "en": "Hover reveals an underline and turns brown; focus shows a visible ink dotted frame; active sinks one pixel; disabled fades to light grey; error uses a brown accent with an italic note"
+    }
+  },
+  "preview": {
+    "order": 3,
+    "keywords": {
+      "en": "STORIES & TYPE",
+      "zh": "衬线 · 叙事 · 呼吸感"
+    },
+    "url": "https://paperroom.co",
+    "scene": "paper",
+    "brand": "The Paper Room",
+    "nav": [
+      {
+        "zh": "专栏",
+        "en": "Columns"
+      },
+      {
+        "zh": "生活",
+        "en": "Life"
+      },
+      {
+        "zh": "旅行",
+        "en": "Travel"
+      },
+      {
+        "zh": "人物",
+        "en": "People"
+      }
+    ],
+    "navExt": [
+      {
+        "zh": "🔍",
+        "en": "🔍"
+      }
+    ],
+    "heroTitle": {
+      "zh": "Good Life",
+      "en": "Good Life"
+    },
+    "heroTitle2": {
+      "zh": "in Small Things",
+      "en": "in Small Things"
+    },
+    "heroSub": {
+      "zh": "我们记录真实的生活方式、人与地方的故事，\n恰在寻常之中，藏着最动人的答案。",
+      "en": "Stories of real lives, people and places.\nThe most moving answers hide in everyday things."
+    },
+    "cta": {
+      "zh": "阅读更多 →",
+      "en": "Read more →"
+    },
+    "features": [
+      {
+        "t": {
+          "zh": "一间面朝山腰的房子",
+          "en": "A house facing the hillside"
+        },
+        "s": {
+          "zh": "2024.04.12",
+          "en": "2024.04.12"
+        }
+      },
+      {
+        "t": {
+          "zh": "城市漫游指南",
+          "en": "A guide to city wandering"
+        },
+        "s": {
+          "zh": "2024.04.09",
+          "en": "2024.04.09"
+        }
+      },
+      {
+        "t": {
+          "zh": "慢下来的周末",
+          "en": "A slower weekend"
+        },
+        "s": {
+          "zh": "2024.04.01",
+          "en": "2024.04.01"
+        }
+      }
+    ],
+    "panel": "photo",
+    "tokens": {
+      "bg": "#FBF9F4",
+      "fg": "#26241F",
+      "sub": "#8A857A",
+      "accent": "#9A6B3F",
+      "accentFg": "#fff",
+      "card": "#FFFFFF",
+      "cardBorder": "#E8E3D8",
+      "radius": "8px",
+      "font": "Georgia, 'Songti SC', 'Noto Serif CJK SC', serif",
+      "italic": true
+    }
+  }
+}

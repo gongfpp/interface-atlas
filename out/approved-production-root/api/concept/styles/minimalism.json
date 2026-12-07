@@ -1,0 +1,328 @@
+{
+  "id": "minimalism",
+  "type": "styles",
+  "status": "published",
+  "name": {
+    "zh": "极简主义",
+    "en": "Minimalism"
+  },
+  "aliases": [
+    "极简风",
+    "简约风格",
+    "性冷淡风",
+    "大量留白那种设计",
+    "性冷淡设计",
+    "Minimal",
+    "Minimalist Design",
+    "Less is more"
+  ],
+  "category": [
+    "Style",
+    "Visual Language"
+  ],
+  "description": {
+    "zh": "以\"少即是多\"为准则的视觉语言：用大量留白、克制的黑白灰配色与有限字体层级 来凸显内容本身，删除一切装饰性元素，层级完全依靠空间、字重与疏密建立。 安静、克制、内容至上是它的气质。",
+    "en": "A visual language built on \"less is more\": generous whitespace, a restrained monochrome palette and very few type scales let the content speak. All decoration is stripped away; hierarchy is created purely by space, weight and rhythm. Quiet, restrained, content-first."
+  },
+  "use_when": [
+    {
+      "zh": "内容为王的产品——阅读、写作、摄影、作品集",
+      "en": "Content-first products — reading, writing, photography, portfolios"
+    },
+    {
+      "zh": "想传达专业、克制、高端的品牌气质",
+      "en": "Conveying a professional, restrained, premium brand voice"
+    },
+    {
+      "zh": "元素少而结构清晰的页面（官网首屏、详情页）",
+      "en": "Pages with few elements and clear structure (hero, detail pages)"
+    }
+  ],
+  "avoid_when": [
+    {
+      "zh": "信息密度高的后台与数据界面，过度留白牺牲效率",
+      "en": "Dense dashboards — excessive whitespace wastes efficiency"
+    },
+    {
+      "zh": "需要情绪浓度与热闹感的营销、娱乐、节庆场景",
+      "en": "Marketing or festive contexts that need energy and warmth"
+    },
+    {
+      "zh": "可用元素很少时容易显得\"空而廉价\"，需极强排版功底兜底",
+      "en": "Without strong typographic skill it reads as empty rather than elegant"
+    }
+  ],
+  "tags": [
+    "minimal",
+    "whitespace",
+    "typography",
+    "clean",
+    "content-first"
+  ],
+  "variants": [
+    {
+      "id": "mono-minimal",
+      "name": {
+        "zh": "黑白极简",
+        "en": "Monochrome Minimal"
+      },
+      "note": {
+        "zh": "纯黑 白 灰三色，最锋利的版本",
+        "en": "Pure black, white and grey — the sharpest version"
+      }
+    },
+    {
+      "id": "flat-minimal",
+      "name": {
+        "zh": "扁平极简",
+        "en": "Flat Minimal"
+      },
+      "note": {
+        "zh": "无阴影无渐变，靠留白与字重分层",
+        "en": "No shadows or gradients; hierarchy via whitespace and weight"
+      }
+    },
+    {
+      "id": "warm-minimal",
+      "name": {
+        "zh": "暖调极简",
+        "en": "Warm Minimal"
+      },
+      "note": {
+        "zh": "米白与暖灰底色，日式 北欧的生活感",
+        "en": "Cream and warm-grey tones, Japanese or Nordic feel"
+      }
+    }
+  ],
+  "applicable_components": [
+    "button",
+    "input",
+    "card",
+    "navbar"
+  ],
+  "applicable_pages": [
+    "landing-page",
+    "profile"
+  ],
+  "related": [
+    {
+      "id": "flat-design",
+      "relation": "similar_to"
+    },
+    {
+      "id": "swiss-style",
+      "relation": "similar_to"
+    },
+    {
+      "id": "editorial",
+      "relation": "similar_to"
+    },
+    {
+      "id": "button",
+      "relation": "affects"
+    },
+    {
+      "id": "card",
+      "relation": "affects"
+    }
+  ],
+  "demo": {
+    "component": "minimalism",
+    "modes": [
+      "default",
+      "dark",
+      "variants"
+    ]
+  },
+  "playground": {
+    "task": {
+      "zh": "立即体验进入专注设备系列，立即购买查看设备规格和款式；切换三条生活灵感，选择设备并查看本地购物结果，不创建订单。",
+      "en": "Explore Lumo opens the focus-device collection; Shop now shows device specifications and finishes. Cycle three daily rituals, select a device and inspect the local shopping result without placing an order."
+    },
+    "checks": [
+      {
+        "zh": "逐一操作 LUMO 原导航和主 CTA，检查对应内容与返回路径，不只是点击提示。",
+        "en": "Use LUMO’s original navigation and primary CTAs; inspect content and return paths, not just click notices."
+      },
+      {
+        "zh": "完成上述 LUMO 操作后修改输入或撤销，检查结果与状态同步。",
+        "en": "Complete the LUMO task, then change inputs or undo and inspect the matching result/state."
+      },
+      {
+        "zh": "用键盘和 390px / 320px 检查重排、焦点、校验；区分工具栏重载和内部清空，核对刷新后状态复位。",
+        "en": "Check reflow, focus and validation with keyboard and 390px / 320px viewports; distinguish toolbar reload from in-page clearing and inspect reset-on-reload boundaries."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Apple HIG — Visual Design",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/visual-design"
+    },
+    {
+      "name": "Dieter Rams — 10 Principles of Good Design",
+      "url": "https://www.vitsoe.com/us/about/good-design"
+    }
+  ],
+  "implementation": {
+    "css": [
+      "whitespace",
+      "font-weight",
+      "letter-spacing",
+      "border: 1px solid",
+      "grid"
+    ],
+    "notes": {
+      "zh": "核心是排版与留白：建立 3 档以内的字号层级与克制的行高；配色收敛到黑 白 灰 外加至多一个强调色；边框只用 1px 发丝线或干脆用留白分隔；按钮以实心黑或 描边两种形态为主，禁用投影与渐变。先删到不能再删，再谈精致。",
+      "en": "Typography and whitespace carry the design: at most three type sizes with restrained line-height; a palette of black, white, grey plus at most one accent; separate with 1px hairlines or pure space instead of boxes; buttons are solid black or outlined, no shadows or gradients. Remove everything first, then refine what remains."
+    }
+  },
+  "prompts": {
+    "basic": {
+      "zh": "用极简主义风格（Minimalism）设计界面：大量留白、黑白灰配色、无装饰，层级靠字号字重与空间建立。",
+      "en": "\"Design an interface in Minimalism style: generous whitespace, a monochrome palette, zero decoration, hierarchy built from type scale and space alone.\""
+    },
+    "design": {
+      "zh": "极简主义风格设计规范：底色纯白，文字近黑（#111）；字号层级 3 档以内，标题 用大字号加收紧字距；配色只有黑 白 灰 + 一个强调色；分隔用 1px 发丝线或留白， 禁止投影 渐变 纹理；按钮为实心黑或 1px 描边两种；整体留白至少是内容高度的 一半。支持深色模式（近黑底 反白字）。",
+      "en": "Minimalism design spec: pure white surface, near-black text (#111); at most three type sizes with tight heading tracking; palette limited to black, white, grey plus one accent; separate with 1px hairlines or whitespace — no shadows, gradients or textures; buttons are solid black or 1px outlined; whitespace at least half the content height. Dark mode: near-black surface, inverted text."
+    },
+    "implementation": {
+      "zh": "以 /styles/minimalism/ 为整页入口。标题表达：A quieter way.；页面气质：让界面，留一点呼吸。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"title title\" \"art art\" \"notes variants\" \"prompt controls\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 黑白极简、扁平极简、暖调极简，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 200ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。",
+      "en": "Build the full /en/styles/minimalism/ page. Display direction: A quieter way.; Leave a little room to breathe.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"title title\" \"art art\" \"notes variants\" \"prompt controls\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Monochrome Minimal, Flat Minimal, Warm Minimal. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 200ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page."
+    },
+    "agent": {
+      "zh": "以 /styles/minimalism/ 为整页入口。标题表达：A quieter way.；页面气质：让界面，留一点呼吸。。按最新整页图像提案设计布局、字体、图形、材质与组件；桌面区域构图为 \"title title\" \"art art\" \"notes variants\" \"prompt controls\"，不能只换颜色。\n\n首页入口固定在左上角，图标加“首页”，点击区域至少 44×44px；手机上不收进菜单。变体只使用 黑白极简、扁平极简、暖调极简，切换同步材质、构图或控件与提示词；保留用户已编辑文字。详情通过原生 dialog 打开，支持 Escape、焦点归还和浏览器前进后退。保留收藏、语言切换、风格指南与可编辑提示词；复制失败选中文本供手动复制。当前风格过渡基准 200ms，减少动态效果时取消动画。桌面、390px、320px 按内容重排。\n\n实现入口为 src/components/atlas/AtlasPage.astro；逐风格顺序在 src/lib/atlas-designs.ts；交互在 src/lib/atlas-runtime.ts；整页样式在 src/styles/atlas-pages.css。既有 /style-scenes/ 独立案例保留，但不要重新嵌入详情页。\n\n先核对设计稿的构图、比例、字体、素材、组件和交互，再修改代码。不要把生成图当成可点击网页或实机截图；素材不含伪按钮与伪文字。验证首页始终可见可点、弹层历史、编辑保留、复制失败、键盘、移动端溢出与减少动态效果。使用 tests/atlas-pages.spec.mjs 保存真实浏览器截图与操作结果，报告未达成项。",
+      "en": "Build the full /en/styles/minimalism/ page. Display direction: A quieter way.; Leave a little room to breathe.. Follow the latest whole-page image proposal for layout, typography, artwork, materials and components. Desktop grid areas: \"title title\" \"art art\" \"notes variants\" \"prompt controls\". Do not just recolour a template.\n\nKeep an icon plus Home link fixed at the top left, at least 44×44px, visible on mobile without opening a menu. Variants: Monochrome Minimal, Flat Minimal, Warm Minimal. Update the design and prompt without overwriting manual edits. Native dialogs support Escape, focus return and browser Back/Forward. Preserve saves, locale switching, style guide and editable prompts; select text for manual copy when clipboard access fails. Base transition: 200ms, disabled with reduced motion. Reflow at desktop, 390px and 320px.\n\nUse AtlasPage.astro, atlas-designs.ts, atlas-runtime.ts and atlas-pages.css. Keep the legacy /style-scenes/ examples separate; do not embed them into the detail page.\n\nCompare composition, proportions, typography, artwork and interactions before changing code. Never treat a generated image as a functional page or runtime screenshot. Verify Home visibility, dialog history, preserved edits, clipboard failure, keyboard, narrow layouts and reduced motion. Capture actual screenshots and outcomes with tests/atlas-pages.spec.mjs and report remaining gaps."
+    }
+  },
+  "style_spec": {
+    "typography": {
+      "zh": "衬线大标题 + 无衬线灰阶正文",
+      "en": "Serif display with grey sans body"
+    },
+    "color": {
+      "zh": "米白 #FAFAF8 × 近黑 #161513，单一强调色",
+      "en": "Off-white #FAFAF8 × near-black #161513, one accent"
+    },
+    "border": {
+      "zh": "无边框，或 1px #EDEDE9 细分隔线",
+      "en": "Frameless; 1px #EDEDE9 hairlines at most"
+    },
+    "shadow": {
+      "zh": "几乎无阴影，层次靠灰度",
+      "en": "No shadows — depth via greyscale"
+    },
+    "spacing": {
+      "zh": "极大留白，宽松的 8pt 网格",
+      "en": "Generous whitespace on a relaxed 8pt grid"
+    },
+    "motion": {
+      "zh": "150ms 内只做颜色与透明度过渡，无位移",
+      "en": "Colours and opacity only, under 150ms, no movement"
+    },
+    "states": {
+      "zh": "hover 只变颜色；focus 用黑色发丝可见外框；active 轻微加深；disabled 降到 40% 不透明；error 用单一红",
+      "en": "Hover changes colour only; focus shows a black hairline ring; active darkens slightly; disabled drops to 40% opacity; error uses a single red"
+    }
+  },
+  "preview": {
+    "order": 1,
+    "keywords": {
+      "en": "LESS. BUT BETTER.",
+      "zh": "留白 · 克制 · 内容优先"
+    },
+    "url": "https://lumo.space",
+    "scene": "lumo",
+    "brand": "LUMO",
+    "nav": [
+      {
+        "zh": "产品",
+        "en": "Product"
+      },
+      {
+        "zh": "关于",
+        "en": "About"
+      },
+      {
+        "zh": "灵感",
+        "en": "Inspiration"
+      },
+      {
+        "zh": "支持",
+        "en": "Support"
+      }
+    ],
+    "navExt": [
+      {
+        "zh": "更多干扰 更纯粹生活",
+        "en": "Fewer distractions. A simpler life."
+      }
+    ],
+    "heroTitle": {
+      "zh": "A calmer",
+      "en": "A calmer"
+    },
+    "heroTitle2": {
+      "zh": "digital life",
+      "en": "digital life"
+    },
+    "heroSub": {
+      "zh": "简洁的工具，成就更专注的你。",
+      "en": "Simple tools for a more focused you."
+    },
+    "cta": {
+      "zh": "立即体验 →",
+      "en": "Try it now →"
+    },
+    "heroCaption": {
+      "zh": "让专注成为一种日常",
+      "en": "Make focus an everyday habit"
+    },
+    "features": [
+      {
+        "t": {
+          "zh": "专注模式",
+          "en": "Focus mode"
+        },
+        "s": {
+          "zh": "屏蔽一切打扰",
+          "en": "Keep distractions away"
+        }
+      },
+      {
+        "t": {
+          "zh": "极简界面",
+          "en": "Minimal interface"
+        },
+        "s": {
+          "zh": "只留下必要",
+          "en": "Keep only what matters"
+        }
+      },
+      {
+        "t": {
+          "zh": "自然提醒",
+          "en": "Gentle reminders"
+        },
+        "s": {
+          "zh": "轻声不吵闹",
+          "en": "Quiet, unobtrusive nudges"
+        }
+      }
+    ],
+    "panel": "device",
+    "tokens": {
+      "bg": "#FBFBF9",
+      "fg": "#161513",
+      "sub": "#9B9B95",
+      "accent": "#161513",
+      "accentFg": "#fff",
+      "card": "#FFFFFF",
+      "cardBorder": "#EDEDE9",
+      "radius": "14px",
+      "shadow": "0 1px 2px rgba(0,0,0,.04)",
+      "font": "Georgia, 'Songti SC', 'Noto Serif CJK SC', serif",
+      "heroSize": "26px"
+    }
+  }
+}

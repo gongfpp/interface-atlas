@@ -1,0 +1,14 @@
+const root=document.body,tune=document.querySelector('#tune'),act=document.querySelector('#experiment-action'),status=document.querySelector('#experiment-status');
+tune.addEventListener('input',()=>{root.style.setProperty(tune.dataset.prop,tune.value);document.querySelector('#tune-value').value=tune.value;status.textContent=tune.labels[0].textContent.trim()+'，样本已更新。'});
+let step=0;
+act.addEventListener('click',()=>{const on=act.getAttribute('aria-pressed')!=='true';act.setAttribute('aria-pressed',String(on));root.classList.toggle('active-experiment',on);status.textContent=on?'已应用，点击可返回原状态。':'已返回原状态。';const kind=act.dataset.action;
+if(kind==='step'){step=(step+1)%3;root.style.setProperty('--progress',(step+1)*100/3);tune.value=Math.round((step+1)*100/3);document.querySelector('#tune-value').value=tune.value;status.textContent='当前步骤 '+(step+1)+' / 3';document.querySelectorAll('.flat-map span').forEach((el,i)=>el.style.opacity=i===step?'1':'.45')}
+if(kind==='pixels'){document.querySelectorAll('#pixel button').forEach(b=>{b.classList.toggle('on');b.setAttribute('aria-pressed',String(b.classList.contains('on')))})}
+if(kind==='task')status.textContent=on?'✓ 已完成「整理组件灵感」':'待办：整理组件灵感';
+if(kind==='load')status.textContent=on?'加载完成 / READY':'等待开始 / IDLE';
+if(kind==='sequence')status.textContent=on?'视觉序列运行中，点击停止（无音频）':'视觉序列已停止';
+});
+// 每页依据阅读逻辑安排正文，避免相同的模块顺序。
+const slug=root.classList[0],page=document.querySelector('.page');const order={
+'minimalism':['hero','principles','lab','prompt'],'swiss-style':['hero','lab','principles','prompt'],'editorial':['hero','principles','prompt','lab'],'glassmorphism':['hero','lab','prompt','principles'],'bento-grid':['hero','lab','principles','prompt'],'neumorphism':['hero','lab','prompt','principles'],'skeuomorphism':['hero','lab','principles','prompt'],'brutalism':['hero','prompt','lab','principles'],'neobrutalism':['hero','lab','prompt','principles'],'retro-web':['hero','lab','prompt','principles'],'flat-design':['hero','lab','principles','prompt'],'bauhaus':['hero','principles','lab','prompt'],'y2k':['hero','lab','principles','prompt'],'cyberpunk':['hero','lab','prompt','principles'],'memphis':['hero','principles','lab','prompt'],'retro-futurism':['hero','lab','prompt','principles'],'claymorphism':['hero','lab','principles','prompt'],'aurora':['hero','prompt','lab','principles'],'organic':['hero','principles','lab','prompt'],'art-deco':['hero','principles','lab','prompt'],'corporate-memphis':['hero','lab','principles','prompt'],'hand-drawn':['hero','prompt','lab','principles'],'liquid-glass':['hero','lab','principles','prompt'],'pixel-art':['hero','lab','prompt','principles'],'vaporwave':['hero','lab','prompt','principles']};
+const anchor=page.querySelector('.reference')||page.querySelector('.footer');for(const cls of order[slug]||[])page.insertBefore(page.querySelector('.'+cls),anchor);
