@@ -2,16 +2,16 @@ import { test, expect } from '@playwright/test';
 
 async function capture(page, { late = false, disabled = false } = {}) {
   await page.addInitScript(({ late, disabled }) => {
-    if (disabled) localStorage.setItem('umami.disabled', '1');
+    if (disabled) localStorage.setItem('pvuv.disabled', '1');
     window.__analytics = [];
     window.__installTracker = () => {
-      window.umami = { track(name, data) {
+      window.pvuv = (cmd, name, data) => {
+        if (cmd !== 'event') return;
         const item = { name, data };
         window.__analytics.push(item);
         const history = JSON.parse(sessionStorage.getItem('analytics-test') || '[]');
         sessionStorage.setItem('analytics-test', JSON.stringify([...history, item]));
-        return Promise.resolve();
-      } };
+      };
       window.dispatchEvent(new Event('ia:analytics-ready'));
     };
     if (!late) window.__installTracker();
@@ -96,7 +96,7 @@ test('新页面在会话过期后换匿名编号，存储受限时仍可正常�
   await page.addInitScript(() => {
     Storage.prototype.getItem = () => { throw new Error('unavailable'); };
     Storage.prototype.setItem = () => { throw new Error('unavailable'); };
-    window.umami = { track(name, data) { window.__analytics.push({ name, data }); } };
+    window.pvuv = (cmd, name, data) => { if (cmd === 'event') window.__analytics.push({ name, data }); };
   });
   await page.goto('/');
   await page.locator('#theme-toggle').click();
@@ -193,7 +193,7 @@ test('匿名排除设置与预览页停止事件采集', async ({ page }) => {
   await page.goto('/');
   await page.locator('#theme-toggle').click();
   expect(await events(page)).toEqual([]);
-  await page.evaluate(() => localStorage.removeItem('umami.disabled'));
+  await page.evaluate(() => localStorage.removeItem('pvuv.disabled'));
   await page.route('**/*', async route => {
     if (route.request().resourceType() !== 'document') return route.continue();
     const response = await route.fetch();
@@ -209,7 +209,7 @@ test('统计脚本延迟加载保留到达和早期点击，失败不阻塞交�
   await page.route('**/*', async route => {
     if (route.request().resourceType() !== 'document') return route.continue();
     const response = await route.fetch();
-    await route.fulfill({ response, body: (await response.text()).replace('</head>', '<script data-website-id="test"></script></head>') });
+    await route.fulfill({ response, body: (await response.text()).replace('</head>', '<script data-site="test"></script></head>') });
   });
   await page.goto('/');
   await page.locator('#theme-toggle').click();
@@ -217,7 +217,7 @@ test('统计脚本延迟加载保留到达和早期点击，失败不阻塞交�
   await page.evaluate(() => window.__installTracker());
   await expect.poll(async () => (await events(page)).length).toBeGreaterThanOrEqual(2);
   expect((await events(page))[0].name).toBe('page-arrival');
-  await page.evaluate(() => { window.umami.track = () => Promise.reject(new Error('offline')); });
+  await page.evaluate(() => { window.pvuv = () => { throw new Error('offline'); }; });
   const wasDark = await page.locator('html').evaluate(el => el.classList.contains('dark'));
   await page.locator('#theme-toggle').click();
   expect(await page.locator('html').evaluate(el => el.classList.contains('dark'))).toBe(!wasDark);

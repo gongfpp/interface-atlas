@@ -54,10 +54,11 @@ const themeScript = `
         event.viewTransition?.ready.catch(() => {});
       });
     </script>
-    {/* Umami 埋点（PRD §27a）：PUBLIC_UMAMI_SRC + PUBLIC_UMAMI_ID 配置后启用 */}
-    {import.meta.env.PUBLIC_PREVIEW !== 'true' && import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUBLIC_UMAMI_ID && (
-      <script is:inline defer src={import.meta.env.PUBLIC_UMAMI_SRC} data-website-id={import.meta.env.PUBLIC_UMAMI_ID}
-        data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-performance="true"
+    {/* PVUV.ai 埋点（哥飞系）：PUBLIC_PVUV_SITE_ID 配置后启用 */}
+    {import.meta.env.PUBLIC_PREVIEW !== 'true' && import.meta.env.PUBLIC_PVUV_SITE_ID && (
+      <script is:inline defer src="https://www.pvuv.ai/f.js"
+        data-site={import.meta.env.PUBLIC_PVUV_SITE_ID}
+        data-api="https://in.pvuv.ai"
         onload="window.dispatchEvent(new Event('ia:analytics-ready'))"></script>
     )}
     {/* Cloudflare Web Analytics（无 cookie 访客统计）：PUBLIC_CF_BEACON_TOKEN 配置后启用 */}

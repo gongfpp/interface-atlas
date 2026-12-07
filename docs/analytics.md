@@ -1,8 +1,8 @@
 # 访问与行为统计
 
-生产站沿用 Umami Cloud，网站 ID 由源仓库 Actions Variables 中的 `PUBLIC_UMAMI_ID` 配置。GitHub Pages 没有日志接收端，所有行为统计直接发给 Umami；`PUBLIC_LOG_API=off`，不向静态站的 `/api/log-*` 发送请求。
+生产站使用 [PVUV.ai](https://www.pvuv.ai/)，网站 ID 由源仓库 Actions Variables 中的 `PUBLIC_PVUV_SITE_ID` 配置。GitHub Pages 没有日志接收端，所有行为统计直接发给 PVUV；`PUBLIC_LOG_API=off`，不向静态站的 `/api/log-*` 发送请求。原有 Umami 接入已于 2026-12-07 移除；下表中的事件名和属性仍由本站代码通过 `pvuv('event', name, props)` 上报，后台展示、漏斗与可用报告以 PVUV 为准。
 
-在 [Umami Cloud](https://cloud.umami.is/) 登录已有账号，选择界面图谱对应的网站。网站概览看访问量、访客、来源、设备、地区和热门页面；Events 的 Properties 查看下表中的事件属性分布。Journey 可分析从首页开始的实际页面访问路径及流失，权限和可用报告以账号套餐为准。站点不公开统计后台或访问凭据。
+在 PVUV 控制台选择 `atlas.gongfpp.icu` 站点，查看访问量、访客、来源、设备、地区和热门页面；自定义事件在 Goals / Events 中按名称和属性查看。站点不公开统计后台或访问凭据。
 
 | 问题 | 事件与查看方式 |
 | --- | --- |
@@ -18,7 +18,7 @@
 | 哪些 Prompt 被带走？ | `prompt-copy` 记录成功复制的 concept / layer / style / mode / variant / source；Agent 任务为 `layer=agent`。图库另有 `prompt_locale`，参考册使用 `notebook-copy`。普通按钮点击仅表示尝试，不能当作复制成功。 |
 | 在哪里手动复制、剪切、粘贴？ | `clipboard-copy` / `clipboard-cut` / `clipboard-paste` → region / target / label，只记录操作位置。程序复制另外记录 API 成功结果；站外粘贴与具体外部 Coding Agent 无法被本站观察。 |
 | 哪些选择被改变？ | `control-change` 记录选择控件的位置，不记录输入值。关键实验室、Prompt 和动效操作通过可读 label 标识；ui-click 的 `state_before` 保存操作前的 aria 状态。 |
-| 加载慢不慢？ | Umami 脚本启用 `data-performance=true`，由该服务采集浏览器支持的 Core Web Vitals。 |
+| 加载慢不慢？ | PVUV 脚本采集浏览器支持的 Core Web Vitals，并可在站点后台查看。 |
 
 所有自定义事件附带 `page`、`locale`、`page_type` 和 `schema=2`，以及 `session_id`、`visit_id`、`page_step`、`sequence`、`session_sequence`、`event_time`、`session_started`、`entry_page`、`entry_source`、`embedded`。因此成功复制、搜索等业务事件也能与访问和点击串联，而非各自独立计数。
 
@@ -28,12 +28,12 @@
 
 前台每 30 秒上报 `page-engagement`，其中 `visible_delta_ms` / `active_delta_ms` 为相对上一次心跳的增量，其他时长字段为本次访问累计值。切后台时上报 `page-hidden`，回前台上报 `page-resume`。**不能把心跳、隐藏、离开事件中的累计时长直接相加**；完整访问使用 `page-leave`，缺少离开事件时用同一 `visit_id` 的最后快照，心跳增量可用于观察进行中的访问。短于 30 秒的访问由离开/隐藏快照覆盖。
 
-`pagehide` 每次仅结算一次；BFCache 返回重新建立访问 ID 和计时周期，不重复注册监听。浏览器强退、系统杀进程、断网、拦截插件或服务额度限制仍可能导致漏报，无法从浏览器可靠区分“关闭标签”与“关闭整个浏览器”。`page-hidden` 不是退出。Umami 当前脚本使用 `fetch(..., { keepalive: true })` 发送事件，早期操作在脚本加载前最多暂存 100 条、等待 30 秒，失败不阻塞产品功能。
+`pagehide` 每次仅结算一次；BFCache 返回重新建立访问 ID 和计时周期，不重复注册监听。浏览器强退、系统杀进程、断网、拦截插件或服务额度限制仍可能导致漏报，无法从浏览器可靠区分“关闭标签”与“关闭整个浏览器”。`page-hidden` 不是退出。事件在脚本加载前由本站内存队列暂存，最多 100 条、等待 30 秒；PVUV 脚本加载后按序补发，失败不阻塞产品功能。
 
-不读取输入值、按键内容、参考册正文、评论或剪贴板正文；手动复制仅用选区所在 DOM 定位，不读取选中文字。查询参数与 hash 不进入自动 pageview。区块/操作标签由代码明确标记，便于后续给重要入口补充可读名称。页面页脚有统计说明；尊重 Do Not Track 和 `localStorage['umami.disabled']='1'`。`PUBLIC_PREVIEW=true` 时不注入统计脚本、不采集事件。未配置 Umami 的本地构建不采集，测试通过替身验证，不把自动回归访问送到生产统计。
+不读取输入值、按键内容、参考册正文、评论或剪贴板正文；手动复制仅用选区所在 DOM 定位，不读取选中文字。查询参数与 hash 不进入自动 pageview。区块/操作标签由代码明确标记，便于后续给重要入口补充可读名称。页面页脚有统计说明；尊重 Do Not Track 和 `localStorage['pvuv.disabled']='1'`（兼容旧键 `umami.disabled`）。`PUBLIC_PREVIEW=true` 时不注入统计脚本、不采集事件。未配置 PVUV 的本地构建不采集，测试通过替身验证，不把自动回归访问送到生产统计。
 
 ## 验证与发布
 
 `tests/analytics.spec.mjs` 覆盖首页点击及下一页来源、时长与后台排除、滚动去重、搜索原文排除及键盘跳转、BFCache 事件恢复、排除设置、预览停采、脚本延迟及故障。时长使用浏览器虚拟时钟，隐藏和 BFCache 恢复使用生命周期事件模拟；普通首页到详情页的跳转及离开使用真实导航。
 
-发布仍由 `.github/workflows/deploy-web.yml` 在同一提交上验证后增量构建到公开仓库；不能只根据源码 push 判断线上生效。发布后检查线上 HTML 的统计属性和新脚本，并实际观察 Umami 接收事件。已有数据不会补出此次增加的历史字段，新增统计只从新版本生效时开始。
+发布仍由 `.github/workflows/deploy-web.yml` 在同一提交上验证后增量构建到公开仓库；不能只根据源码 push 判断线上生效。发布后检查线上 HTML 的统计属性和新脚本，并实际观察 PVUV 接收事件。已有数据不会补出此次增加的历史字段，新增统计只从新版本生效时开始。

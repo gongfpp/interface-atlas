@@ -4,9 +4,8 @@ export type TrackProps = Record<string, string | number | boolean>;
 
 declare global {
   interface Window {
-    umami?: {
-      track: (event: string, data?: TrackProps) => void | Promise<unknown>;
-    };
+    /** pvuv('event', name, props) — 哥飞 PVUV.ai 的自定义事件 API。 */
+    pvuv?: (cmd: 'event', name: string, props?: TrackProps) => void;
   }
 }
 
@@ -107,19 +106,18 @@ export function analyticsAllowed() {
 }
 
 function localStorageOptOut() {
-  try { return localStorage.getItem('umami.disabled'); } catch { return null; }
+  try { return localStorage.getItem('pvuv.disabled') || localStorage.getItem('umami.disabled'); } catch { return null; }
 }
 
 function send(event: string, data: TrackProps) {
   try {
-    const result = window.umami?.track(event, data);
-    if (result instanceof Promise) void result.catch(() => {});
+    window.pvuv?.('event', event, data);
   } catch { /* 统计服务不可用时不影响交互 */ }
 }
 
 /** 脚本晚加载时保留最早的访问与操作；队列和等待都有上限。 */
 export function flushTracking() {
-  if (!window.umami || !analyticsAllowed()) return;
+  if (!window.pvuv || !analyticsAllowed()) return;
   if (retry) clearTimeout(retry);
   retry = undefined;
   while (pending.length) {
@@ -129,7 +127,7 @@ export function flushTracking() {
 }
 
 /**
- * 可选自定义事件埋点（PRD §27a）：配置了 Umami 时上报，未配置或失败时静默。
+ * 可选自定义事件埋点（PRD §27a）：配置了 PVUV.ai 时上报，未配置或失败时静默。
  * 约定：不要上报查询原文等可能含 PII 的字段；查询原文只走 /api/log-search（双端清洗 + TTL）。
  */
 export function track(event: string, data?: TrackProps) {
@@ -143,16 +141,16 @@ export function track(event: string, data?: TrackProps) {
     page_type: page.replace(/^\/en(?=\/|$)/, '').split('/')[1] || 'home',
     schema: 2,
   };
-  if (window.umami) {
+  if (window.pvuv) {
     flushTracking();
     send(event, payload);
-  } else if (document.querySelector('script[data-website-id]') && attempts < 120) {
+  } else if (document.querySelector('script[data-site]') && attempts < 120) {
     if (pending.length < 100) pending.push({ event, data: payload });
     if (!retry) {
       const poll = () => {
         retry = undefined;
         attempts += 1;
-        if (window.umami) flushTracking();
+        if (window.pvuv) flushTracking();
         else if (attempts < 120) retry = setTimeout(poll, 250);
         else pending.length = 0;
       };

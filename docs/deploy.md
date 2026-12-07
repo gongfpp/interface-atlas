@@ -37,12 +37,11 @@
 
 analytics 变量要配在**源仓库** **Settings → Secrets and variables → Actions → Variables**（随 `deploy-web.yml` 注入构建）：
 
-- `PUBLIC_UMAMI_SRC`：Umami 脚本地址，如 `https://cloud.umami.is/script.js`（Umami Cloud）或自建实例 `https://umami.example.com/script.js`
-- `PUBLIC_UMAMI_ID`：Umami 网站 ID
+- `PUBLIC_PVUV_SITE_ID`：PVUV.ai 网站 ID（本站在 PVUV 控制台的 site_id）
 - 可选 `PUBLIC_CF_BEACON_TOKEN`：Cloudflare Web Analytics token（支持非 Cloudflare 站点，无 cookie）
 
 配好后重新运行 “Deploy site to interface-atlas-web” 工作流即可生效；未配置则自动跳过。访问/时长/退出、全局点击、首页去向、区块曝光、搜索结果与复制事件，以及后台查看方式、指标口径和漏报边界见 [访问与行为统计](./analytics.md)。预览不采集，自动 pageview 排除查询参数与 hash。
-命令行设置：`gh variable set PUBLIC_UMAMI_SRC --body '…'`、`gh variable set PUBLIC_UMAMI_ID --body '…'`。
+命令行设置：`gh variable set PUBLIC_PVUV_SITE_ID --body '…'`。
 
 ## 腾讯云 EdgeOne Makers
 
@@ -63,7 +62,7 @@ analytics 变量要配在**源仓库** **Settings → Secrets and variables → 
 - 在源仓库配置 GitHub Secret `CLOUDFLARE_API_TOKEN`（需本账号 Pages 编辑权限），以及 Variable `CLOUDFLARE_ACCOUNT_ID`。凭据值不入库。
 - `deploy-cloudflare` 在完整检查通过后使用 Node 22、`npm ci`、`npm run build`，然后用固定版本 Wrangler 上传 `dist/`。
 - 构建设置 `PUBLIC_BASE_PATH=/`、`PUBLIC_SITE_URL=https://interface-atlas-9po.pages.dev`、`PUBLIC_LOG_API=off`。
-- 从 `dist/` 内执行上传，仅部署静态成品，不自动启用源码目录中的 Functions 或 KV。三站沿用同一组 Umami / Web Analytics 构建变量。
+- 从 `dist/` 内执行上传，仅部署静态成品，不自动启用源码目录中的 Functions 或 KV。三站沿用同一组 PVUV / Web Analytics 构建变量。
 
 ### 可选 KV 后端（当前镜像未启用）
 
