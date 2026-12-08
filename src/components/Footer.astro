@@ -25,6 +25,12 @@ const { locale } = Astro.props;
       <a class="hover:text-accent" href="https://github.com/gongfpp/interface-atlas/issues" target="_blank" rel="noopener noreferrer">
         {locale === 'zh' ? '问题与建议' : 'Issues & suggestions'}
       </a>
+      <a class="hover:text-accent" href={localePath('/about', locale)}>
+        {locale === 'zh' ? '关于与联系' : 'About & contact'}
+      </a>
+      <a class="hover:text-accent" href={localePath('/privacy', locale)}>
+        {locale === 'zh' ? '本站隐私与条款' : 'Site privacy & terms'}
+      </a>
       <a class="hover:text-accent" href={locale === 'zh' ? 'https://gongfpp.icu/privacy/' : 'https://gongfpp.icu/privacy/#en'}>
         {locale === 'zh' ? '隐私政策' : 'Privacy policy'}
       </a>

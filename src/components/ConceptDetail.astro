@@ -14,6 +14,7 @@ import { conceptPath, resolveRelated, getAllConcepts, type Concept } from '@/lib
 import { comparePath } from '@/lib/compare';
 import { getStylePreviews } from '@/lib/style-previews';
 import { TYPE_LABELS, localePath, withBase, type Locale } from '@/lib/i18n';
+import { buildArticleJsonLd } from '@/lib/seo';
 
 interface Props {
   concept: Concept;
@@ -45,14 +46,33 @@ const references = (await getCollection('gallery')).filter(g => g.data.status ==
 const unifiedLab = Boolean(d.demo && !styleSpec && concept.conceptType !== 'motion');
 const sectionTitle = 'mb-4 font-serif text-xl font-semibold';
 const card = 'rounded-xl border border-line bg-raised p-5';
-const defaultTitle = `${d.name[locale]}（${d.name[otherLocale]}）· ${TYPE_LABELS[concept.conceptType][locale]}`;
+const siteName = locale === 'zh' ? '界面图谱' : 'Interface Atlas';
+const defaultTitle = locale === 'zh'
+  ? `${d.name.zh}（${d.name.en}）· ${TYPE_LABELS[concept.conceptType].zh}`
+  : `${d.name.en} · ${TYPE_LABELS[concept.conceptType].en}`;
+const pageTitle = d.seo_title ? `${d.seo_title[locale]} · ${siteName}` : `${defaultTitle} · ${siteName}`;
+const pageDescription = d.description[locale].slice(0, 155);
+const origin = import.meta.env.PUBLIC_CANONICAL_SITE_URL || Astro.site?.origin || Astro.url.origin;
+const jsonLd = buildArticleJsonLd({
+  origin,
+  locale,
+  path: `/${concept.conceptType}/${concept.id}`,
+  categoryPath: `/${concept.conceptType}`,
+  categoryLabel: TYPE_LABELS[concept.conceptType][locale],
+  headline: d.seo_title ? d.seo_title[locale] : d.name[locale],
+  name: d.name[locale],
+  description: pageDescription,
+  about: d.name.en,
+});
 ---
 
 <BaseLayout
-  title={d.seo_title ? `${d.seo_title[locale]} · ${locale === 'zh' ? '界面图谱' : 'Interface Atlas'}` : `${defaultTitle} · 界面图谱`}
-  description={d.description[locale].slice(0, 150)}
+  title={pageTitle}
+  description={pageDescription}
   locale={locale}
   enPath={`/${concept.conceptType}/${concept.id}`}
+  ogType="article"
+  jsonLd={jsonLd}
   stickyHeader={!styleSpec}
 >
   <article class="pt-10 min-w-0">

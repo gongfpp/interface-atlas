@@ -8,6 +8,7 @@ import SearchDialog from '@/islands/SearchDialog';
 import { type Locale, localePath, stripBase, withBase } from '@/lib/i18n';
 import { analyticsIdentityScript } from '@/lib/analytics-identity';
 import { analyticsScriptConfig } from '@/lib/analytics-config';
+import { normalizeSeoPath } from '@/lib/seo';
 
 interface Props {
   title: string;
@@ -15,6 +16,14 @@ interface Props {
   locale: Locale;
   /** 英文版对应路径，用于 hreflang；无则视为无镜像 */
   enPath?: string;
+  /** Open Graph 类型，详情页传 article */
+  ogType?: 'website' | 'article';
+  /** 社交分享封面图路径（相对站点根路径或完整 URL） */
+  ogImage?: string;
+  /** 禁止搜索引擎索引（如 404 页） */
+  noindex?: boolean;
+  /** Schema.org JSON-LD 结构化数据 */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** 落地即打开命令面板（/search 页用；避免依赖事件派发时机） */
   autoOpenSearch?: boolean;
   /** 完整交互视口不应被外层吸顶导航覆盖；其它页面保持默认。 */
@@ -23,14 +32,36 @@ interface Props {
   immersiveStyle?: string;
 }
 
-const { title, description, locale, enPath, autoOpenSearch = false, stickyHeader = true, immersiveStyle } = Astro.props;
+const {
+  title,
+  description,
+  locale,
+  enPath,
+  ogType = 'website',
+  ogImage,
+  noindex = false,
+  jsonLd,
+  autoOpenSearch = false,
+  stickyHeader = true,
+  immersiveStyle,
+} = Astro.props;
 const canonicalSite = import.meta.env.PUBLIC_CANONICAL_SITE_URL;
 const searchUrl = (path: string) => new URL(canonicalSite ? stripBase(path) : path, canonicalSite || Astro.site);
-const canonical = searchUrl(Astro.url.pathname);
+const canonical = searchUrl(normalizeSeoPath(Astro.url.pathname));
 const alternates = enPath && {
-  zh: searchUrl(`${localePath(enPath, 'zh').replace(/\/+$/, '')}/`),
-  en: searchUrl(`${localePath(enPath, 'en').replace(/\/+$/, '')}/`),
+  zh: searchUrl(normalizeSeoPath(localePath(enPath, 'zh'))),
+  en: searchUrl(normalizeSeoPath(localePath(enPath, 'en'))),
 };
+const siteName = locale === 'zh' ? '界面图谱 Interface Atlas' : 'Interface Atlas';
+const resolvedOgImage = ogImage
+  ? /^https?:\/\//.test(ogImage)
+    ? ogImage
+    : searchUrl(withBase(ogImage)).href
+  : undefined;
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const adsenseClient = import.meta.env.PUBLIC_PREVIEW !== 'true'
+  ? import.meta.env.PUBLIC_ADSENSE_CLIENT?.trim() || undefined
+  : undefined;
 const googleSiteVerification = import.meta.env.PUBLIC_PREVIEW !== 'true' &&
   Astro.site?.origin === 'https://atlas.gongfpp.icu' && Astro.url.pathname === '/'
   ? import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION
@@ -58,10 +89,27 @@ const themeScript = `
     <title>{title}</title>
     <meta name="description" content={description} />
     {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
-    {import.meta.env.PUBLIC_PREVIEW === 'true' && <meta name="robots" content="noindex, nofollow" />}
+    {adsenseClient && <meta name="google-adsense-account" content={adsenseClient} />}
+    {(import.meta.env.PUBLIC_PREVIEW === 'true' || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    {alternates && <link rel="alternate" hreflang="zh" href={alternates.zh} />}
+    {alternates && <link rel="alternate" hreflang="zh-CN" href={alternates.zh} />}
     {alternates && <link rel="alternate" hreflang="en" href={alternates.en} />}
+    {alternates && <link rel="alternate" hreflang="x-default" href={alternates.en} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+    {alternates && <meta property="og:locale:alternate" content={locale === 'zh' ? 'en_US' : 'zh_CN'} />}
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+    <meta name="twitter:card" content={resolvedOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
+    {jsonLdList.map((schema) => (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+    ))}
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <script is:inline set:html={themeScript} />
     <script is:inline>

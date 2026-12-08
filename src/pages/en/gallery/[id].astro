@@ -18,7 +18,7 @@ const d = entry.data;
 const locale: Locale = 'en';
 ---
 
-<BaseLayout title={`${d.name.en} · Gallery · Interface Atlas`} description={d.description.en.slice(0, 150)} locale={locale}>
+<BaseLayout title={`${d.name.en} · Gallery · Interface Atlas`} description={d.description.en.slice(0, 150)} locale={locale} enPath={`/gallery/${entry.id}`}>
   <article class="pt-10">
     <header class="border-b border-line pb-8">
       <a href={localePath('/gallery', 'en')} class="text-xs uppercase tracking-[0.2em] text-accent">Gallery</a>

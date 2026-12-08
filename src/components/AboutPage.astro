@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { localePath, type Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === 'zh';
+const title = zh ? '关于与联系 · 界面图谱' : 'About & Contact · Interface Atlas';
+const description = zh
+  ? '关于界面图谱 Interface Atlas：开源前端设计概念百科、内容范围与联系反馈方式。'
+  : 'About Interface Atlas: an open-source bilingual frontend design encyclopedia, scope, and feedback channels.';
+---
+
+<BaseLayout title={title} description={description} locale={locale} enPath="/about">
+  <article class="mx-auto max-w-3xl pt-14 pb-20">
+    <header class="border-b border-line pb-8">
+      <p class="text-xs uppercase tracking-[0.2em] text-accent">{zh ? '关于本站' : 'About'}</p>
+      <h1 class="mt-3 font-serif text-3xl font-semibold md:text-4xl">
+        {zh ? '关于界面图谱 · Interface Atlas' : 'About Interface Atlas'}
+      </h1>
+      <p class="mt-4 leading-relaxed text-ink-2">
+        {zh
+          ? '界面图谱（Interface Atlas）是一份面向前端开发者与设计师的开源双语参考库。无论你只记得某个界面的直观描述，还是想在多个组件和视觉风格之间做技术选型，这里都提供可交互示范、实现要点与框架对照名称。'
+          : 'Interface Atlas is an open-source, bilingual frontend design reference built for developers and designers. Whether you only remember a colloquial description of an interface pattern or need to compare components and visual languages, every entry pairs interactive demos with implementation notes and ecosystem naming.'}
+      </p>
+    </header>
+
+    <section class="mt-10 space-y-4">
+      <h2 class="font-serif text-xl font-semibold">{zh ? '内容涵盖' : 'What is inside'}</h2>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-line bg-raised p-5">
+          <h3 class="font-medium">{zh ? '7 大核心分类' : '7 Core Categories'}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-2">
+            {zh
+              ? '覆盖视觉风格、基础组件、交互模式、动效系统、常见页面、设计基础与无障碍（a11y），超过 165 个独立概念词条。'
+              : 'Over 165 entries spanning visual styles, UI components, interaction patterns, motion, page archetypes, design foundations, and accessibility.'}
+          </p>
+        </div>
+        <div class="rounded-xl border border-line bg-raised p-5">
+          <h3 class="font-medium">{zh ? '中英双语与结构化参考' : 'Bilingual & Structured Reference'}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-2">
+            {zh
+              ? '全部词条提供中英双语对照，并附带适用/不适用场景对比、常见变体与权威规范出处链接。'
+              : 'Every entry is authored in Chinese and English, complete with when-to-use guidance, variants, and primary specification references.'}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-10 space-y-3">
+      <h2 class="font-serif text-xl font-semibold">{zh ? '联系与反馈' : 'Contact & Feedback'}</h2>
+      <p class="text-sm leading-relaxed text-ink-2">
+        {zh
+          ? '如果你发现词条错误、希望补充新组件或风格，或有合作、版权与合规相关事宜，欢迎通过站内留言板或页脚中的 GitHub Issues 入口联系维护者：'
+          : 'If you spot an inaccuracy, want to suggest a new component or style, or have collaboration, copyright, or compliance inquiries, please reach out via the community board or the GitHub Issues link in the footer:'}
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a class="rounded-full border border-line bg-raised px-4 py-2 text-sm text-ink-2 hover:border-accent hover:text-accent" href={localePath('/board', locale)}>
+          {zh ? '前往留言板 →' : 'Open community board →'}
+        </a>
+        <a class="rounded-full border border-line bg-raised px-4 py-2 text-sm text-ink-2 hover:border-accent hover:text-accent" href={localePath('/privacy', locale)}>
+          {zh ? '查看隐私政策与条款 →' : 'Read privacy policy & terms →'}
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

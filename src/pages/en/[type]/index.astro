@@ -27,6 +27,7 @@ const styleSpecs = isStyles ? await getStylePreviews() : [];
   title={`${TYPE_LABELS[type].en} · Interface Atlas`}
   description={TYPE_INTROS[type].en}
   locale={locale}
+  enPath={`/${type}`}
 >
   <section class="pt-14 pb-8">
     <h1 class="font-serif text-3xl font-semibold md:text-4xl">{TYPE_LABELS[type].en}</h1>

@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HomeContent from '@/components/HomeContent.astro';
+import { buildWebsiteJsonLd } from '@/lib/seo';
+
+const origin = import.meta.env.PUBLIC_CANONICAL_SITE_URL || Astro.site?.origin || Astro.url.origin;
+const jsonLd = buildWebsiteJsonLd(origin, 'en');
 ---
 
 <BaseLayout
@@ -8,6 +12,7 @@ import HomeContent from '@/components/HomeContent.astro';
   description="Frontend design concept encyclopedia: components, patterns, styles, pages and motion — with runnable demos and copyable prompts."
   locale="en"
   enPath="/"
+  jsonLd={jsonLd}
 >
   <HomeContent locale="en" />
 </BaseLayout>

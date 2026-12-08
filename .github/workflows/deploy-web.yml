@@ -86,6 +86,7 @@ jobs:
           PUBLIC_SITE_URL: https://atlas.gongfpp.icu
           PUBLIC_BASE_PATH: /
           PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION }}
+          PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT }}
           PUBLIC_LOG_API: 'off'
           PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
           PUBLIC_PVUV_SITE_ID: ${{ vars.PUBLIC_PVUV_SITE_ID }}

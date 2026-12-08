@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HomeContent from '@/components/HomeContent.astro';
-import { t } from '@/lib/i18n';
+import { buildWebsiteJsonLd } from '@/lib/seo';
+
+const origin = import.meta.env.PUBLIC_CANONICAL_SITE_URL || Astro.site?.origin || Astro.url.origin;
+const jsonLd = buildWebsiteJsonLd(origin, 'zh');
 ---
 
 <BaseLayout
@@ -9,6 +12,7 @@ import { t } from '@/lib/i18n';
   description="前端设计概念百科：组件、模式、风格、页面与动效，可交互示例 + 可复制 Prompt。"
   locale="zh"
   enPath="/"
+  jsonLd={jsonLd}
 >
   <HomeContent locale="zh" />
 </BaseLayout>

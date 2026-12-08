@@ -8,6 +8,7 @@ import ConceptActions from '@/islands/ConceptActions';
 import { ATLAS_DESIGNS, atlasDesign } from '@/lib/atlas-designs';
 import type { Concept } from '@/lib/content';
 import { localePath, type Locale } from '@/lib/i18n';
+import { buildArticleJsonLd } from '@/lib/seo';
 import '@/styles/atlas-pages.css';
 import '@/styles/approved-atlas.css';
 import '@/styles/remaining-atlas.css';
@@ -23,8 +24,27 @@ const l=(zh:string,en:string)=>locale==='zh'?zh:en;
 const previous=ATLAS_DESIGNS[design.index-1];
 const next=ATLAS_DESIGNS[design.index+1];
 const approved=isApprovedStyle(concept.id);
+const siteName=locale==='zh'?'界面图谱':'Interface Atlas';
+const pageTitle=d.seo_title
+  ? `${d.seo_title[locale]} · ${siteName}`
+  : locale==='zh'
+    ? `${d.name.zh}（${d.name.en}）· ${siteName}`
+    : `${d.name.en} UI Style Guide · ${siteName}`;
+const pageDescription=d.description[locale].slice(0,155);
+const origin=import.meta.env.PUBLIC_CANONICAL_SITE_URL||Astro.site?.origin||Astro.url.origin;
+const jsonLd=buildArticleJsonLd({
+  origin,
+  locale,
+  path:`/styles/${concept.id}`,
+  categoryPath:'/styles',
+  categoryLabel:l('风格','Styles'),
+  headline:d.seo_title?d.seo_title[locale]:d.name[locale],
+  name:d.name[locale],
+  description:pageDescription,
+  about:`${d.name.en} UI Design Style`,
+});
 ---
-<BaseLayout title={`${d.name[locale]} · 界面图谱`} description={d.description[locale]} locale={locale} enPath={`/styles/${concept.id}`} immersiveStyle={concept.id}>
+<BaseLayout title={pageTitle} description={pageDescription} locale={locale} enPath={`/styles/${concept.id}`} ogType="article" jsonLd={jsonLd} immersiveStyle={concept.id}>
   <div class:list={['atlas-root', {'atlas-approved':approved, 'atlas-extended':approved && design.index>=10}]} data-atlas-root data-slug={concept.id} data-variant="0" data-variant-id={d.variants[0].id} data-locale={locale} style={`--motion:${design.duration}ms`}>
     <header class="atlas-nav">
       <a class="atlas-home" href={localePath('/',locale)} data-track-label="style-home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></svg><span>{l('首页','Home')}</span></a>

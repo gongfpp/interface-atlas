@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { localePath, type Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === 'zh';
+const title = zh ? '隐私政策与使用条款 · 界面图谱' : 'Privacy Policy & Terms · Interface Atlas';
+const description = zh
+  ? '界面图谱 Interface Atlas 隐私政策：匿名访问统计、浏览器本地存储、第三方服务与广告 Cookie 说明。'
+  : 'Interface Atlas Privacy Policy: anonymous analytics, browser local storage, third-party services, and advertising cookie disclosures.';
+---
+
+<BaseLayout title={title} description={description} locale={locale} enPath="/privacy">
+  <article class="mx-auto max-w-3xl pt-14 pb-20">
+    <header class="border-b border-line pb-8">
+      <p class="text-xs uppercase tracking-[0.2em] text-accent">{zh ? '隐私与合规' : 'Privacy & Compliance'}</p>
+      <h1 class="mt-3 font-serif text-3xl font-semibold md:text-4xl">
+        {zh ? '隐私政策与使用条款' : 'Privacy Policy & Terms'}
+      </h1>
+      <p class="mt-3 text-xs text-ink-3">{zh ? '最后更新：2026 年 12 月' : 'Last updated: December 2026'}</p>
+    </header>
+
+    <div class="mt-10 space-y-8 text-sm leading-relaxed text-ink-2">
+      <section class="space-y-2">
+        <h2 class="font-serif text-xl font-semibold text-ink">{zh ? '1. 我们收集哪些信息' : '1. Information We Collect'}</h2>
+        <p>
+          {zh
+            ? '界面图谱（Interface Atlas）无需注册账号即可浏览。为持续改进词条内容与搜索体验，本站使用 PVUV.ai 进行匿名访问统计（包括页面路径、停留时间、点击与基础设备/来源信息），不会采集你的真实姓名、邮箱、表单输入内容或剪贴板正文。'
+            : 'Interface Atlas does not require account registration. To improve content quality and search accuracy, we use PVUV.ai for anonymous traffic analytics (page paths, engagement duration, clicks, and basic referrer/device metadata). We do not collect personal identity details, form input text, or clipboard contents.'}
+        </p>
+        <p>
+          {zh
+            ? '本站尊重浏览器的 Do Not Track（DNT）与 Global Privacy Control（GPC）信号；开启相关隐私保护后，统计脚本将自动停用。'
+            : 'We honor browser Do Not Track (DNT) and Global Privacy Control (GPC) signals; when enabled, analytics reporting is automatically disabled.'}
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-serif text-xl font-semibold text-ink">{zh ? '2. 浏览器本地存储（Local Storage）' : '2. Browser Local Storage'}</h2>
+        <p>
+          {zh
+            ? '本站仅在你的浏览器本地存储浅色/深色主题偏好、项目参考册收藏列表与最近浏览记录。这些数据完全保存在你的设备上，不会上传至本站服务器，你可以随时通过浏览器设置清除。'
+            : 'We use your browser’s local storage solely to remember theme preferences (light/dark mode), saved concepts in your Project Notebook, and recently viewed items. This data stays on your device and can be cleared anytime via browser settings.'}
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-serif text-xl font-semibold text-ink">{zh ? '3. 第三方广告与 Cookie（Google AdSense）' : '3. Third-Party Advertising & Cookies (Google AdSense)'}</h2>
+        <p>
+          {zh
+            ? '为维持免费托管与持续内容更新，本站未来或当前可能接入 Google AdSense 等第三方广告服务。包括 Google 在内的第三方供应商可能会使用 Cookie，根据用户先前对本网站或其他网站的访问情况投放相关广告。'
+            : 'To support hosting and ongoing open-source maintenance, this site may serve advertisements through third-party networks such as Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.'}
+        </p>
+        <p>
+          {zh
+            ? '你可以随时访问 '
+            : 'You may opt out of personalized advertising at any time by visiting '}
+          <a class="text-accent underline" href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">
+            {zh ? 'Google 广告设置' : 'Google Ads Settings'} ↗
+          </a>
+          {zh
+            ? ' 选择停用个性化广告，或在浏览器中禁用第三方 Cookie。'
+            : ', or by managing cookies directly in your browser settings.'}
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-serif text-xl font-semibold text-ink">{zh ? '4. 外部服务与留言板' : '4. External Links & Community Board'}</h2>
+        <p>
+          {zh
+            ? '本站的留言板页面基于 GitHub Discussions（Giscus）提供评论功能，当你主动使用 GitHub 账号登录留言时，相关数据受 GitHub 隐私政策约束。词条中引用的外部文档与开源框架链接由各自网站独立维护。'
+            : 'Our community board is powered by GitHub Discussions (Giscus). If you choose to sign in with GitHub to post a comment, your interaction is governed by GitHub’s privacy policy. External documentation links referenced in entries are operated independently by their respective owners.'}
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-serif text-xl font-semibold text-ink">{zh ? '5. 联系我们' : '5. Contact Us'}</h2>
+        <p>
+          {zh
+            ? '如对本隐私政策或网站内容有任何疑问，请通过 '
+            : 'If you have questions about this privacy policy or site content, please reach out via our '}
+          <a class="text-accent underline" href={localePath('/about', locale)}>
+            {zh ? '关于与联系页面' : 'About & Contact page'}
+          </a>
+          {zh ? ' 或 GitHub Issues 与我们联系。' : ' or GitHub Issues.'}
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

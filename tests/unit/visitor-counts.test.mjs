@@ -106,8 +106,8 @@ test('页脚问题与建议使用公开源码Issues，不替换既有隐私与�
   const source = readFileSync(new URL('../../src/components/Footer.astro', import.meta.url), 'utf8');
   assert.match(source, /href="https:\/\/github\.com\/gongfpp\/interface-atlas\/issues" target="_blank" rel="noopener noreferrer"/);
   assert.match(source, /问题与建议/); assert.match(source, /Issues &amp; suggestions|Issues & suggestions/);
-  assert.match(source, /本站使用 Umami 匿名统计访问路径、停留、点击与复制\/粘贴操作/);
-  for (const path of ['/explore', '/compare', '/saved', '/gallery', '/board']) assert(source.includes(`localePath('${path}', locale)`));
+  assert.match(source, /本站使用 PVUV\.ai 匿名统计访问路径、停留与点击/);
+  for (const path of ['/explore', '/compare', '/saved', '/gallery', '/board', '/about', '/privacy']) assert(source.includes(`localePath('${path}', locale)`));
 });
 
 test('Atlas 三个正式入口共用公开累计计数，GH 其他项目及预览不读取', async () => {
