@@ -20,6 +20,10 @@
     "Style",
     "Visual Language"
   ],
+  "seo_title": {
+    "zh": "像素风网页设计与 CSS 像素画布示例",
+    "en": "Pixel Art UI Design with an Interactive Canvas and CSS"
+  },
   "description": {
     "zh": "用硬像素边缘、有限色板与点阵字形表示「游戏机记忆」的界面视觉语言。锯齿即正确， 缩放必须整数倍，抖动网点做过渡。刻意站在抗锯齿的对立面。",
     "en": "Hard pixel edges, a limited palette and bitmap faces as a console-nostalgia interface look. Aliasing is correct, scaling must be integer, dithering does the gradients. Deliberately against anti-aliasing."

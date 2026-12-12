@@ -316,11 +316,11 @@ test('catalogue is directly discoverable from home, motion and button pages in b
   for (const locale of ['zh', 'en']) {
     for (const source of ['/', '/motion', '/components/button']) {
       await navigate(page, `${locale === 'en' ? '/en' : ''}${source}`);
-      await expect(page.locator(`main a[href="${path(1, locale)}"]`).first()).toBeVisible();
+      await expect(page.locator(`main a[href="${path(1, locale)}/"]`).first()).toBeVisible();
       if (source !== '/') {
         await expect(page.locator('.bm-entry .bm-references')).toHaveCount(0);
         const originals = page.locator('.bm-entry-originals');
-        await expect(originals).toHaveAttribute('href', `${path(1, locale)}#design-originals`);
+        await expect(originals).toHaveAttribute('href', `${path(1, locale)}/#design-originals`);
         await originals.click();
         await expect(page.locator('.bm-source')).toHaveAttribute('open', '');
         await expect(page.locator('.bm-references a')).toHaveCount(8);

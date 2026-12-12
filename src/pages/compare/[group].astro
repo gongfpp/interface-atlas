@@ -1,6 +1,7 @@
 ---
 import ComparisonLab from '@/islands/ComparisonLab';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import DecisionNotes from '@/components/DecisionNotes.astro';
 import CompareTable from '@/components/CompareTable.astro';
 import { getCompareGroups, type CompareGroup } from '@/lib/compare';
 import { localePath } from '@/lib/i18n';
@@ -33,6 +34,7 @@ const namesEn = group.members.map((m) => m.data.name.en).join(' · ');
     {['overlay-container', 'scroll-loading'].includes(group.group) && <ComparisonLab locale="zh" initialTask={group.group === 'scroll-loading' ? 'browse' : 'overlay'} client:load />}
     <div class="mt-8 pb-20">
       <CompareTable concepts={group.members} locale="zh" />
+      <DecisionNotes locale="zh" group={group.group} />
     </div>
   </article>
 </BaseLayout>

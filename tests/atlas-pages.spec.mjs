@@ -30,7 +30,7 @@ for (const locale of ["zh", "en"])
         await page.evaluate(() => document.fonts.ready);
         await expect(page.locator(".atlas-title h1")).toBeVisible();
         const home = page.locator(".atlas-home");
-        await expect(home).toHaveAttribute("href", locale === "en" ? "/en" : "/");
+        await expect(home).toHaveAttribute("href", locale === "en" ? "/en/" : "/");
         await expect(home).toBeInViewport();
         const hit = await home.boundingBox();
         expect(hit.height).toBeGreaterThanOrEqual(44);

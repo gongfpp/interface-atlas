@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-12",
   "site": "https://atlas.gongfpp.icu",
   "count": 165,
   "types": [
@@ -4512,6 +4512,10 @@
         "Navigation",
         "Overlay"
       ],
+      "seo_title": {
+        "zh": "下拉菜单设计、键盘操作与原生选择器",
+        "en": "Dropdown Menus vs Native Select with Examples"
+      },
       "description": {
         "zh": "由触发按钮就近弹出的一组操作菜单，用于收纳次要操作，保持界面整洁。 典型形态是「···」更多按钮；面板带阴影浮于内容之上，点击菜单项即执行并关闭， 危险操作以红色项与分隔线隔离。",
         "en": "A menu of actions popping near its trigger to tuck away secondary operations and keep the interface tidy — the classic form being a \"···\" more button. The panel floats over content with a shadow; picking an item executes and closes, and destructive actions sit isolated below a divider in red."
@@ -11020,6 +11024,10 @@
         "Overlay",
         "Feedback"
       ],
+      "seo_title": {
+        "zh": "工具提示与弹出面板的区别及键盘操作",
+        "en": "Tooltip vs Popover with Accessible HTML Examples"
+      },
       "description": {
         "zh": "悬停在元素上短暂出现的小型文字气泡，用来解释图标按钮、缩写或被截断的文本。 纯提示、不可交互，移开即消失；通常延迟约 300ms 出现以避免扫过时闪烁。",
         "en": "A small text bubble that appears briefly on hover, explaining icon buttons, abbreviations or truncated text. Purely informational and non-interactive, it disappears on mouse leave; usually shows after a ~300ms delay to avoid flicker while moving across the screen."
@@ -27753,6 +27761,10 @@
         "Commerce",
         "Content"
       ],
+      "seo_title": {
+        "zh": "付费墙设计案例与订阅流程",
+        "en": "Paywall UI Examples and Subscription Design"
+      },
       "description": {
         "zh": "在内容或功能达到门槛后阻止继续访问，要求付费或订阅才能解锁。可硬性截断、按次数计量，或用预览加升级提示软性引导。它把价值展示与付费决策接在一起，关键是先让用户看清能获得什么，再谈付费。",
         "en": "Blocks content or features once a threshold is reached, requiring payment or subscription to continue. It can hard-cut, meter by count, or tease with previews and an upgrade nudge. It joins value demonstration to the pay decision — show what is gained first, then ask for payment."
@@ -32892,6 +32904,10 @@
         "Style",
         "Visual Language"
       ],
+      "seo_title": {
+        "zh": "液态玻璃 UI 的镜片效果与 CSS 工具栏",
+        "en": "Liquid Glass UI with an Interactive Lens and CSS Toolbar"
+      },
       "description": {
         "zh": "用厚折射玻璃层、镜面高光与液体形变表示「功能浮层」的视觉语言。玻璃像一块厚透镜， 折射底下的内容并反射环境光，边缘带 lensing 变形；强调材质的体积与流动性。",
         "en": "Thick refractive glass layers, specular highlights and liquid morphing as a functional overlay look. The glass is a thick lens — it bends content beneath and reflects the room, with edge lensing distortion. Volume and fluidity of the material are the point."
@@ -33896,6 +33912,10 @@
         "Style",
         "Visual Language"
       ],
+      "seo_title": {
+        "zh": "新粗野主义网页设计与 CSS 硬阴影按钮",
+        "en": "Neobrutalism UI Examples and CSS Button Shadows"
+      },
       "description": {
         "zh": "用粗黑描边、高饱和撞色与生硬的偏移实心阴影构成的高对比视觉语言：元素像彩色 贴纸一样直接砸在页面上，配合夸张的圆角与醒目标签。它刻意拒绝精致与圆滑， 以\"丑得理直气壮\"的态度换取强烈的记忆点与年轻个性。",
         "en": "A loud visual language of thick black outlines, saturated clashing colors and hard offset shadows: elements sit on the page like bold stickers, paired with chunky radii and punchy badges. It deliberately rejects polish and subtlety, trading refinement for instant recognition and a rebellious, playful voice."
@@ -34707,6 +34727,10 @@
         "Style",
         "Visual Language"
       ],
+      "seo_title": {
+        "zh": "像素风网页设计与 CSS 像素画布示例",
+        "en": "Pixel Art UI Design with an Interactive Canvas and CSS"
+      },
       "description": {
         "zh": "用硬像素边缘、有限色板与点阵字形表示「游戏机记忆」的界面视觉语言。锯齿即正确， 缩放必须整数倍，抖动网点做过渡。刻意站在抗锯齿的对立面。",
         "en": "Hard pixel edges, a limited palette and bitmap faces as a console-nostalgia interface look. Aliasing is correct, scaling must be integer, dithering does the gradients. Deliberately against anti-aliasing."

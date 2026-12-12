@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import FieldExample from '@/components/FieldExample.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ConceptCard from '@/components/ConceptCard.astro';
 import ButtonMotionEntry from '@/components/ButtonMotionEntry.astro';
@@ -88,9 +89,15 @@ const jsonLd = buildArticleJsonLd({
         <div class="min-w-0 flex-1 [overflow-wrap:anywhere]">
           <h1 class="font-serif text-4xl font-semibold md:text-5xl">{d.name[locale]}</h1>
           <p class="mt-2 text-lg text-ink-2">{d.name[otherLocale]}</p>
-          {d.aliases.length > 0 && (
+          {locale === 'en' && d.aliases.length > 0 && (
+            <details class="mt-3 text-sm text-ink-2">
+              <summary class="cursor-pointer">Alternative names in Chinese and English</summary>
+              <p class="mt-2 leading-relaxed">{d.aliases.join(' · ')}</p>
+            </details>
+          )}
+          {locale === 'zh' && d.aliases.length > 0 && (
             <p class="mt-4 text-sm text-ink-3">
-              <span class="mr-2">{locale === 'zh' ? '别名' : 'Aliases'}:</span>
+              <span class="mr-2">别名:</span>
               {d.aliases.map((a) => (
                 <span class="mr-2 inline-block rounded-full border border-line px-2 py-0.5">{a}</span>
               ))}
@@ -385,6 +392,7 @@ const jsonLd = buildArticleJsonLd({
       </section>
     )}
 
+    <FieldExample slug={concept.id} locale={locale} />
     <section class="pb-16">
       <h2 class={sectionTitle}>{locale === 'zh' ? '参考来源' : 'Sources'}</h2>
       <ul class="space-y-1 text-sm">

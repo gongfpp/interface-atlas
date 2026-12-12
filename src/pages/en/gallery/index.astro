@@ -11,6 +11,7 @@ import { localePath, withBase } from '@/lib/i18n';
       AI-generated component reference sheets — every set ships with a copyable
       image-generation prompt so you can produce the same style of sheets for your own themes.
     </p>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-2">A reference image can show menu grouping and type hierarchy. It cannot show keyboard focus. Try the arrow keys on an export menu, then press Escape and check where focus returns. <a href={localePath('/components/menus','en')} class="underline underline-offset-4">Check a working menu →</a></p>
   </section>
   <div class="grid grid-cols-1 gap-5 pb-20 sm:grid-cols-2 md:grid-cols-3">
     {(await getCollection('gallery'))

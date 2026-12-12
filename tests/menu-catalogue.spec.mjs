@@ -174,18 +174,18 @@ test('centralized menu originals show all eight real sheets and open full-size f
 test('component listing, menu/dropdown concepts and gallery provide direct bilingual catalogue links',async({page})=>{
  for(const locale of ['zh','en']) for(const suffix of ['/components','/components/menu','/components/dropdown','/gallery/menu-dropdown']) {
   await page.goto(`${locale==='en'?'/en':''}${suffix}`);
-  const link=page.locator('.mc-entry a').first();await expect(link).toHaveAttribute('href',path(1,locale));
+  const link=page.locator('.mc-entry a').first();await expect(link).toHaveAttribute('href',path(1,locale)+'/');
   await page.locator('.mc-entry a').last().click();await expect(page.locator('.mc-originals')).toHaveAttribute('open','');
  }
 });
 
-test('touch menus retain select and modal behavior at phone width',async({browser})=>{
- const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+test('touch menus retain select and modal behavior at phone width',async({browser,baseURL})=>{
+ const context=await browser.newContext({baseURL,viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
  await context.route('**/*',r=>{const u=new URL(r.request().url());return u.hostname==='127.0.0.1'||u.hostname==='localhost'?r.continue():r.abort();});
  const page=await context.newPage();try {
-  await page.goto('http://127.0.0.1:4337/en/components/menus/2');await expect(page.locator('.mc-catalogue astro-island[ssr]')).toHaveCount(0);
+  await page.goto('/en/components/menus/2');await expect(page.locator('.mc-catalogue astro-island[ssr]')).toHaveCount(0);
   await row(page,'thumbnail-menu').getByRole('option',{name:'Single',exact:false}).tap();await expect(row(page,'thumbnail-menu').locator('[data-layout]')).toHaveAttribute('data-layout','single');
-  await page.goto('http://127.0.0.1:4337/en/components/menus/4');await expect(page.locator('.mc-catalogue astro-island[ssr]')).toHaveCount(0);
+  await page.goto('/en/components/menus/4');await expect(page.locator('.mc-catalogue astro-island[ssr]')).toHaveCount(0);
   const drawer=row(page,'navigation-drawer');await drawer.locator('.mc-trigger').tap();await expect(drawer.getByRole('dialog')).toBeVisible();await drawer.getByRole('button',{name:'Close',exact:true}).tap();await expect(drawer.getByRole('dialog')).not.toBeVisible();
  }finally{await context.close();}
 });

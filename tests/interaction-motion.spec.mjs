@@ -15,9 +15,9 @@ test('标题栏八个功能页连续过渡并保持导航、返回与语言切�
   await page.goto('/');
   const mechanism = await page.locator('html').getAttribute('data-page-motion');
   for (const route of ['styles','components','patterns','motion','pages','foundation','a11y','gallery']) {
-    await page.locator(`header nav:visible a[href="/${route}"]`).click();
+    await page.locator(`header nav:visible a[href="/${route}/"]`).click();
     await expect(page).toHaveURL(new RegExp(`/${route}/?$`));
-    await expect(page.locator(`header nav:visible a[href="/${route}"]`)).toHaveAttribute('aria-current','page');
+    await expect(page.locator(`header nav:visible a[href="/${route}/"]`)).toHaveAttribute('aria-current','page');
     await expect(page.locator('h1')).toBeVisible();
     if (mechanism === 'native') await expect.poll(()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem('motion-observed')||'{}').path)).toMatch(new RegExp(`/${route}/?$`));
     else await expect.poll(()=>page.locator('#main').evaluate(el=>getComputedStyle(el).opacity)).toBe('1');
@@ -40,7 +40,7 @@ test('手机菜单展开、栏目过渡与键盘按钮反馈', async ({ page }) 
   await page.goto('/');
   await page.locator('header summary').click();
   await expect(page.locator('header details')).toHaveAttribute('open','');
-  await page.locator('header details a[href="/components"]').click();
+  await page.locator('header details a[href="/components/"]').click();
   await expect(page).toHaveURL(/\/components\/?$/);
   const theme = page.locator('#theme-toggle');
   await page.evaluate(async () => { await Promise.all(document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))); });
@@ -58,8 +58,8 @@ test('不支持跨文档过渡时，快速点击以最后目标为准且返回�
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-page-motion','fallback');
   await page.evaluate(()=>{
-    document.querySelector('header nav a[href="/styles"]').click();
-    document.querySelector('header nav a[href="/components"]').click();
+    document.querySelector('header nav a[href="/styles/"]').click();
+    document.querySelector('header nav a[href="/components/"]').click();
   });
   await expect(page).toHaveURL(/\/components\/?$/);
   await page.goBack();
@@ -67,7 +67,7 @@ test('不支持跨文档过渡时，快速点击以最后目标为准且返回�
   await page.waitForTimeout(200);
   await expect(page).toHaveURL(/\/$/);
   await page.evaluate(()=>{
-    document.querySelector('header nav a[href="/styles"]').click();
+    document.querySelector('header nav a[href="/styles/"]').click();
     document.querySelector('a[href="#main"]').click();
   });
   await page.waitForTimeout(250);
@@ -98,7 +98,7 @@ test('减少动态模式保留全部操作但不播放按钮、内容及跨页�
   await monitor(page); await page.goto('/styles/');
   await page.locator('#theme-toggle').click();
   expect(await page.locator('#theme-toggle').evaluate(el=>el.getAnimations().filter(a=>a.effect.getComputedTiming().duration>1).length)).toBe(0);
-  await page.locator('header nav:visible a[href="/components"]').click();
+  await page.locator('header nav:visible a[href="/components/"]').click();
   await expect(page).toHaveURL(/\/components\/?$/);
   expect(await page.evaluate(()=>sessionStorage.getItem('motion-observed'))).toBeNull();
   await page.goto('/style-scenes/bauhaus/');

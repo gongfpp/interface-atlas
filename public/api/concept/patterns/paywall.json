@@ -20,6 +20,10 @@
     "Commerce",
     "Content"
   ],
+  "seo_title": {
+    "zh": "付费墙设计案例与订阅流程",
+    "en": "Paywall UI Examples and Subscription Design"
+  },
   "description": {
     "zh": "在内容或功能达到门槛后阻止继续访问，要求付费或订阅才能解锁。可硬性截断、按次数计量，或用预览加升级提示软性引导。它把价值展示与付费决策接在一起，关键是先让用户看清能获得什么，再谈付费。",
     "en": "Blocks content or features once a threshold is reached, requiring payment or subscription to continue. It can hard-cut, meter by count, or tease with previews and an upgrade nudge. It joins value demonstration to the pay decision — show what is gained first, then ask for payment."

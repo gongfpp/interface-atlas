@@ -14,6 +14,9 @@ aliases:
 category:
   - Style
   - Visual Language
+seo_title:
+  zh: 像素风网页设计与 CSS 像素画布示例
+  en: Pixel Art UI Design with an Interactive Canvas and CSS
 description:
   zh: >-
     用硬像素边缘、有限色板与点阵字形表示「游戏机记忆」的界面视觉语言。锯齿即正确，

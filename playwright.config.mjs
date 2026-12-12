@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const port = Number(process.env.ATLAS_TEST_PORT || 4337);
+const origin = 'http://127.0.0.1:' + port;
+
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.mjs',
@@ -8,12 +11,12 @@ export default defineConfig({
   workers: 2,
   use: {
     serviceWorkers: 'block',
-    baseURL: 'http://127.0.0.1:4337',
+    baseURL: origin,
     ...devices['Desktop Chrome'],
   },
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4337 --ignore-lock',
-    url: 'http://127.0.0.1:4337',
+    command: 'npm run preview -- --host 127.0.0.1 --port ' + port + ' --ignore-lock',
+    url: origin,
     reuseExistingServer: false,
     timeout: 60_000,
   },

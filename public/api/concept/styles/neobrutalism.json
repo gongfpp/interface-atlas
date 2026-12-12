@@ -19,6 +19,10 @@
     "Style",
     "Visual Language"
   ],
+  "seo_title": {
+    "zh": "新粗野主义网页设计与 CSS 硬阴影按钮",
+    "en": "Neobrutalism UI Examples and CSS Button Shadows"
+  },
   "description": {
     "zh": "用粗黑描边、高饱和撞色与生硬的偏移实心阴影构成的高对比视觉语言：元素像彩色 贴纸一样直接砸在页面上，配合夸张的圆角与醒目标签。它刻意拒绝精致与圆滑， 以\"丑得理直气壮\"的态度换取强烈的记忆点与年轻个性。",
     "en": "A loud visual language of thick black outlines, saturated clashing colors and hard offset shadows: elements sit on the page like bold stickers, paired with chunky radii and punchy badges. It deliberately rejects polish and subtlety, trading refinement for instant recognition and a rebellious, playful voice."

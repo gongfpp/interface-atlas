@@ -20,7 +20,9 @@ export function stripBase(pathname: string): string {
 /** zh 无前缀，en 加 /en 前缀（PRD §7a），并带上部署 base。 */
 export function localePath(path: string, locale: Locale): string {
   const p = path.startsWith('/') ? path : `/${path}`;
-  return withBase(locale === 'zh' ? p : `/en${p === '/' ? '' : p}`);
+  const [route, suffix = ''] = p.split(/(?=[?#])(.+)/);
+  const clean = route.replace(/\/+$/, '');
+  return withBase((locale === 'zh' ? '' : '/en') + clean + (/\.[a-z0-9]+$/i.test(clean) ? '' : '/') + suffix);
 }
 
 export const TYPE_LABELS: Record<string, Record<Locale, string>> = {

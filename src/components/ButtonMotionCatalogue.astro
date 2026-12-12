@@ -14,7 +14,7 @@ const motions = BUTTON_MOTIONS.slice(start, start + MOTION_PAGE_SIZE);
 const path = buttonMotionPath(page);
 const title = zh ? '按钮动效' : 'Button Motion';
 ---
-<BaseLayout title={`${title} · ${page} / ${MOTION_PAGE_COUNT} · ${zh ? '界面图谱' : 'Interface Atlas'}`} description={zh ? '40 种可交互的按钮动效，每行一种，每页 10 种。' : '40 interactive button effects. One effect per row, ten per page.'} locale={locale} enPath={path}>
+<BaseLayout title={`${title} · ${page} / ${MOTION_PAGE_COUNT} · ${zh ? '界面图谱' : 'Interface Atlas'}`} description={(zh ? '按钮动效实测 · ' : 'Interactive button motion · ') + motions.map(item => item[locale]).slice(0, 4).join(' / ')} locale={locale} enPath={path}>
   <section class="pt-12 pb-3">
     <a href={localePath('/motion', locale)} class="text-sm text-ink-3 hover:text-accent">← {zh ? '动效' : 'Motion'}</a>
     <h1 class="mt-5 font-serif text-4xl font-semibold">{title}</h1>

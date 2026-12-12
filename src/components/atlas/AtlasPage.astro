@@ -1,4 +1,5 @@
 ---
+import FieldExample from '@/components/FieldExample.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AtlasSection from './AtlasSection.astro';
 import ApprovedComposition from './ApprovedComposition.astro';
@@ -29,7 +30,7 @@ const pageTitle=d.seo_title
   ? `${d.seo_title[locale]} · ${siteName}`
   : locale==='zh'
     ? `${d.name.zh}（${d.name.en}）· ${siteName}`
-    : `${d.name.en} UI Style Guide · ${siteName}`;
+    : `${d.name.en} Style Guide · ${siteName}`;
 const pageDescription=d.description[locale].slice(0,155);
 const origin=import.meta.env.PUBLIC_CANONICAL_SITE_URL||Astro.site?.origin||Astro.url.origin;
 const jsonLd=buildArticleJsonLd({
@@ -61,6 +62,7 @@ const jsonLd=buildArticleJsonLd({
     {approved ? <ApprovedComposition concept={concept} locale={locale}/> : <article class="atlas-composition" aria-label={d.name[locale]}>
       {design.order.map(kind=><AtlasSection kind={kind} concept={concept} locale={locale}/>)}
     </article>}
+    <FieldExample slug={concept.id} locale={locale} />
     <nav class="atlas-pagination" aria-label={l('切换风格','Browse styles')}>
       {previous ? <a href={localePath(`/styles/${previous[0]}`,locale)} rel="prev">← {l('上一种风格','Previous style')}</a> : <button disabled>← {l('上一种风格','Previous style')}</button>}
       <a href={localePath('/styles',locale)}>{String(design.index+1).padStart(2,'0')} / 25 · {l('风格目录','Index')}</a>

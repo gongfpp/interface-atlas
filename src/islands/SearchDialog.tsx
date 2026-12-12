@@ -207,8 +207,8 @@ export default function SearchDialog({ locale, autoOpen = false }: { locale: 'zh
                     onMouseEnter={() => setActive(i)}
                     onClick={() => go(r.doc)}
                   >
-                    <span className="font-medium">{r.doc.name[locale]}</span>
-                    <span className="ml-3 truncate text-xs text-ink-3">{r.doc.name.en}</span>
+                    <span className="shrink-0 font-medium">{r.doc.name[locale]}</span>
+                    <span className="ml-3 max-w-[52%] truncate text-xs text-ink-3">{locale === 'en' ? r.doc.text.en : r.doc.name.en}</span>
                   </button>
                 );
               })}

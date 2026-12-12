@@ -31,9 +31,6 @@ const { locale } = Astro.props;
       <a class="hover:text-accent" href={localePath('/privacy', locale)}>
         {locale === 'zh' ? '本站隐私与条款' : 'Site privacy & terms'}
       </a>
-      <a class="hover:text-accent" href={locale === 'zh' ? 'https://gongfpp.icu/privacy/' : 'https://gongfpp.icu/privacy/#en'}>
-        {locale === 'zh' ? '隐私政策' : 'Privacy policy'}
-      </a>
     </nav>
     <p class="font-serif text-ink-2">界面图谱 · Interface Atlas</p>
     <p>{t('footerNote', locale)}</p>

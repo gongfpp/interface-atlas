@@ -1,0 +1,87 @@
+---
+import type { Locale } from '@/lib/i18n';
+interface Props { group: string; locale: Locale }
+const { group, locale } = Astro.props;
+const zh = locale === 'zh';
+const t = (cn: string, en: string) => zh ? cn : en;
+const notes: Record<string, [string, string, string]> = {
+  'primary-display': [
+    t('三份套餐，哪份够用？', 'Which plan fits a team of six?'),
+    t('先找能容纳 6 人的最低价方案。沿表格的席位列往下看，跳过第一行，再比较后两行的价格。若要向新用户介绍每档解决什么问题，卡片上的用途说明更有用。', 'Find the cheapest option for six people. Scan the seats column, skip the first row and compare the last two prices. For a first visit, the short description on each card helps a team recognize its own situation.'),
+    t('把屏幕缩到 320 像素再选一次。卡片折行后仍要重复标明席位和计费周期。金额按右侧对齐，使用等宽数字，避免把每月总价误读成每席价格。', 'Try again at 320 pixels. Repeat the seat limit and billing period on every stacked card. Align prices to the right and use tabular figures so a monthly total cannot be mistaken for a per-seat fee.')
+  ],
+  'click-feedback': [
+    t('保存表单时，按下和保存成功是两件事', 'A press acknowledges input. A receipt confirms a save.'),
+    t('按钮按下时只轻微下沉，松开后显示“保存中”。等请求成功，再把状态改成“已保存”。让请求失败一次，检查原有输入是否还在、重试是否仍然可用。', 'Depress the button on pointer down. On release, show “Saving…” until the request succeeds. Then display “Saved”. Simulate a failure and check that the draft survives and Retry is reachable.'),
+    t('在按钮内按下，移到外面松开。此时要恢复按钮外观，不能发送请求。用原生 button 的 click 处理提交，让键盘与触屏走同一条路径。', 'Press inside, move outside and release. The visual state should reset without a request. Handle activation on the native button click so keyboard and touch share one path.')
+  ],
+  'auth-pages': [
+    t('受邀加入团队的用户该去哪里？', 'Where should a team invitation land?'),
+    t('先展示团队名称和受邀邮箱。已有账号的人可以直接登录，新用户只补必要信息。两条路径完成后都回到团队邀请，保留尚未写完的内容。', 'Show the team and invited address first. Let returning members sign in and ask new members only for missing details. Both paths should return to the invitation with any draft intact.'),
+    t('用错误密码、过期邀请和浏览器后退各试一次。保留邮箱，给出找回密码或申请新邀请的入口，错误提示不要暴露陌生邮箱的注册状态。', 'Try an incorrect password, an expired link and the Back button. Preserve the email, offer recovery or a new invite, and avoid revealing whether an unfamiliar address is registered.')
+  ],
+  'hover-feedback': [
+    t('图库里到底是哪一张卡片能点？', 'Which gallery tile can I open?'),
+    t('有边界的卡片可以上移 2 像素并加深阴影。深色画布上的小图标适合局部发光。只给可操作区域反馈，避免整个分组看起来像一个按钮。', 'Lift a bounded card by two pixels and deepen its shadow. A small icon on a dark canvas can use a local glow. Keep the effect on the target so the entire group does not look clickable.'),
+    t('用 Tab 键逐项移动。焦点轮廓需要在没有发光的情况下仍然清晰。触屏用户应当直接看到操作名称，减少动态效果时保留边框变化。', 'Tab across the grid. The focus outline must remain clear without a glow. Show action labels on touch screens and keep a border change when reduced motion is requested.')
+  ],
+  'navigation-overlay': [
+    t('导出文件与查找命令', 'Exporting a file or finding a command'),
+    t('导出只有 PNG、SVG、PDF 三项时，把菜单放在导出按钮旁。若用户还要跨项目搜索文件、切换主题和执行命令，命令面板能把路径缩短成一次输入。', 'Keep PNG, SVG and PDF in a menu next to Export. When the same person needs to find files across projects, change themes and run actions, a searchable palette can replace several trips through navigation.'),
+    t('只用键盘打开，筛选至零结果，清空后再按 Escape。焦点应回到原按钮。不要让全站搜索同时响应局部面板的快捷键。', 'Open with the keyboard, filter to zero results, clear the query and press Escape. Focus should return to the trigger. A local shortcut must not open global search as well.')
+  ],
+  'primary-navigation': [
+    t('从三页作品集扩展到多项目后台', 'From a three-page portfolio to a project dashboard'),
+    t('作品、介绍和联系可以平铺在顶部。若一个项目下还有成员、账单、权限等分组，侧栏可以展示当前位置。把只在当前项目生效的操作放到项目菜单。', 'Work, About and Contact fit in a top bar. A project with members, billing and roles benefits from a sidebar showing the current section. Keep project-specific actions in the project menu.'),
+    t('从深层网址直接进入账单页。无需展开菜单也应能辨认所属项目。在手机上关闭导航后，焦点应回到展开按钮。', 'Open a billing URL directly. The project should be identifiable with the menu closed. On mobile, dismiss navigation and check that focus returns to the opener.')
+  ],
+  'form-feedback': [
+    t('结账时同时出现两个错误', 'Two errors during checkout'),
+    t('把邮编格式错误放在字段旁，支付服务不可用则放在表单顶部并提供重试。订单保存成功后可以用短暂通知确认，同时保留订单编号供查询。', 'Put an invalid postal code beside the field. Show a payment service outage above the form with a retry action. A transient notice can confirm a saved order if its number remains visible.'),
+    t('提交后先聚焦错误摘要或首个无效字段。通过 aria-describedby 关联具体提示，等待通知消失再检查是否仍能找到修复方法。', 'Focus the summary or first invalid field after submission. Associate guidance with aria-describedby. Wait for the notification to disappear and check that recovery instructions remain available.')
+  ],
+  'typography-trio': [
+    t('同一段帮助文字如何适应中英文', 'Fitting the same help article in two languages'),
+    t('先固定正文大小，再调行宽和行高，最后拉开标题层级。可以从英文 60ch、中文 32em、行高 1.65 开始试读。ch 取决于字体的数字宽度，不等于汉字数量。', 'Set body size first, then line length and spacing, then the heading scale. Try 60ch for English, 32em for Chinese and a line height of 1.65. The ch unit follows the zero glyph and cannot count Chinese characters.'),
+    t('将字体放大到 200%，插入长链接和两行标题。若段落被截断，先移除固定高度并允许长单词折行，再考虑调整字号。', 'Zoom text to 200% and add a long link and a two-line heading. If text clips, remove fixed heights and allow words to wrap before reducing type size.')
+  ],
+  'loading-indicator': [
+    t('上传图片后还要生成缩略图', 'Uploading a photo and building a thumbnail'),
+    t('已知总字节数时用进度条。上传结束后，若无法预测处理时长，改成“正在生成缩略图”。图库尺寸已知时预留图片骨架，减少布局跳动。', 'Use a progress bar for a known byte count. After upload, switch to “Building thumbnail” if processing time is unknown. Reserve the image footprint with a skeleton to keep the gallery stable.'),
+    t('在上传 80% 时断网。停止动画并说明文件是否保留，提供重试。刷新后不能把本地缓存的进度当成服务器的完成状态。', 'Disconnect at 80%. Stop the animation, explain whether the file was retained and offer Retry. After reload, check the server before restoring a completion state.')
+  ],
+  'overlay-container': [
+    t('编辑订单，什么时候需要打断用户？', 'How much attention does an order edit need?'),
+    t('查看状态说明用浮层。修改收货地址时，侧边抽屉允许桌面用户对照订单。手机上可用底部面板选择现有地址。删除订单前再用模态框确认目标。', 'Explain a status in a popover. For an address edit, a drawer keeps the order in view on desktop. A bottom sheet can list saved addresses on mobile. A destructive deletion merits a focused confirmation dialog.'),
+    t('试着在输入一半时退出。只有模态区域才约束焦点。保留未保存的草稿，关闭后返回原订单的操作按钮。', 'Dismiss midway through editing. Restrict focus only for modal surfaces. Keep the draft and restore focus to the action on the original order.')
+  ],
+  'scroll-loading': [
+    t('回到刚才看过的第 42 项', 'Returning to item 42'),
+    t('查账需要稳定页码。浏览灵感图可以连续加载，记住最后一张图片的标识和相对位置。下拉刷新只负责取最新内容，并保留显式刷新入口。', 'Use stable pages for an audit trail. An inspiration feed can load continuously if it remembers the last image ID and its offset. Pull to refresh fetches recent items and should have a visible button equivalent.'),
+    t('打开第 42 项，在列表顶部插入三条新记录，再后退。用项目 ID 恢复位置，单纯依靠数组下标会偏移三项。', 'Open item 42, insert three records at the top and go back. Restore by item ID. An array index alone will land three records away.')
+  ]
+};
+const note = notes[group];
+const plans = [
+  ['Solo', 1, 9, t('个人草稿', 'Private drafts')],
+  ['Studio', 8, 29, t('小组共编', 'Shared editing')],
+  ['Team', 20, 59, t('跨组审阅', 'Team reviews')]
+] as const;
+---
+{note && <section class="mt-10 border-t border-line pt-8" aria-labelledby="decision-case">
+  <h2 id="decision-case" class="font-serif text-2xl font-semibold">{note[0]}</h2>
+  {group === 'primary-display' && <div class="mt-5 grid gap-6 lg:grid-cols-2">
+    <table class="w-full text-left text-sm tabular-nums">
+      <caption class="mb-3 text-left text-ink-2">{t('示例数据 · 美元月费总额','Sample data · total USD per month')}</caption>
+      <thead><tr>{[t('套餐','Plan'),t('席位','Seats'),t('月费','Price'),t('用途','Use')].map(label => <th class="py-2" scope="col">{label}</th>)}</tr></thead>
+      <tbody>{plans.map(([name,seats,price,use]) => <tr class="border-t border-line"><th class="py-2" scope="row">{name}</th><td>{seats}</td><td class="pr-3 text-right">${price}</td><td>{use}</td></tr>)}</tbody>
+    </table>
+    <ul class="grid gap-2 sm:grid-cols-3">{plans.map(([name,seats,price,use]) => <li class="rounded-xl border border-line bg-raised p-4">
+      <strong>{name}</strong><p class="my-2 text-sm">{use}</p><p class="font-serif text-xl">${price}{t('/月','/mo')}</p><p class="text-sm text-ink-2">{seats} {t('个席位',seats === 1 ? 'seat' : 'seats')}</p>
+    </li>)}</ul>
+  </div>}
+  <div class="mt-6 grid gap-6 leading-relaxed md:grid-cols-2">
+    <div><h3 class="mb-2 font-semibold">{t('怎么选','Making the choice')}</h3><p class="text-ink-2">{note[1]}</p></div>
+    <div><h3 class="mb-2 font-semibold">{t('自己试一次','Test the decision')}</h3><p class="text-ink-2">{note[2]}</p></div>
+  </div>
+</section>}

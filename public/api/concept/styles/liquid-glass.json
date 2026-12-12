@@ -18,6 +18,10 @@
     "Style",
     "Visual Language"
   ],
+  "seo_title": {
+    "zh": "液态玻璃 UI 的镜片效果与 CSS 工具栏",
+    "en": "Liquid Glass UI with an Interactive Lens and CSS Toolbar"
+  },
   "description": {
     "zh": "用厚折射玻璃层、镜面高光与液体形变表示「功能浮层」的视觉语言。玻璃像一块厚透镜， 折射底下的内容并反射环境光，边缘带 lensing 变形；强调材质的体积与流动性。",
     "en": "Thick refractive glass layers, specular highlights and liquid morphing as a functional overlay look. The glass is a thick lens — it bends content beneath and reflects the room, with edge lensing distortion. Volume and fluidity of the material are the point."

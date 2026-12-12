@@ -43,17 +43,20 @@ const description = zh
         <h2 class="font-serif text-xl font-semibold text-ink">{zh ? '2. 浏览器本地存储（Local Storage）' : '2. Browser Local Storage'}</h2>
         <p>
           {zh
-            ? '本站仅在你的浏览器本地存储浅色/深色主题偏好、项目参考册收藏列表与最近浏览记录。这些数据完全保存在你的设备上，不会上传至本站服务器，你可以随时通过浏览器设置清除。'
-            : 'We use your browser’s local storage solely to remember theme preferences (light/dark mode), saved concepts in your Project Notebook, and recently viewed items. This data stays on your device and can be cleared anytime via browser settings.'}
+            ? '本站在你的浏览器本地存储浅色/深色主题偏好、项目参考册收藏列表与最近浏览记录。这些数据完全保存在你的设备上，不会上传至本站服务器，你可以随时通过浏览器设置清除。'
+            : 'We use your browser’s local storage to remember theme preferences (light/dark mode), saved concepts in your Project Notebook, and recently viewed items. This data stays on your device and can be cleared anytime via browser settings.'}
         </p>
+        <p>{zh
+          ? '启用统计时，PVUV.ai 还可能使用第一方 Cookie 和本地标识符区分访问和会话。清除站点数据会移除这些标识符，也会移除你的本地偏好。请勿在网址参数中填写敏感信息。'
+          : 'When analytics is enabled, PVUV.ai may also use first-party cookies and local identifiers to distinguish visits and sessions. Clearing site data removes those identifiers and your saved preferences. Keep sensitive details out of URL parameters.'}</p>
       </section>
 
       <section class="space-y-2">
         <h2 class="font-serif text-xl font-semibold text-ink">{zh ? '3. 第三方广告与 Cookie（Google AdSense）' : '3. Third-Party Advertising & Cookies (Google AdSense)'}</h2>
         <p>
           {zh
-            ? '为维持免费托管与持续内容更新，本站未来或当前可能接入 Google AdSense 等第三方广告服务。包括 Google 在内的第三方供应商可能会使用 Cookie，根据用户先前对本网站或其他网站的访问情况投放相关广告。'
-            : 'To support hosting and ongoing open-source maintenance, this site may serve advertisements through third-party networks such as Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.'}
+            ? '为维持免费托管与持续内容更新，本站计划仅在 atlas.gongfpp.icu 上使用 Google AdSense。当前尚未展示广告。包括 Google 在内的第三方供应商可能会使用 Cookie，根据用户先前对本网站或其他网站的访问情况投放相关广告。'
+            : 'To support hosting and ongoing open-source maintenance, we plan to use Google AdSense only on atlas.gongfpp.icu. No ads are currently displayed. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.'}
         </p>
         <p>
           {zh

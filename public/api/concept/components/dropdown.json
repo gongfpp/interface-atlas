@@ -18,6 +18,10 @@
     "Navigation",
     "Overlay"
   ],
+  "seo_title": {
+    "zh": "下拉菜单设计、键盘操作与原生选择器",
+    "en": "Dropdown Menus vs Native Select with Examples"
+  },
   "description": {
     "zh": "由触发按钮就近弹出的一组操作菜单，用于收纳次要操作，保持界面整洁。 典型形态是「···」更多按钮；面板带阴影浮于内容之上，点击菜单项即执行并关闭， 危险操作以红色项与分隔线隔离。",
     "en": "A menu of actions popping near its trigger to tuck away secondary operations and keep the interface tidy — the classic form being a \"···\" more button. The panel floats over content with a shadow; picking an item executes and closes, and destructive actions sit isolated below a divider in red."

@@ -10,7 +10,7 @@ for (const locale of ['zh', 'en']) for (const width of [1440, 390, 320]) for (co
     await page.goto(`${prefix}/styles/${slug}/`);
     await expect(page.locator('.atlas-approved')).toHaveAttribute('data-ready', 'true');
     await page.evaluate(() => document.fonts.ready);
-    for (const [selector, path] of [['.atlas-home', prefix || '/'], ['.atlas-return', `${prefix}/styles`]]) {
+    for (const [selector, path] of [['.atlas-home', prefix ? prefix + '/' : '/'], ['.atlas-return', `${prefix}/styles/`]]) {
       const link = page.locator(selector);
       await expect(link).toHaveAttribute('href', path);
       await expect(link).toBeInViewport();

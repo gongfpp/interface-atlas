@@ -20,7 +20,7 @@ for (const locale of ['zh', 'en']) {
     await expect(breakdown.locator('[data-annotation-panel="2"]')).toBeVisible();
     await expect(breakdown.locator('[data-annotation-panel="2"]')).toContainText('200%');
     const lab = breakdown.getByRole('link', { name: locale === 'zh' ? '到输入框实验室验证真实交互 →' : 'Try real interactions in the input lab →' });
-    await expect(lab).toHaveAttribute('href', `${locale === 'en' ? '/en' : ''}/components/input#playground`);
+    await expect(lab).toHaveAttribute('href', `${locale === 'en' ? '/en' : ''}/components/input/#playground`);
     expect(await breakdown.locator('.breakdown-figure > img').evaluate((img) => img.complete && img.naturalWidth === 1536)).toBeTruthy();
   });
 }

@@ -6,7 +6,7 @@ const STYLES = [
 ];
 const LOCALES = ['zh', 'en'];
 const WIDTHS = [1280, 390, 320];
-const pathFor = (locale, route = '') => `${locale === 'en' ? '/en' : ''}${route || '/'}`;
+const pathFor = (locale, route = '') => `${locale === 'en' ? '/en' : ''}${route.replace(/\/+$/, '') + '/'}`;
 const styleScene = (root, slug) => root.locator(`[data-style-scene="${slug}"]`);
 
 function observeFailures(page, baseURL) {

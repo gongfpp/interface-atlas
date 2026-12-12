@@ -1,4 +1,4 @@
-import { localePath, type Locale } from '@/lib/i18n';
+import { localePath, stripBase, type Locale } from '@/lib/i18n';
 
 const SCHEMA_CONTEXT = 'https://schema.org';
 
@@ -7,8 +7,8 @@ export function normalizeSeoPath(path: string): string {
 }
 
 export function buildWebsiteJsonLd(origin: string, locale: Locale) {
-  const homeUrl = new URL(normalizeSeoPath(localePath('/', locale)), origin).href;
-  const searchUrl = new URL(normalizeSeoPath(localePath('/search', locale)), origin).href;
+  const homeUrl = new URL(normalizeSeoPath(stripBase(localePath('/', locale))), origin).href;
+  const searchUrl = new URL(normalizeSeoPath(stripBase(localePath('/search', locale))), origin).href;
   return {
     '@context': SCHEMA_CONTEXT,
     '@type': 'WebSite',
@@ -36,9 +36,9 @@ export function buildArticleJsonLd(opts: {
   about: string;
 }) {
   const siteName = opts.locale === 'zh' ? '界面图谱' : 'Interface Atlas';
-  const homeUrl = new URL(normalizeSeoPath(localePath('/', opts.locale)), opts.origin).href;
-  const categoryUrl = new URL(normalizeSeoPath(localePath(opts.categoryPath, opts.locale)), opts.origin).href;
-  const pageUrl = new URL(normalizeSeoPath(localePath(opts.path, opts.locale)), opts.origin).href;
+  const homeUrl = new URL(normalizeSeoPath(stripBase(localePath('/', opts.locale))), opts.origin).href;
+  const categoryUrl = new URL(normalizeSeoPath(stripBase(localePath(opts.categoryPath, opts.locale))), opts.origin).href;
+  const pageUrl = new URL(normalizeSeoPath(stripBase(localePath(opts.path, opts.locale))), opts.origin).href;
 
   return [
     {

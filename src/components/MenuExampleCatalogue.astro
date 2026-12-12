@@ -12,7 +12,7 @@ const examples=MENU_EXAMPLES.slice(start,start+MENU_PAGE_SIZE);
 const sheets=[0,1,2,3,5,6,7,8];
 const title=zh?'菜单 / 下拉框':'Menus & Dropdowns';
 ---
-<BaseLayout title={`${title} · ${page} / ${MENU_PAGE_COUNT} · ${zh?'界面图谱':'Interface Atlas'}`} description={zh?'40 种可操作的菜单与下拉框，每行一个案例，每页 10 个。':'40 interactive menu and dropdown patterns. One per row, ten per page.'} locale={locale} enPath={menuExamplePath(page)}>
+<BaseLayout title={`${title} · ${page} / ${MENU_PAGE_COUNT} · ${zh?'界面图谱':'Interface Atlas'}`} description={(zh ? '菜单示例 · ' : 'Interactive menu examples · ') + examples.map(item => item[locale]).slice(0, 4).join(' / ')} locale={locale} enPath={menuExamplePath(page)}>
  <section class="pt-12 pb-3">
   <a href={localePath('/components',locale)} class="text-sm text-ink-3 hover:text-accent">← {zh?'组件':'Components'}</a>
   <h1 class="mt-5 font-serif text-4xl font-semibold">{title}</h1>

@@ -1,0 +1,101 @@
+---
+import { localePath, type Locale } from '@/lib/i18n';
+interface Props { slug: string; locale: Locale }
+const { slug, locale } = Astro.props;
+const t = (cn: string, en: string) => locale === 'zh' ? cn : en;
+const cases: Record<string, { title: string; step: string; check: string; code: string; link: string; label: string }> = {
+  'pixel-art': {
+    title: t('让 8 × 8 像素图标在工具栏中保持锐利', 'Keep an 8 × 8 sprite sharp in a toolbar'),
+    step: t('用上方画布画一条单像素阶梯线。把 8 格放进 30px，平均每格 3.75px，边缘很难等宽。改成 32px 后，每格占 4px。给外层按钮留出 48px，既方便触摸，也不用拉伸图标。', 'Draw a one-cell staircase on the canvas above. In a 30px icon each cell would occupy 3.75 CSS pixels. Use 32px for four pixels per cell, centered inside a 48px touch target. The artwork stays on its grid while the control is easy to hit.'),
+    code: `.sprite-button { display:grid; place-items:center; width:48px; height:48px; }
+.sprite-button img { width:32px; height:32px; image-rendering:pixelated; }
+.sprite-button:focus-visible { outline:3px solid currentColor; outline-offset:2px; }`,
+    check: t('把同一张 PNG 分别放在 30px 和 32px 的容器里，检查阶梯拐角。缩放网页后再看一次。像素字体适合短标题，长说明换成普通正文字体。', 'Compare the same PNG at 30px and 32px, especially where the steps turn. Repeat at browser zoom. Keep the pixel face for short headings and switch to a reading face for instructions.'),
+    link: '/foundation/relative-units', label: t('相对单位与缩放', 'Relative units and scaling')
+  },
+  neobrutalism: {
+    title: t('按下按钮时，让阴影缩回原位', 'Make a hard shadow recede on press'),
+    step: t('给“加入项目”按钮加 4px 实色阴影。按下时按钮向右下移动 3px，阴影减到 1px。这样右下边缘仍在同一位置，松开时也不会推挤旁边的按钮。', 'Give a Join project button a solid 4px shadow. On press, move it three pixels down and right and reduce the shadow to one pixel. The far edge stays put and adjacent buttons keep their positions.'),
+    code: `.join { background:#ffe36b; color:#161616; border:2px solid; box-shadow:4px 4px; }
+.join:active { transform:translate(3px,3px); box-shadow:1px 1px; }
+.join:focus-visible { outline:3px dashed currentColor; outline-offset:6px; }
+@media (prefers-reduced-motion:reduce) { .join:active { transform:none; } }`,
+    check: t('用键盘按空格，确认焦点环与阴影能同时看清。放在网格最右侧时留出阴影和焦点环的空间，避免被 overflow 裁切。', 'Press Space while the button has focus. Check that both the shadow and the focus ring remain visible. Leave room at the edge of a grid so overflow clipping cannot cut either one off.'),
+    link: '/motion/buttons', label: t('逐个试用 40 种按钮动效', 'Try 40 button effects')
+  },
+  glassmorphism: {
+    title: t('给照片上的字幕做一层可靠的磨砂底', 'Keep a frosted caption readable over a photo'),
+    step: t('先在纯色底上排好字幕，再给支持模糊的浏览器降低底色不透明度。试着把字幕从暗色树冠移到明亮天空，判断最难读的那一帧。', 'Lay out the caption on an opaque panel first. Reduce opacity only when backdrop blur is supported. Move it from a dark tree canopy to a bright sky and inspect the least readable frame.'),
+    code: `.caption { color:white; background:#102033; padding:1rem; }
+@supports (backdrop-filter:blur(1px)) {
+  .caption { background:rgb(16 32 51 / .82); backdrop-filter:blur(14px); }
+}`,
+    check: t('如果关闭模糊后文字消失，就提高底色的不透明度。让字幕远离滚动的大面积动态背景，避免每帧重复模糊整张照片。', 'If text disappears with blur disabled, increase the opacity of the backing color. Keep the filtered area close to the caption to avoid blurring an entire moving photo.'),
+    link: '/styles/liquid-glass', label: t('比较有折射感的液态玻璃', 'Compare refractive liquid glass')
+  },
+  'liquid-glass': {
+    title: t('只让工具栏边缘反光', 'Keep highlights on the rim of a toolbar'),
+    step: t('调整上方镜片厚度，留意边缘和文字下方的差别。照片工具栏可以用内阴影模拟一圈亮边。下面的轻量版本没有真实折射，适合需要稳定阅读的按钮。', 'Adjust lens thickness above and compare the rim to the area beneath the labels. An inset highlight suggests a lens around a photo toolbar. This lightweight version skips optical distortion to keep labels stable.'),
+    code: `.lens { background:#213044; color:white; border-radius:2rem; padding:.75rem 1.25rem;
+  box-shadow:inset 0 2px 1px #ffffff85, inset 0 -3px 6px #0004; }
+@supports (backdrop-filter:blur(1px)) {
+  .lens { background:rgb(25 37 52 / .85); backdrop-filter:blur(12px) saturate(1.3); }
+}`,
+    check: t('在移动的照片上反复暂停。若图标轮廓跟着底图跳变，把折射限制在装饰层，并把按钮放到独立的前景层。', 'Pause at several frames over a moving photo. If icon edges wobble, confine distortion to a decorative layer and put controls in a separate foreground layer.'),
+    link: '/styles/glassmorphism', label: t('改用磨砂玻璃的场景', 'When to use frosted glass')
+  },
+  minimalism: {
+    title: t('一屏只留一个突出行动，仍让规格容易找到', 'Give one action priority without hiding specifications'),
+    step: t('在产品首屏保留名称、价格、购买按钮和一个带下划线的规格链接。让描述行宽与视口脱钩。窄屏时操作自动换行，避免靠缩小文字腾位置。', 'Keep the product name, price, Buy button and an underlined specifications link together. Cap the line length independently of viewport width. Let actions wrap on a narrow screen so labels can keep their size.'),
+    code: `.intro { max-width:58ch; margin-block:clamp(2rem,7vw,6rem); line-height:1.6; }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; }
+.actions a { text-underline-offset:.25em; }`,
+    check: t('换成长一倍的商品名，放大到 200%。如果价格和购买按钮被固定高度裁掉，去除首屏的硬性高度限制。', 'Double the product name and zoom to 200%. If the price or Buy button gets cropped, remove the fixed hero height.'),
+    link: '/compare/typography-trio', label: t('调整行长、行高和字号', 'Balance line length, spacing and scale')
+  },
+  paywall: {
+    title: t('让读者在订阅前就能判断文章是否有用', 'Help readers judge an article before subscribing'),
+    step: t('让访客先看到问题、一个完整的解题步骤和后续目录。在第一处需要订阅的内容前标明边界，同时提供已有账号登录和返回目录的入口。', 'Give visitors the question, one complete worked step and the remaining outline. Mark the boundary before the first paid section. Keep sign-in for existing members and a path back to the contents nearby.'),
+    code: `<aside aria-labelledby="access">
+  <h2 id="access">Continue with a subscription</h2>
+  <p>Example plan · $6 per month, renews monthly until cancelled.</p>
+  <a href="/plans/">Review plans</a> · <a href="/login/">Sign in</a>
+</aside>`,
+    check: t('示例价格和路径仅供演示。用已订阅、订阅过期和网络失败三种状态验收。网络失败时先给重试入口；受限正文应由服务端决定是否下发。', 'Prices and routes are illustrative. Test active membership, expiry and a failed connection. Offer Retry for a network failure. Decide on the server whether to deliver restricted content.'),
+    link: '/compare/auth-pages', label: t('登录与注册的分流', 'Sign-in and sign-up paths')
+  },
+  tooltip: {
+    title: t('一个下载图标需要提示还是弹出面板？', 'Does a download icon need a tooltip or a popover?'),
+    step: t('若只想说明“下载 CSV”，让按钮自身具备这个可访问名称，再用提示补充文件范围。若需要用户选择格式，改成菜单。提示气泡不能承载必须点击的操作。', 'Name the button “Download CSV” and reserve the hint for detail such as which rows are included. When the user must choose a format, use a menu. A tooltip should never require a click inside it.'),
+    code: `<button type="button" aria-describedby="export-hint">Download CSV</button>
+<span id="export-hint">Includes the filtered rows only.</span>`,
+    check: t('上面是触屏也能读到的常驻说明。改成浮动提示时，键盘聚焦和指针悬停都应触发，移到气泡上时保持显示，按 Escape 关闭并保留焦点。', 'The example keeps the detail visible for touch. For a floating hint, support both focus and hover, keep it open while the pointer moves onto it and let Escape dismiss it without moving focus.'),
+    link: '/components/popover', label: t('查看可交互的弹出面板', 'Explore an interactive popover')
+  },
+  dropdown: {
+    title: t('给三个导出动作选一个合适的触发器', 'Choose a trigger for three export actions'),
+    step: t('格式是表单值时用原生选择器，待用户确认后导出。每项会立即执行操作时才需要动作菜单。默认格式很常用时，把它放在分裂按钮的主操作上。', 'Use a native select when format is a form value and export follows confirmation. Use an action menu for immediate commands. If one format dominates, make it the primary half of a split button.'),
+    code: `<label for="format">Export format</label>
+<select id="format" name="format">
+  <option>CSV</option><option>JSON</option><option>PDF</option>
+</select>`,
+    check: t('使用方向键连续浏览格式，确认不会产生多次下载。在屏幕右下角再打开动作菜单，检查末项能否进入视口。', 'Move through formats with arrow keys and verify that no downloads start. Open the action menu at the lower-right corner and check the last item is reachable.'),
+    link: '/components/menus', label: t('体验 40 个菜单案例', 'Try 40 menu examples')
+  }
+};
+const example = cases[slug];
+---
+{example && <section class="field-example" aria-labelledby="field-title">
+  <h2 id="field-title">{example.title}</h2>
+  <p>{example.step}</p>
+  <pre dir="ltr"><code>{example.code}</code></pre>
+  <p><strong>{t('验收方法','Try it yourself')} · </strong>{example.check}</p>
+  <a href={localePath(example.link,locale)}>{example.label} →</a>
+</section>}
+<style>
+.field-example{margin:2rem auto 3rem;max-width:58rem;width:calc(100% - 2rem);padding-block:1.6rem;border-block:1px solid currentColor;line-height:1.7;font-family:system-ui,sans-serif;overflow-wrap:anywhere}
+.field-example h2{font-size:clamp(1.25rem,3vw,1.65rem);font-weight:700;line-height:1.35;letter-spacing:normal}
+.field-example p{margin:1rem 0;max-width:76ch}
+.field-example pre{font: .91rem/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:color-mix(in srgb,currentColor 8%,transparent);text-transform:none;letter-spacing:normal;user-select:text}
+.field-example a{text-decoration:underline;text-underline-offset:.25em;display:inline-block;padding:.5rem 0}
+</style>

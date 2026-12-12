@@ -38,7 +38,7 @@ const {
   locale,
   enPath,
   ogType = 'website',
-  ogImage,
+  ogImage = '/atlas-share.png',
   noindex = false,
   jsonLd,
   autoOpenSearch = false,
@@ -59,7 +59,7 @@ const resolvedOgImage = ogImage
     : searchUrl(withBase(ogImage)).href
   : undefined;
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const adsenseClient = import.meta.env.PUBLIC_PREVIEW !== 'true'
+const adsenseClient = Astro.site?.origin === 'https://atlas.gongfpp.icu' && !canonicalSite && import.meta.env.PUBLIC_PREVIEW !== 'true'
   ? import.meta.env.PUBLIC_ADSENSE_CLIENT?.trim() || undefined
   : undefined;
 const googleSiteVerification = import.meta.env.PUBLIC_PREVIEW !== 'true' &&
@@ -87,10 +87,11 @@ const themeScript = `
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    {import.meta.env.PUBLIC_RELEASE_SHA && <meta name="atlas-release" content={import.meta.env.PUBLIC_RELEASE_SHA} />}
     <meta name="description" content={description} />
     {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
     {adsenseClient && <meta name="google-adsense-account" content={adsenseClient} />}
-    {(import.meta.env.PUBLIC_PREVIEW === 'true' || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {(import.meta.env.PUBLIC_PREVIEW === 'true' || noindex) && <meta name="robots" content={import.meta.env.PUBLIC_PREVIEW === 'true' ? 'noindex, nofollow' : 'noindex, follow'} />}
     <link rel="canonical" href={canonical} />
     {alternates && <link rel="alternate" hreflang="zh-CN" href={alternates.zh} />}
     {alternates && <link rel="alternate" hreflang="en" href={alternates.en} />}
@@ -108,7 +109,7 @@ const themeScript = `
     <meta name="twitter:description" content={description} />
     {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
     {jsonLdList.map((schema) => (
-      <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
     ))}
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <script is:inline set:html={themeScript} />
@@ -159,10 +160,21 @@ const themeScript = `
     )}
     {/* PVUV.ai 埋点（哥飞系）：PUBLIC_PVUV_SITE_ID 配置后启用 */}
     {import.meta.env.PUBLIC_PREVIEW !== 'true' && import.meta.env.PUBLIC_PVUV_SITE_ID && (
-      <script is:inline defer src="https://www.pvuv.ai/f.js"
-        data-site={import.meta.env.PUBLIC_PVUV_SITE_ID}
-        data-api="https://in.pvuv.ai"
-        onload="window.dispatchEvent(new Event('ia:analytics-ready'))"></script>
+      <script is:inline data-atlas-site={import.meta.env.PUBLIC_PVUV_SITE_ID}>
+        (() => {
+          try {
+            if (navigator.globalPrivacyControl ||
+                [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => ['1', 'yes', 1].includes(v)) ||
+                localStorage.getItem('pvuv.disabled') || localStorage.getItem('umami.disabled')) return;
+          } catch { return; }
+          const tracker = document.createElement('script');
+          tracker.dataset.site = document.currentScript.dataset.atlasSite;
+          tracker.dataset.api = 'https://in.pvuv.ai';
+          tracker.src = 'https://www.pvuv.ai/f.js';
+          tracker.onload = () => window.dispatchEvent(new Event('ia:analytics-ready'));
+          document.head.appendChild(tracker);
+        })();
+      </script>
     )}
   </head>
   <body class:list={['min-h-screen bg-paper text-ink', immersiveStyle && 'atlas-mode']} data-atlas-style={immersiveStyle}>

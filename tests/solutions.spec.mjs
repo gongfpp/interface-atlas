@@ -47,7 +47,7 @@ test('notebook ignores malformed entries and unsafe restore URLs', async ({ page
   await page.evaluate(() => localStorage.setItem('ia-solutions-v1', '{broken'));
   await page.reload();
   await expect(page.getByText('在组件实验室选好效果', { exact: false })).toBeVisible();
-  await expect(page.getByRole('link', { name: '去挑选一个方案' })).toHaveAttribute('href', '/components');
+  await expect(page.getByRole('link', { name: '去挑选一个方案' })).toHaveAttribute('href', '/components/');
 });
 
 test('notebook synchronizes removals and storage clear across tabs', async ({ page, context }) => {

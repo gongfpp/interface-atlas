@@ -1,0 +1,45 @@
+{
+  "headers": [
+    {
+      "source": "/sitemap-index.xml",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap-0.xml",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/ads.txt",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "caches": [
+    {
+      "source": "/sitemap-index.xml",
+      "cacheTtl": 0
+    },
+    {
+      "source": "/sitemap-0.xml",
+      "cacheTtl": 0
+    },
+    {
+      "source": "/ads.txt",
+      "cacheTtl": 0
+    }
+  ]
+}

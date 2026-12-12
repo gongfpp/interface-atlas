@@ -87,17 +87,17 @@ test('homepage shows style wall and gallery', async ({ page }) => {
     has: page.getByRole('heading', { name: '灵感图库', exact: true }),
   });
   // The homepage features five collections; their identities can change as the gallery grows.
-  const cards = gallery.locator('a[href^="/gallery/"]');
+  const cards = gallery.locator('a[href^="/gallery/"]:not([href="/gallery/"])');
   await expect(cards).toHaveCount(5);
   await expect(cards.first()).toBeVisible();
   await expect(cards.first().locator('img')).toBeVisible();
-  await expect(gallery.locator('a[href="/gallery"]')).toBeVisible();
+  await expect(gallery.locator('a[href="/gallery/"]')).toBeVisible();
 });
 
 test('compare: index lists groups, group page renders comparison table', async ({ page }) => {
   await page.goto('/compare');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('概念对比');
-  await page.locator('a[href="/compare/navigation-overlay"]').click();
+  await page.locator('a[href="/compare/navigation-overlay/"]').click();
   await expect(page).toHaveURL(/\/compare\/navigation-overlay/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('命令面板');
   await expect(page.getByRole('table')).toBeVisible();
