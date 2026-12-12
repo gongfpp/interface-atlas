@@ -12,12 +12,20 @@ concurrency:
   group: deploy-web
   cancel-in-progress: true
 
+env:
+  PUBLIC_RELEASE_SHA: ${{ github.sha }}
+
 jobs:
   # 发布前先在同一提交上跑完整检查：检查不过就不发布
   verify:
     # 当前参考风格需求仅允许私有验收，不能从手动入口发布。
     if: ${{ github.ref != 'refs/heads/dot/atlas-reference-style-scenes' }}
     runs-on: ubuntu-latest
+    # 每个用例仅在所属分片执行。所有分片通过后才允许发布。
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     # 固定浏览器与系统依赖，避免 runner 升级或 Ubuntu 软件源 DNS 故障阻断验收。
     # 更新 @playwright/test 时同步更新此镜像版本。
     container:
@@ -32,10 +40,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: 存储与复制回归
+        if: matrix.shard == 1
         run: npm run test:unit
       - name: Type check (astro check)
+        if: matrix.shard == 1
         run: npm run check
       - name: Lint
+        if: matrix.shard == 1
         run: npm run lint
       - name: "Build (prebuild: content check + api layer + search index)"
         run: npm run build
@@ -43,8 +54,9 @@ jobs:
         run: |
           node --input-type=module -e "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); const version = require('@playwright/test/package.json').version; if (version !== '1.63.0') throw new Error('Update the Playwright container to match @playwright/test ' + version);"
       - name: Smoke test
-        run: npm run test:smoke
+        run: npm run test:smoke -- --shard=${{ matrix.shard }}/4
       - name: Golden query regression
+        if: matrix.shard == 1
         run: npm run search:test
 
   build-and-deploy:
@@ -81,6 +93,9 @@ jobs:
       - name: Build EdgeOne root site
         run: |
           npm run build -- --outDir dist-edgeone
+          node scripts/check-release.mjs dist github
+          node scripts/check-release.mjs dist-edgeone edgeone
+          node scripts/build-edge-redirects.mjs dist-edgeone
           mv dist-edgeone dist/_edgeone
         env:
           PUBLIC_SITE_URL: https://atlas.gongfpp.icu
@@ -151,6 +166,8 @@ jobs:
           PUBLIC_LOG_API: 'off'
           PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
           PUBLIC_PVUV_SITE_ID: ${{ vars.PUBLIC_PVUV_SITE_ID }}
+      - name: 验证 Cloudflare 镜像
+        run: node scripts/check-release.mjs dist cloudflare
       - name: Deploy Cloudflare Pages
         working-directory: dist
         run: npx --yes wrangler@4.152.0 pages deploy . --project-name interface-atlas --branch main --commit-hash "$GITHUB_SHA" --commit-dirty=false
