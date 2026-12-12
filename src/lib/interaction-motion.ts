@@ -46,7 +46,7 @@ export function initInteractionMotion() {
   document.addEventListener('click', event => {
     const target = event.target instanceof Element ? event.target : null;
     const control = target?.closest<HTMLElement>('button,summary,[role="button"],[role="tab"],input[type="checkbox"],input[type="radio"],a[href]');
-    if (!control || control.matches(':disabled,[aria-disabled="true"]') || control.closest('.no-motion,.motion-paused')) return;
+    if (!control || control.matches(':disabled,[aria-disabled="true"]') || control.closest('.no-motion,.motion-paused,.atlas-glass-pane')) return;
     lastAction = performance.now();
     if (reduced()) return;
     // Filter does not move hit targets, override a specimen transform or change layout.
@@ -76,7 +76,7 @@ export function initInteractionMotion() {
       }
     }
     for (const element of arrivals) if (element.getClientRects().length) revealMotion(element);
-  }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'open'] });
+  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'open'] });
 }
 
 /** Native document transitions keep scripts, forms, history and browser link behavior intact. */

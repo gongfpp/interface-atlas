@@ -15,7 +15,7 @@ const dimensions = Object.keys(concepts[0]?.data.compare?.dimensions ?? {});
   <table class="w-full text-sm" style={`min-width: ${Math.max(360, concepts.length * 150 + 130)}px`}>
     <thead class="bg-code-bg text-left text-xs uppercase tracking-wider text-ink-3">
       <tr>
-        <th class="p-3"></th>
+        <th class="sticky left-0 z-10 bg-code-bg p-3"></th>
         {concepts.map((c) => (
           <th class="p-3">
             <a href={conceptPath(c, locale)} class="font-serif text-sm normal-case tracking-normal text-ink hover:text-accent">
@@ -31,7 +31,7 @@ const dimensions = Object.keys(concepts[0]?.data.compare?.dimensions ?? {});
     <tbody>
       {dimensions.map((dim) => (
         <tr class="border-t border-line">
-          <td class="p-3 font-medium text-ink-2">{dimensionLabel(dim, locale)}</td>
+          <td class="sticky left-0 z-10 border-r border-line/60 bg-raised p-3 font-medium text-ink-2">{dimensionLabel(dim, locale)}</td>
           {concepts.map((c) => (
             <td class="p-3 text-ink-2">{c.data.compare?.dimensions[dim]?.[locale] ?? '—'}</td>
           ))}

@@ -32,20 +32,24 @@ const chipIdle = `${chip} border-line text-ink-2`;
 ---
 
 <div data-list-root>
-  <div class="mb-5 flex flex-wrap items-center gap-2">
-    <input
-      type="search"
-      data-list-search
-      placeholder={filterLabel}
-      aria-label={filterLabel}
-      class="w-full max-w-xs rounded-full border border-line bg-raised px-3.5 py-1.5 text-xs text-ink outline-none transition-colors focus:border-accent sm:w-auto"
-    />
-    {isMotion && <a href={localePath('/search', locale)} class="mr-1 text-xs text-accent underline underline-offset-4">{t('searchSite', locale)} →</a>}
-    <button type="button" class:list={['list-chip', chipActive]} data-list-cat="all" aria-pressed="true">{L.all}</button>
-    {categories.map((cat) => (
-      <button type="button" class:list={['list-chip', chipIdle]} data-list-cat={cat} aria-pressed="false">{cat}</button>
-    ))}
-    <span class="ml-auto text-xs text-ink-3" data-list-count>{`${concepts.length} / ${concepts.length} ${L.countSuffix}`}</span>
+  <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+    <div class="flex items-center gap-3 sm:contents">
+      <input
+        type="search"
+        data-list-search
+        placeholder={filterLabel}
+        aria-label={filterLabel}
+        class="w-full max-w-xs rounded-full border border-line bg-raised px-3.5 py-1.5 text-xs text-ink outline-none transition-colors focus:border-accent sm:w-auto"
+      />
+      {isMotion && <a href={localePath('/search', locale)} class="shrink-0 text-xs text-accent underline underline-offset-4">{t('searchSite', locale)} →</a>}
+      <span class="ml-auto shrink-0 text-xs text-ink-3 sm:order-last" data-list-count>{`${concepts.length} / ${concepts.length} ${L.countSuffix}`}</span>
+    </div>
+    <div class="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:contents">
+      <button type="button" class:list={['list-chip shrink-0', chipActive]} data-list-cat="all" aria-pressed="true">{L.all}</button>
+      {categories.map((cat) => (
+        <button type="button" class:list={['list-chip shrink-0', chipIdle]} data-list-cat={cat} aria-pressed="false">{cat}</button>
+      ))}
+    </div>
   </div>
 
   <div data-list-grid class="grid grid-cols-1 gap-3 pb-20 sm:grid-cols-2 md:grid-cols-3">

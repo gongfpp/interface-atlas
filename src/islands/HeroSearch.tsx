@@ -23,14 +23,14 @@ export default function HeroSearch({ locale }: { locale: 'zh' | 'en' }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // 点击面板外部收起
+  // 点击面板外部收起（pointerdown 兼容触屏与鼠标）
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: PointerEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
-    document.addEventListener('mousedown', onDown);
-    return () => document.removeEventListener('mousedown', onDown);
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
   }, [open]);
 
   const grouped = useMemo(() => groupResults(results), [results]);
@@ -54,6 +54,11 @@ export default function HeroSearch({ locale }: { locale: 'zh' | 'en' }) {
   const showPanel = open && query.trim().length > 0;
   const empty = showPanel && !loadingIndex && !loadError && results.length === 0;
   const activeId = showPanel && results[active] ? `hero-opt-${results[active].doc.type}-${results[active].doc.id}` : undefined;
+
+  useEffect(() => {
+    if (!activeId) return;
+    document.getElementById(activeId)?.scrollIntoView({ block: 'nearest' });
+  }, [activeId]);
 
   return (
     <div ref={rootRef} className="relative mt-7 w-full max-w-xl" data-track-region="hero-search">
@@ -86,7 +91,17 @@ export default function HeroSearch({ locale }: { locale: 'zh' | 'en' }) {
           aria-activedescendant={activeId}
           className="w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-3"
         />
-        <kbd className="ml-auto shrink-0 rounded border border-line px-1.5 text-xs text-ink-3">⌘K</kbd>
+        {query && (
+          <button
+            type="button"
+            onClick={() => { setQuery(''); inputRef.current?.focus(); }}
+            aria-label={locale === 'en' ? 'Clear search' : '清空搜索'}
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm text-ink-3 hover:bg-code-bg hover:text-ink"
+          >
+            ×
+          </button>
+        )}
+        <kbd className="ml-auto hidden shrink-0 rounded border border-line px-1.5 text-xs text-ink-3 sm:inline-block">⌘K</kbd>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-3">
         <span>{locale === 'zh' ? '试试' : 'Try'}</span>
@@ -108,7 +123,7 @@ export default function HeroSearch({ locale }: { locale: 'zh' | 'en' }) {
           id="hero-search-results"
           role="listbox"
           aria-label={t('searchTitle', locale)}
-          className="absolute inset-x-0 top-full z-30 mt-2 max-h-[60vh] overflow-y-auto rounded-xl border border-line bg-raised p-2 text-left shadow-2xl"
+          className="absolute inset-x-0 top-full z-30 mt-2 max-h-[55dvh] overflow-y-auto rounded-xl border border-line bg-raised p-2 text-left shadow-2xl sm:max-h-[60vh]"
         >
           {loadingIndex && (
             <p className="px-3 py-3 text-sm text-ink-3" role="status" aria-live="polite">

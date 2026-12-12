@@ -30,11 +30,15 @@ const isActive = (path: string) => current === path || current.startsWith(`${pat
       </a>
     </nav>
     <div class="ml-auto flex items-center gap-3">
-      <details class="relative md:hidden">
-        <summary aria-label={locale === 'zh' ? '浏览分类' : 'Browse categories'} class="list-none rounded-full border border-line px-2.5 py-1.5 text-sm">☰</summary>
-        <nav class="absolute right-0 top-11 z-50 grid w-48 gap-1 rounded-xl border border-line bg-raised p-2 shadow-lg" aria-label={locale === 'zh' ? '移动端导航' : 'Mobile navigation'}>
+      <details class="relative md:hidden" data-mobile-nav>
+        <summary aria-label={locale === 'zh' ? '浏览分类' : 'Browse categories'} class="flex min-h-[44px] min-w-[44px] cursor-pointer list-none items-center justify-center rounded-full border border-line text-sm">☰</summary>
+        <nav class="absolute right-0 top-12 z-50 grid w-52 gap-1 rounded-xl border border-line bg-raised p-2 shadow-lg" aria-label={locale === 'zh' ? '移动端导航' : 'Mobile navigation'}>
           {types.map(type => <a class="rounded-lg px-3 py-2.5 text-sm hover:bg-accent-soft hover:text-accent" href={localePath(`/${type}`, locale)} aria-current={isActive(`/${type}`) ? 'page' : undefined}>{TYPE_LABELS[type][locale]}</a>)}
           <a class="rounded-lg px-3 py-2.5 text-sm hover:bg-accent-soft hover:text-accent" href={localePath('/gallery', locale)} aria-current={isActive('/gallery') ? 'page' : undefined}>{locale === 'zh' ? '灵感图库' : 'Gallery'}</a>
+          <div class="my-1 border-t border-line" aria-hidden="true"></div>
+          <a class="rounded-lg px-3 py-2 text-sm text-ink-2 hover:bg-accent-soft hover:text-accent" href={localePath('/compare', locale)} aria-current={isActive('/compare') ? 'page' : undefined}>{locale === 'zh' ? '横向对比' : 'Compare'}</a>
+          <a class="rounded-lg px-3 py-2 text-sm text-ink-2 hover:bg-accent-soft hover:text-accent" href={localePath('/explore', locale)} aria-current={isActive('/explore') ? 'page' : undefined}>{locale === 'zh' ? '视觉探索' : 'Explore'}</a>
+          <a class="rounded-lg px-3 py-2 text-sm text-ink-2 hover:bg-accent-soft hover:text-accent" href={localePath('/saved', locale)} aria-current={isActive('/saved') ? 'page' : undefined}>{locale === 'zh' ? '项目参考册' : 'Saved'}</a>
         </nav>
       </details>
       <SearchButton locale={locale} />
@@ -58,16 +62,36 @@ const isActive = (path: string) => current === path || current.startsWith(`${pat
 <script is:inline>
   (function () {
     var btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    var sync = function () {
-      btn.setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark')));
-    };
-    sync();
-    btn.addEventListener('click', function () {
-      var el = document.documentElement;
-      var dark = el.classList.toggle('dark');
-      try { localStorage.setItem('ia-theme', dark ? 'dark' : 'light'); } catch {}
+    if (btn) {
+      var sync = function () {
+        var dark = document.documentElement.classList.contains('dark');
+        btn.setAttribute('aria-pressed', String(dark));
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', dark ? '#121210' : '#fafaf7');
+      };
       sync();
-    });
+      btn.addEventListener('click', function () {
+        var el = document.documentElement;
+        var dark = el.classList.toggle('dark');
+        try { localStorage.setItem('ia-theme', dark ? 'dark' : 'light'); } catch {}
+        sync();
+      });
+    }
+
+    var mobileNav = document.querySelector('header details[data-mobile-nav]');
+    if (mobileNav) {
+      document.addEventListener('pointerdown', function (e) {
+        if (mobileNav.open && !mobileNav.contains(e.target)) {
+          mobileNav.open = false;
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileNav.open) {
+          mobileNav.open = false;
+          var sum = mobileNav.querySelector('summary');
+          if (sum) sum.focus();
+        }
+      });
+    }
   })();
 </script>

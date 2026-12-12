@@ -248,7 +248,7 @@ export default function SolutionLab(props: Props) {
           </div>
           <div className="flex flex-wrap gap-1">
             <button
-              className="demo-tool"
+              className="demo-tool hidden md:inline-flex"
               aria-pressed={narrow}
               data-track-label="solution-width-toggle"
               onClick={() => setNarrow(!narrow)}
@@ -256,13 +256,22 @@ export default function SolutionLab(props: Props) {
               {zh ? "窄容器" : "Narrow container"}
             </button>
             <button
-              className="demo-tool"
+              className="demo-tool hidden md:inline-flex"
               aria-expanded={device}
               data-track-label="solution-device-toggle"
               onClick={() => setDevice(!device)}
             >
               {zh ? "设备视口" : "Device viewport"}
             </button>
+            <a
+              className="demo-tool md:hidden"
+              href={previewURL}
+              target="_blank"
+              rel="noreferrer"
+              data-track-label="solution-mobile-preview"
+            >
+              {zh ? "独立预览 ↗" : "Preview ↗"}
+            </a>
             <button
               className="demo-tool"
               data-track-label="solution-reset"
@@ -329,20 +338,21 @@ export default function SolutionLab(props: Props) {
           <div className="demo-anatomy">
             <p className="mb-3 text-xs text-ink-3">
               {zh
-                ? "结构拆解 · 悬停或聚焦部位"
-                : "Anatomy · hover or focus a part"}
+                ? "结构拆解 · 点击或悬停部位"
+                : "Anatomy · tap or hover a part"}
             </p>
             <ol className="grid gap-2 sm:grid-cols-2">
               {anatomy.map((label, i) => (
                 <li key={label}>
                   <button
+                    type="button"
                     className="anatomy-part"
                     aria-pressed={part === i + 1}
                     onMouseEnter={() => setPart(i + 1)}
                     onMouseLeave={() => setPart(null)}
                     onFocus={() => setPart(i + 1)}
                     onBlur={() => setPart(null)}
-                    onClick={() => setPart(i + 1)}
+                    onClick={() => setPart(part === i + 1 ? null : i + 1)}
                   >
                     <span>{String(i + 1).padStart(2, "0")}</span>
                     {label}

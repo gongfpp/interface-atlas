@@ -58,6 +58,10 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
+html, body {
+  overflow-x: clip;
+}
+
 /* 尊重系统减弱动效偏好（PRD §41 全站标准） */
 @media (prefers-reduced-motion: reduce) {
   /* The interactive catalogues are always-on motion showcases. */
@@ -74,17 +78,6 @@ html {
 ::selection {
   background: var(--color-accent-soft);
   color: var(--color-accent);
-}
-
-/* Demo 舞台底纹：让半透明/毛玻璃类 Demo 可见 */
-.demo-stage-checker {
-  background-image:
-    linear-gradient(45deg, color-mix(in srgb, var(--color-line) 60%, transparent) 25%, transparent 25%),
-    linear-gradient(-45deg, color-mix(in srgb, var(--color-line) 60%, transparent) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--color-line) 60%, transparent) 75%),
-    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--color-line) 60%, transparent) 75%);
-  background-size: 16px 16px;
-  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
 
 /* Motion 播放器 Before 实例：冻结全部动效 */
@@ -135,8 +128,13 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .specimen-secondary { background: var(--color-code-bg); color: var(--color-ink); }
 .specimen-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
 @container (max-width: 460px) { .specimen-grid { grid-template-columns: 1fr; } .specimen-desktop { display: none !important; } }
-.detail-nav { position: sticky; top: 56px; z-index: 30; display: flex; gap: 22px; overflow-x: auto; padding: 16px 0; background: var(--color-paper); border-bottom: 1px solid var(--color-line); font-size: 12px; white-space: nowrap; }
-.detail-nav a:hover { color: var(--color-accent); }
+.detail-nav { position: sticky; top: 56px; z-index: 30; display: flex; gap: 22px; overflow-x: auto; padding: 16px 28px 16px 0; background: var(--color-paper); border-bottom: 1px solid var(--color-line); font-size: 12px; white-space: nowrap; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%); }
+.detail-nav::-webkit-scrollbar { display: none; }
+.detail-nav a:hover, .detail-nav a[aria-current="true"] { color: var(--color-accent); }
+.detail-nav a[aria-current="true"] { font-weight: 600; }
+.back-to-top { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 35; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 9999px; border: 1px solid var(--color-line-strong); background: var(--color-paper-raised); color: var(--color-ink); font-size: 16px; box-shadow: 0 6px 20px #17150f14; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, border-color .15s ease, color .15s ease; }
+.back-to-top.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.back-to-top:hover { border-color: var(--color-accent); color: var(--color-accent); }
 .detail-section-title { display: flex; gap: 12px; align-items: baseline; }
 .detail-section-title::before { content: attr(data-number); font: 11px var(--font-mono); color: var(--color-accent); }
 .reference-card { border: 1px solid var(--color-line); border-radius: 14px; overflow: hidden; background: var(--color-paper-raised); }

@@ -2751,6 +2751,9 @@
   }
 }
 @media (max-width: 700px) {
+  .atlas-root {
+    padding-top: var(--atlas-nav-height, 108px);
+  }
   .atlas-nav {
     padding: 10px 14px;
     gap: 10px;
@@ -2780,7 +2783,7 @@
   }
   .atlas-nav > nav > a,
   .atlas-nav > nav > button {
-    min-height: 36px;
+    min-height: 44px;
   }
   .atlas-composition {
     display: flex !important;
@@ -2934,6 +2937,9 @@
   }
   .atlas-aurora-field {
     min-height: 450px;
+  }
+  .atlas-aurora-field > div {
+    filter: blur(36px) hue-rotate(calc(var(--art-value) * 2deg));
   }
   .atlas-aurora-field > span {
     font-size: 48px;

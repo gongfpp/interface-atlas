@@ -417,4 +417,71 @@ const jsonLd = buildArticleJsonLd({
       </p>
     </section>
   </article>
+  <button
+    id="back-to-top"
+    type="button"
+    class="back-to-top"
+    aria-label={locale === 'zh' ? '返回顶部' : 'Back to top'}
+    title={locale === 'zh' ? '返回顶部' : 'Back to top'}
+  >
+    ↑
+  </button>
+  <script is:inline>
+    (function () {
+      var nav = document.querySelector('.detail-nav');
+      if (nav && 'IntersectionObserver' in window) {
+        var links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+        var sections = links
+          .map(function (link) {
+            var id = link.getAttribute('href').slice(1);
+            var el = document.getElementById(id);
+            return el ? { id: id, link: link, el: el } : null;
+          })
+          .filter(Boolean);
+        if (sections.length > 0) {
+          var setActive = function (id) {
+            sections.forEach(function (item) {
+              var active = item.id === id;
+              if (active) {
+                item.link.setAttribute('aria-current', 'true');
+                var left = item.link.offsetLeft - nav.clientWidth / 2 + item.link.offsetWidth / 2;
+                nav.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
+              } else {
+                item.link.removeAttribute('aria-current');
+              }
+            });
+          };
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) setActive(entry.target.id);
+              });
+            },
+            { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+          );
+          sections.forEach(function (item) { observer.observe(item.el); });
+        }
+      }
+
+      var btt = document.getElementById('back-to-top');
+      if (btt) {
+        var ticking = false;
+        var update = function () {
+          btt.classList.toggle('is-visible', window.scrollY > 500);
+          ticking = false;
+        };
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        }, { passive: true });
+        update();
+        btt.addEventListener('click', function () {
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+        });
+      }
+    })();
+  </script>
 </BaseLayout>

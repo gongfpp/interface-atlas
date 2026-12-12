@@ -75,7 +75,11 @@ const themeScript = `
   try {
     var stored = localStorage.getItem('ia-theme');
     var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (dark) document.documentElement.classList.add('dark');
+    if (dark) {
+      document.documentElement.classList.add('dark');
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', '#121210');
+    }
   } catch (e) {}
 })();
 `;
@@ -86,6 +90,7 @@ const themeScript = `
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fafaf7" />
     <title>{title}</title>
     {import.meta.env.PUBLIC_RELEASE_SHA && <meta name="atlas-release" content={import.meta.env.PUBLIC_RELEASE_SHA} />}
     <meta name="description" content={description} />

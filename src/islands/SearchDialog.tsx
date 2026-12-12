@@ -85,6 +85,12 @@ export default function SearchDialog({ locale, autoOpen = false }: { locale: 'zh
   const grouped = useMemo(() => groupResults(results), [results]);
   const indexMap = useMemo(() => indexById(results), [results]);
 
+  useEffect(() => {
+    if (!open) return;
+    const el = document.getElementById(`search-option-${active}`);
+    el?.scrollIntoView({ block: 'nearest' });
+  }, [active, open]);
+
   const go = (doc: SearchDoc) => {
     trackSearchResult(doc.type, doc.id, (indexMap.get(`${doc.type}/${doc.id}`) ?? 0) + 1, 'search-dialog');
     window.location.href = localePath(`/${doc.type}/${doc.id}`, locale);
@@ -125,7 +131,7 @@ export default function SearchDialog({ locale, autoOpen = false }: { locale: 'zh
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-3 pt-4 backdrop-blur-sm sm:px-4 sm:pt-[12vh]"
       onClick={close}
       role="dialog"
       aria-modal="true"
@@ -140,31 +146,51 @@ export default function SearchDialog({ locale, autoOpen = false }: { locale: 'zh
         <h2 id="search-dialog-title" className="sr-only">
           {en ? 'Search the atlas' : '搜索界面图谱'}
         </h2>
-        <input
-          ref={inputRef}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(a + 1, Math.max(results.length - 1, 0))); }
-            if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
-            if (e.key === 'Enter' && results[active]) go(results[active].doc);
-          }}
-          role="combobox"
-          aria-expanded={results.length > 0}
-          aria-controls="search-listbox"
-          aria-autocomplete="list"
-          aria-activedescendant={results[active] ? `search-option-${active}` : undefined}
-          aria-label={en ? 'Search components, pages, styles, interactions' : '搜索组件、页面、设计风格、交互效果'}
-          placeholder={locale === 'zh'
-            ? '搜索组件、页面、设计风格、交互效果……'
-            : 'Search components, pages, styles, interactions…'}
-          className="w-full border-b border-line bg-transparent px-4 py-3.5 text-base outline-none placeholder:text-ink-3"
-          autoFocus
-        />
+        <div className="flex items-center border-b border-line pr-2">
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(a + 1, Math.max(results.length - 1, 0))); }
+              if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+              if (e.key === 'Enter' && results[active]) go(results[active].doc);
+            }}
+            role="combobox"
+            aria-expanded={results.length > 0}
+            aria-controls="search-listbox"
+            aria-autocomplete="list"
+            aria-activedescendant={results[active] ? `search-option-${active}` : undefined}
+            aria-label={en ? 'Search components, pages, styles, interactions' : '搜索组件、页面、设计风格、交互效果'}
+            placeholder={locale === 'zh'
+              ? '搜索组件、页面、设计风格、交互效果……'
+              : 'Search components, pages, styles, interactions…'}
+            className="w-full bg-transparent px-4 py-3.5 text-base outline-none placeholder:text-ink-3"
+            autoFocus
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => { setQuery(''); inputRef.current?.focus(); }}
+              aria-label={en ? 'Clear search' : '清空搜索'}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm text-ink-3 hover:bg-code-bg hover:text-ink"
+            >
+              ×
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={close}
+            aria-label={en ? 'Close search' : '关闭搜索'}
+            className="ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs text-ink-3 hover:bg-code-bg hover:text-ink sm:hidden"
+          >
+            {en ? 'Esc' : '关'}
+          </button>
+        </div>
         <p role="status" aria-live="polite" className={statusText ? 'px-4 py-2 text-sm text-ink-3' : 'sr-only'}>
           {statusText}
         </p>
-        <div id="search-listbox" role="listbox" aria-label={en ? 'Search results' : '搜索结果'} className="max-h-[50vh] overflow-y-auto p-2">
+        <div id="search-listbox" role="listbox" aria-label={en ? 'Search results' : '搜索结果'} className="max-h-[55dvh] overflow-y-auto p-2 sm:max-h-[50vh]">
           {loadError && !loadingIndex && (
             <div className="px-3 py-6 text-center" role="alert">
               <p className="text-sm text-ink-3">
