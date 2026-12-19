@@ -7,6 +7,7 @@ import { TYPE_LABELS, TYPE_INTROS, type Locale } from '@/lib/i18n';
 import ButtonMotionEntry from '@/components/ButtonMotionEntry.astro';
 import MenuExampleEntry from '@/components/MenuExampleEntry.astro';
 import { getStylePreviews } from '@/lib/style-previews';
+import { BUTTON_MOTIONS } from '@/lib/button-motions';
 
 export async function getStaticPaths() {
   const types = ['components', 'patterns', 'styles', 'pages', 'motion', 'foundation', 'a11y'];
@@ -21,11 +22,21 @@ const locale: Locale = 'en';
 const isStyles = type === 'styles';
 const concepts = (await getConcepts(type)).sort((a, b) => a.id.localeCompare(b.id));
 const styleSpecs = isStyles ? await getStylePreviews() : [];
+const metadata = type === 'styles' ? {
+  title: `${styleSpecs.length} UI Design Styles with Interactive Examples`,
+  description: `Explore ${styleSpecs.length} UI design styles, from minimalism to glassmorphism. Try an interactive mini site for each style to compare layouts and components.`,
+} : type === 'motion' ? {
+  title: `UI Motion Examples and ${BUTTON_MOTIONS.length} Interactive Button Effects`,
+  description: `Explore live UI motion examples and try ${BUTTON_MOTIONS.length} interactive button effects, including feedback for hover, click, long press, and drag.`,
+} : {
+  title: `${TYPE_LABELS[type].en} · Interface Atlas`,
+  description: TYPE_INTROS[type].en,
+};
 ---
 
 <BaseLayout
-  title={`${TYPE_LABELS[type].en} · Interface Atlas`}
-  description={TYPE_INTROS[type].en}
+  title={metadata.title}
+  description={metadata.description}
   locale={locale}
   enPath={`/${type}`}
 >

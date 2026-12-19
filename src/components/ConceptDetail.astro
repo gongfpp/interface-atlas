@@ -52,7 +52,9 @@ const defaultTitle = locale === 'zh'
   ? `${d.name.zh}（${d.name.en}）· ${TYPE_LABELS[concept.conceptType].zh}`
   : `${d.name.en} · ${TYPE_LABELS[concept.conceptType].en}`;
 const pageTitle = d.seo_title ? `${d.seo_title[locale]} · ${siteName}` : `${defaultTitle} · ${siteName}`;
-const pageDescription = d.description[locale].slice(0, 155);
+const pageDescription = locale === 'en' && concept.conceptType === 'components' && concept.id === 'modal'
+  ? 'A modal dialog blocks interaction with the page and keeps keyboard focus inside while the user completes a task or makes a decision.'
+  : d.description[locale].slice(0, 155);
 const origin = import.meta.env.PUBLIC_CANONICAL_SITE_URL || Astro.site?.origin || Astro.url.origin;
 const jsonLd = buildArticleJsonLd({
   origin,

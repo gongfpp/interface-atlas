@@ -7,6 +7,7 @@ import { TYPE_LABELS, TYPE_INTROS, type Locale } from '@/lib/i18n';
 import ButtonMotionEntry from '@/components/ButtonMotionEntry.astro';
 import MenuExampleEntry from '@/components/MenuExampleEntry.astro';
 import { getStylePreviews } from '@/lib/style-previews';
+import { BUTTON_MOTIONS } from '@/lib/button-motions';
 
 export async function getStaticPaths() {
   const types = ['components', 'patterns', 'styles', 'pages', 'motion', 'foundation', 'a11y'];
@@ -21,11 +22,21 @@ const locale: Locale = 'zh';
 const isStyles = type === 'styles';
 const concepts = (await getConcepts(type)).sort((a, b) => a.id.localeCompare(b.id));
 const styleSpecs = isStyles ? await getStylePreviews() : [];
+const metadata = type === 'styles' ? {
+  title: `${styleSpecs.length} 种 UI 设计风格与实战示例`,
+  description: `探索 ${styleSpecs.length} 种 UI 设计风格，从极简主义到玻璃拟态。每种风格都配有可交互的迷你站点，可对比布局、组件和视觉效果。`,
+} : type === 'motion' ? {
+  title: `UI 交互动效示例与 ${BUTTON_MOTIONS.length} 种按钮动效`,
+  description: `查看可运行的 UI 交互动效示例，并亲手体验 ${BUTTON_MOTIONS.length} 种按钮动效，包括悬停、点击、长按和拖动反馈。`,
+} : {
+  title: `${TYPE_LABELS[type].zh} · 界面图谱`,
+  description: TYPE_INTROS[type].zh,
+};
 ---
 
 <BaseLayout
-  title={`${TYPE_LABELS[type].zh} · 界面图谱`}
-  description={TYPE_INTROS[type].zh}
+  title={metadata.title}
+  description={metadata.description}
   locale={locale}
   enPath={`/${type}`}
 >
