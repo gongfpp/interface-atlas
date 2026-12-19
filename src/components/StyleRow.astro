@@ -35,7 +35,7 @@ const num = String(index + 1).padStart(2, '0');
 
   <!-- 右：风格实况缩略 -->
   <div class="style-row-preview">
-    <StyleThumb spec={spec} locale={locale} />
+    <StyleThumb spec={spec} locale={locale} imageLoading={index === 0 ? 'eager' : 'lazy'} />
   </div>
 </a>
 

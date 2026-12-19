@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import stillLife from '@/assets/style-scenes/organic-still-life.webp';
-interface Props { slug: string; locale: 'zh' | 'en'; }
-const { slug, locale } = Astro.props;
+interface Props { slug: string; locale: 'zh' | 'en'; imageLoading?: 'eager' | 'lazy'; }
+const { slug, locale, imageLoading = 'eager' } = Astro.props;
 ---
 
 {slug === 'art-deco' && <div class="signature-art signature-deco" aria-hidden="true">
@@ -39,7 +39,7 @@ const { slug, locale } = Astro.props;
   </svg>
 </div>}
 {slug === 'organic' && <div class="signature-art signature-organic">
-  <Image src={stillLife} alt={locale==='zh'?'暖阳下的亚麻靠垫、手作陶杯与木托盘，AI 生成静物':'AI-generated still life of a linen cushion, clay cup and wooden tray in warm sunlight'} widths={[480,960,1536]} sizes="(max-width: 600px) 100vw, 55vw" width={1536} height={1024} loading="eager" />
+  <Image src={stillLife} alt={locale==='zh'?'暖阳下的亚麻靠垫、手作陶杯与木托盘，AI 生成静物':'AI-generated still life of a linen cushion, clay cup and wooden tray in warm sunlight'} widths={[480,960,1536]} sizes="(max-width: 600px) 100vw, 55vw" width={1536} height={1024} loading={imageLoading} />
   <span aria-hidden="true">LINEN · CLAY · WOOD</span>
 </div>}
 

@@ -10,8 +10,8 @@ import mountains from '@/assets/style-scenes/mountains.png';
 import '@/styles/reference-scenes.css';
 import SceneAction from './SceneAction.astro';
 import ReferenceStyleContent from './ReferenceStyleContent.astro';
-interface Props { slug: string; locale: Locale; interactive?: boolean; }
-const { slug, locale, interactive = false } = Astro.props;
+interface Props { slug: string; locale: Locale; interactive?: boolean; imageLoading?: 'eager' | 'lazy'; }
+const { slug, locale, interactive = false, imageLoading = 'lazy' } = Astro.props;
 const l = (zh: string, en: string) => locale === 'zh' ? zh : en;
 const brand = REFERENCE_BRANDS[slug];
 const nav = slug === 'swiss-style' ? ['WORK', 'STUDIO', 'APPROACH', 'CONTACT']
@@ -44,7 +44,7 @@ const nav = slug === 'swiss-style' ? ['WORK', 'STUDIO', 'APPROACH', 'CONTACT']
 
     {slug === 'minimalism' && <div class="lumo-body">
       <div class="lumo-copy"><p class="scene-eyebrow">{l('让 专 注 成 为 一 种 日 常','MAKE SPACE FOR EVERYDAY FOCUS')}</p><p class="scene-title">A calmer<br/>digital life</p><p class="scene-description">{l('简洁的工具，成就更专注的你。','Simple tools. A more focused you.')}</p><SceneAction interactive={interactive} action="primary" class="scene-pill">{l('立即体验','Explore Lumo')} <b>→</b></SceneAction></div>
-      <Image src={minimalism} alt={l('白色圆角设备置于大理石台上，旁边是天然灰石','A rounded white device on a marble plinth beside a grey stone')} class="lumo-photo" width={1200} format="webp" quality={85} loading="lazy" />
+      <Image src={minimalism} alt={l('白色圆角设备置于大理石台上，旁边是天然灰石','A rounded white device on a marble plinth beside a grey stone')} class="lumo-photo" width={1200} format="webp" quality={85} loading={imageLoading} />
       <p class="lumo-caption">{l('更少的干扰','Less distraction')}<br/>{l('更多的生活','More living')}</p><span class="scene-pagination"><span data-lumo-page>01 / 03</span>{'　'}<SceneAction interactive={interactive} action="lumo-previous" label={l('上一条生活灵感','Previous daily ritual')}>↔</SceneAction>{'　'}<SceneAction interactive={interactive} action="lumo-next" label={l('下一条生活灵感','Next daily ritual')}>→</SceneAction></span>
     </div>}
 
