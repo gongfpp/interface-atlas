@@ -13,6 +13,9 @@ const bilingualText = z.object({
 
 const bilingualList = z.array(bilingualText);
 
+// 仅在确认条目的实质内容改写日期时填写，精确到日。
+const updatedDate = z.iso.date().optional();
+
 /**
  * 概念关系类型（PRD §24 内容关系模型）：
  * - alternative_to 同类可替代（compare 组内互为替代）
@@ -87,6 +90,7 @@ export type StylePreviewData = ReturnType<typeof stylePreview.parse>;
 const baseSchema = z
   .object({
     status: z.enum(['draft', 'published']).default('draft'),
+    updated: updatedDate,
 
     name: bilingualText,
 
@@ -288,6 +292,7 @@ export const collections = {
     loader: glob({ pattern: '*.yaml', base: './src/content/gallery' }),
     schema: z.object({
       status: z.enum(['draft', 'published']).default('published'),
+      updated: updatedDate,
       name: bilingualText,
       description: bilingualText,
       related_component: z.string().optional(),

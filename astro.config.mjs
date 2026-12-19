@@ -3,6 +3,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { demoPreloadCompat } from './build/demo-preload-compat.mjs';
+import { createSitemapSerializer } from './build/sitemap-lastmod.mjs';
 
 // 部署域名与路径仍用于资源和站内导航。镜像以 PUBLIC_CANONICAL_SITE_URL 指定首选域名。
 const site = process.env.PUBLIC_SITE_URL || 'https://interface-atlas.dev';
@@ -11,6 +12,8 @@ const site = process.env.PUBLIC_SITE_URL || 'https://interface-atlas.dev';
 const rawBase = process.env.PUBLIC_BASE_PATH || '/';
 const base = rawBase === '/' ? '/' : `/${rawBase.replace(/^\/+|\/+$/g, '')}`;
 const publishSitemap = !process.env.PUBLIC_CANONICAL_SITE_URL && process.env.PUBLIC_PREVIEW !== 'true';
+
+const serializeContent = createSitemapSerializer(base);
 
 export default defineConfig({
   site,
@@ -23,7 +26,7 @@ export default defineConfig({
       if (/^\/(?:compare\/[^/]+|styles\/(?:pixel-art|neobrutalism|liquid-glass|glassmorphism|minimalism)|patterns\/paywall|components\/(?:dropdown|tooltip)|about|privacy|gallery)\/$/.test(route)) {
         item.lastmod = '2026-12-12';
       }
-      return item;
+      return serializeContent(item);
     },
   })] : [])],
   vite: {
