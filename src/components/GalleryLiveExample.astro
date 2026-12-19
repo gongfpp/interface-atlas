@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ButtonMotionEntry from '@/components/ButtonMotionEntry.astro';
+import MenuExampleEntry from '@/components/MenuExampleEntry.astro';
+import { localePath, type Locale } from '@/lib/i18n';
+
+interface Props {
+  entry: CollectionEntry<'gallery'>;
+  locale: Locale;
+}
+const { entry, locale } = Astro.props;
+const { related_component, related_example } = entry.data;
+const example = related_example ??
+  (related_component ? `/components/${related_component}#playground` : undefined);
+---
+
+{example && (
+  <a href={localePath(example, locale)} class="mt-5 inline-block rounded text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+    {locale === 'zh' ? '试用对应的交互示例' : 'Try the live example'} <span aria-hidden="true">→</span>
+  </a>
+)}
+{entry.id === 'menu-dropdown' && <MenuExampleEntry locale={locale} />}
+{entry.id === 'button-motion' && <ButtonMotionEntry locale={locale} />}

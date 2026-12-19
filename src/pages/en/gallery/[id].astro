@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import GalleryBreakdown from '@/components/GalleryBreakdown.astro';
-import ButtonMotionEntry from '@/components/ButtonMotionEntry.astro';
-import MenuExampleEntry from '@/components/MenuExampleEntry.astro';
+import GalleryLiveExample from '@/components/GalleryLiveExample.astro';
 import { getCollection } from 'astro:content';
 import { localePath, withBase, type Locale } from '@/lib/i18n';
 
@@ -27,8 +26,7 @@ const locale: Locale = 'en';
       <p class="mt-4 max-w-3xl leading-relaxed text-ink-2">{d.description.en}</p>
     </header>
 
-    {entry.id === 'menu-dropdown' && <MenuExampleEntry locale={locale} />}
-    {entry.id === 'button-motion' && <ButtonMotionEntry locale={locale} />}
+    <GalleryLiveExample entry={entry} locale={locale} />
     <GalleryBreakdown id={entry.id} locale={locale} />
 
     <section class="py-10">
@@ -74,13 +72,6 @@ const locale: Locale = 'en';
       </div>
     </section>
 
-    {d.related_component && (
-      <section class="pb-16">
-        <a href={localePath(`/components/${d.related_component}`, 'en')} class="text-sm text-accent hover:underline">
-          → Related concept: {d.related_component}
-        </a>
-      </section>
-    )}
   </article>
 
   <script>

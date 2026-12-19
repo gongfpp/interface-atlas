@@ -296,6 +296,7 @@ export const collections = {
       name: bilingualText,
       description: bilingualText,
       related_component: z.string().optional(),
+      related_example: z.string().regex(/^\/(?:components|motion|pages|styles)\/[a-z0-9-]+#playground$/).optional(),
       images: z
         .array(
           z.object({

@@ -5,6 +5,7 @@ description:
   zh: 用多阶段界面表达触发、变化与反馈的微交互设计海报。
   en: A microinteraction design poster illustrating triggers, transitions, and feedback through multiple UI states.
 aliases: [微交互, UI motion]
+related_example: /motion/press-feedback#playground
 images:
   - file: /images/gallery/ui-microinteraction/01.webp
     title: {zh: UI 微交互设计, en: UI Microinteraction}

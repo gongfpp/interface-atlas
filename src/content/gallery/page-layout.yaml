@@ -5,6 +5,7 @@ description:
   zh: 页面布局模板原图，集中展示内容分区、栏位比例与阅读路径。
   en: The original layout template comparing content regions, column proportions, and reading paths.
 aliases: [布局模板, layout]
+related_example: /pages/dashboard#playground
 images:
   - file: /images/gallery/page-layout/overview.webp
     title: {zh: 页面布局模板原图, en: Page Layout Template Original}

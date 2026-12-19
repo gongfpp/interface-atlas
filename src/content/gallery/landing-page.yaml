@@ -5,6 +5,7 @@ description:
   zh: 两张落地页设计原图，展示首屏、价值说明、内容分区与转化入口的组织方式。
   en: Two landing-page originals exploring heroes, value propositions, content sections, and conversion actions.
 aliases: [落地页, landing page]
+related_example: /pages/landing-page#playground
 images:
   - file: /images/gallery/landing-page/01.webp
     title: {zh: 落地页设计 01, en: Landing Page 01}

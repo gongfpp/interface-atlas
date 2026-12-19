@@ -1,6 +1,33 @@
 import { test, expect } from './helpers/private-browser.mjs';
 
+const liveExamples = {
+  'button-motion': '/components/button',
+  'component-design': '/components/button',
+  input: '/components/input',
+  'landing-page': '/pages/landing-page',
+  'menu-dropdown': '/components/dropdown',
+  navbar: '/components/navbar',
+  'page-layout': '/pages/dashboard',
+  'search-bar': '/components/command-palette',
+  tabs: '/components/tabs',
+  'ui-microinteraction': '/motion/press-feedback',
+  'visual-style': '/styles/glassmorphism',
+  'web-style': '/styles/editorial',
+};
+
 for (const locale of ['zh', 'en']) {
+  for (const [id, path] of Object.entries(liveExamples)) {
+    test(`gallery ${id} opens its live example (${locale})`, async ({ page }) => {
+      const prefix = locale === 'en' ? '/en' : '';
+      await page.goto(`${prefix}/gallery/${id}`);
+      const link = page.getByRole('link', { name: locale === 'zh' ? '试用对应的交互示例' : 'Try the live example' });
+      await expect(link).toHaveAttribute('href', `${prefix}${path}#playground`);
+      await link.click();
+      await expect(page).toHaveURL(`${prefix}${path}#playground`);
+      await expect(page.locator('#playground')).toBeVisible();
+    });
+  }
+
   test(`gallery annotations identify real image regions and update their explanation (${locale})`, async ({ page }) => {
     await page.goto(`${locale === 'en' ? '/en' : ''}/gallery/input`);
     const breakdown = page.locator('[data-gallery-breakdown]');

@@ -5,6 +5,7 @@ description:
   zh: UI 组件模板原图，展示组件结构、状态与交互关系的设计表达。
   en: The original UI component template illustrating component anatomy, states, and interaction relationships.
 aliases: [组件模板]
+related_example: /components/button#playground
 images:
   - file: /images/gallery/component-design/overview.webp
     title: {zh: UI 组件模板原图, en: UI Component Template Original}
