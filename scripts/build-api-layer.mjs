@@ -18,9 +18,11 @@ const index = [];
 const written = new Map(); // type -> Set(published ids)，用于清理撤稿/删除条目的旧 JSON
 
 /** 部署子路径（GitHub Pages 项目站点为 /interface-atlas-web；根部署为空）。 */
-const BASE = (process.env.PUBLIC_BASE_PATH || '').replace(/\/+$/, '');
+const rawBase = (process.env.PUBLIC_BASE_PATH || '').replace(/^\/+|\/+$/g, '');
+const BASE = rawBase ? `/${rawBase}` : '';
 /** 站点来源：部署时由 PUBLIC_SITE_URL 注入，未设置时回落默认值。 */
-const SITE = (process.env.PUBLIC_SITE_URL || 'https://gongfpp.github.io').replace(/\/+$/, '');
+const SITE = (process.env.PUBLIC_SITE_URL || 'https://atlas.gongfpp.icu').replace(/\/+$/, '');
+const siteRoot = `${SITE}${BASE}`;
 
 for (const type of TYPES) {
   const dir = join(root, 'src', 'content', type);
@@ -80,7 +82,7 @@ writeFileSync(
   JSON.stringify(
     {
       generated: new Date().toISOString().slice(0, 10),
-      site: `${SITE}${BASE}`,
+      site: siteRoot,
       count: terms.length,
       types: TYPES,
       note: 'Full catalog dump. Each term also at api URL and .md twin. llms.txt / llms-full.txt for humans-to-LLM navigation.',
@@ -91,6 +93,15 @@ writeFileSync(
   ),
 );
 
+const highlights = [
+  '## Start by intent / 按任务查阅',
+  '',
+  `- 实现玻璃拟态 / Build glassmorphism with a fallback: [HTML](${siteRoot}/styles/glassmorphism/), [中文 Markdown](${siteRoot}/styles/glassmorphism.md), [English Markdown](${siteRoot}/en/styles/glassmorphism.md)`,
+  `- 选择模态框、抽屉或弹出层 / Choose a modal, drawer, or popover: [HTML comparison](${siteRoot}/compare/navigation-overlay/), [English modal Markdown](${siteRoot}/en/components/modal.md)`,
+  `- 试用按钮动效 / Try interactive button effects: [中文 HTML](${siteRoot}/motion/buttons/), [English HTML](${siteRoot}/en/motion/buttons/)`,
+  '',
+];
+
 const llms = [
   '# Interface Atlas（界面图谱）',
   '',
@@ -98,14 +109,13 @@ const llms = [
   '> Each concept: bilingual (zh/en) name, description, when/when-not to use, variants, 4-layer agent prompts.',
   '>',
   '> Machine-readable entry points:',
-  '> - `terms.json` — full catalog in one file (start here)',
-  '> - `/api/concept/<type>/<id>.json` — one concept as JSON',
-  '> - `/<type>/<id>.md` — one concept as Markdown (also `/en/<type>/<id>.md`)',
-  '> - `llms-full.txt` — every concept with definition + agent prompt',
+  `> - [terms.json](${siteRoot}/api/terms.json) — full catalog in one file (start here)`,
+  `> - [llms-full.txt](${siteRoot}/llms-full.txt) — every concept with definition + agent prompt`,
   '',
+  ...highlights,
   '## Concepts',
   '',
-  ...index.map((c) => `- [${c.name.en} / ${c.name.zh}](${c.apiUrl}): ${c.summary}`),
+  ...index.map((c) => `- [${c.name.en} / ${c.name.zh}](${SITE}${c.apiUrl}): ${c.summary}`),
   '',
 ].join('\n');
 
@@ -114,14 +124,15 @@ writeFileSync(join(root, 'public', 'llms.txt'), llms);
 const full = [
   '# Interface Atlas — Full Catalog',
   '',
-  `> ${terms.length} concepts. Per-concept JSON at /api/concept/<type>/<id>.json · Markdown at /<type>/<id>.md`,
+  `> ${terms.length} concepts. [JSON catalog](${siteRoot}/api/terms.json) · [Index](${siteRoot}/llms.txt)`,
   '',
+  ...highlights,
   ...terms.map((c) => {
     const block = [
       `## ${c.type}/${c.id} — ${c.name.en} / ${c.name.zh}`,
       '',
       `- Type: ${c.type} · Aliases: ${(c.aliases || []).join(' · ') || '—'}`,
-      `- Page: ${c.url} · JSON: ${c.apiUrl} · MD: ${c.md}`,
+      `- [HTML](${SITE}${c.url}/) · [JSON](${SITE}${c.apiUrl}) · [Markdown](${SITE}${c.md})`,
       '',
       `**What / 这是什么:** ${c.description?.zh ?? ''}`,
       '',
