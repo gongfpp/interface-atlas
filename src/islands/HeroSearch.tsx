@@ -11,6 +11,10 @@ import { trackSearchResult } from '@/lib/track';
 const subscribeReady = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
+const examples = {
+  zh: ['加载时候灰色一闪一闪', 'Mac 那种快捷搜索框'],
+  en: ['grey shimmering while loading', 'Spotlight search'],
+};
 
 export default function HeroSearch({ locale }: { locale: 'zh' | 'en' }) {
   const ready = useSyncExternalStore(subscribeReady, clientReady, serverReady);
@@ -37,6 +41,16 @@ export default function HeroSearch({ locale }: { locale: 'zh' | 'en' }) {
     window.location.href = localePath(`/${doc.type}/${doc.id}`, locale);
   };
 
+  const updateQuery = (value: string) => {
+    setQuery(value);
+    setOpen(true);
+  };
+
+  const chooseExample = (value: string) => {
+    updateQuery(value);
+    inputRef.current?.focus();
+  };
+
   const showPanel = open && query.trim().length > 0;
   const empty = showPanel && !loadingIndex && !loadError && results.length === 0;
   const activeId = showPanel && results[active] ? `hero-opt-${results[active].doc.type}-${results[active].doc.id}` : undefined;
@@ -55,7 +69,7 @@ export default function HeroSearch({ locale }: { locale: 'zh' | 'en' }) {
           ref={inputRef}
           disabled={!ready}
           value={query}
-          onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
+          onChange={(e) => updateQuery(e.target.value)}
           onFocus={() => { setOpen(true); ensureIndex(); }}
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(a + 1, Math.max(results.length - 1, 0))); }
@@ -73,6 +87,20 @@ export default function HeroSearch({ locale }: { locale: 'zh' | 'en' }) {
           className="w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-3"
         />
         <kbd className="ml-auto shrink-0 rounded border border-line px-1.5 text-xs text-ink-3">⌘K</kbd>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-3">
+        <span>{locale === 'zh' ? '试试' : 'Try'}</span>
+        {examples[locale].map((example) => (
+          <button
+            key={example}
+            type="button"
+            disabled={!ready}
+            onClick={() => chooseExample(example)}
+            className="rounded-full border border-line bg-raised px-2.5 py-1.5 text-left text-ink-2 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {example}
+          </button>
+        ))}
       </div>
 
       {showPanel && (
@@ -111,7 +139,7 @@ export default function HeroSearch({ locale }: { locale: 'zh' | 'en' }) {
                   <button
                     key={s}
                     type="button"
-                    onClick={() => { setQuery(s); inputRef.current?.focus(); }}
+                    onClick={() => chooseExample(s)}
                     className="rounded-full border border-line px-3 py-1 text-xs text-ink-2 hover:border-accent hover:text-accent"
                   >
                     {s}

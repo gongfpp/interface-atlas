@@ -117,8 +117,8 @@ export function dimensionLabel(key: string, locale: Locale): string {
 export const UI = {
   tagline: { zh: '前端设计概念百科 · 可交互参考库 · Agent Prompt 库', en: 'Frontend design concept encyclopedia · interactive reference · agent prompt library' },
   heroTitle: { zh: '前端设计，不知道叫什么？', en: "Seen a design, but don't know its name?" },
-  searchPlaceholder: { zh: '搜索组件、页面、设计风格、交互效果……', en: 'Search components, pages, styles, interactions…' },
-  searchHint: { zh: '试试：「加载时候灰色一闪一闪」「Mac 那种快捷搜索框」', en: 'Try: "grey shimmering while loading" or "Mac-style quick search box"' },
+  searchPlaceholder: { zh: '搜索全站…', en: 'Search the whole site…' },
+  searchSite: { zh: '全站搜索', en: 'Site-wide search' },
   exploreByType: { zh: '按类型探索', en: 'Explore by type' },
   popularConcepts: { zh: '热门概念', en: 'Popular concepts' },
   random: { zh: '随便看看', en: 'Surprise me' },

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ConceptListView from '@/components/ConceptListView.astro';
-import StyleRow from '@/components/StyleRow.astro';
+import StyleListView from '@/components/StyleListView.astro';
 import { getConcepts, type ConceptType } from '@/lib/content';
 import { TYPE_LABELS, TYPE_INTROS, type Locale } from '@/lib/i18n';
 import ButtonMotionEntry from '@/components/ButtonMotionEntry.astro';
@@ -50,9 +50,7 @@ const metadata = type === 'styles' ? {
   {type === 'components' && <MenuExampleEntry locale={locale} />}
 
   {isStyles ? (
-    <div class="flex flex-col gap-5 pb-20">
-      {styleSpecs.map((spec, i) => <StyleRow spec={spec} index={i} locale={locale} />)}
-    </div>
+    <StyleListView specs={styleSpecs} locale={locale} />
   ) : (
     <ConceptListView concepts={concepts} locale={locale} />
   )}

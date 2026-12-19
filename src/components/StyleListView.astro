@@ -1,0 +1,56 @@
+---
+import StyleRow from '@/components/StyleRow.astro';
+import type { StyleThumbSpec } from '@/lib/style-previews';
+import { localePath, t, type Locale } from '@/lib/i18n';
+
+interface Props {
+  specs: StyleThumbSpec[];
+  locale: Locale;
+}
+const { specs, locale } = Astro.props;
+const filterLabel = locale === 'zh' ? '仅筛选本页风格' : 'Filter styles on this page';
+---
+
+<div data-style-list class="pb-20">
+  <div class="mb-5 flex flex-wrap items-center gap-3">
+    <input
+      type="search"
+      data-style-filter
+      placeholder={filterLabel}
+      aria-label={filterLabel}
+      class="w-full max-w-xs rounded-full border border-line bg-raised px-3.5 py-1.5 text-xs text-ink outline-none transition-colors focus:border-accent sm:w-auto"
+    />
+    <a href={localePath('/search', locale)} class="text-xs text-accent underline underline-offset-4">{t('searchSite', locale)} →</a>
+  </div>
+  <div class="flex flex-col gap-5">
+    {specs.map((spec, index) => (
+      <div data-style-match={[spec.nameZh, spec.nameEn, spec.keywords.zh, spec.keywords.en].join(' ').toLowerCase()}>
+        <StyleRow spec={spec} index={index} locale={locale} />
+      </div>
+    ))}
+  </div>
+  <p data-style-empty hidden role="status" class="text-sm text-ink-3">
+    {locale === 'zh' ? '本页没有匹配的风格。' : 'No matching styles on this page.'}
+  </p>
+</div>
+
+<script>
+  const list = document.querySelector('[data-style-list]');
+  const input = list?.querySelector<HTMLInputElement>('[data-style-filter]');
+  const rows = list?.querySelectorAll<HTMLElement>('[data-style-match]');
+  const empty = list?.querySelector<HTMLElement>('[data-style-empty]');
+
+  if (input && rows && empty) {
+    const refresh = () => {
+      const query = input.value.trim().toLowerCase();
+      let hasMatch = false;
+      for (const row of rows) {
+        row.hidden = !row.dataset.styleMatch?.includes(query);
+        hasMatch ||= !row.hidden;
+      }
+      empty.hidden = hasMatch;
+    };
+    input.addEventListener('input', refresh);
+    refresh();
+  }
+</script>

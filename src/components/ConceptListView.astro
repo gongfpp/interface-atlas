@@ -1,13 +1,14 @@
 ---
 import ConceptCard from '@/components/ConceptCard.astro';
 import type { Concept } from '@/lib/content';
-import { localePath, type Locale } from '@/lib/i18n';
+import { localePath, t, type Locale } from '@/lib/i18n';
 
 interface Props {
   concepts: Concept[];
   locale: Locale;
 }
 const { concepts, locale } = Astro.props;
+const isMotion = concepts[0]?.conceptType === 'motion';
 
 // 只显示 ≥2 个成员的分类，避免单例分类噪声
 const counts = new Map<string, number>();
@@ -23,6 +24,7 @@ const L =
   locale === 'zh'
     ? { search: '按名称 / 别名 / 标签过滤…', all: '全部', countSuffix: '个概念', empty: '没有匹配的概念' }
     : { search: 'Filter by name / alias / tag…', all: 'All', countSuffix: 'concepts', empty: 'No matching concepts' };
+const filterLabel = isMotion ? (locale === 'zh' ? '仅筛选本页动效' : 'Filter motion on this page') : L.search;
 
 const chip = 'rounded-full border px-3 py-1 text-xs transition-colors hover:border-line-strong';
 const chipActive = `${chip} border-ink bg-ink text-paper`;
@@ -34,10 +36,11 @@ const chipIdle = `${chip} border-line text-ink-2`;
     <input
       type="search"
       data-list-search
-      placeholder={L.search}
-      aria-label={L.search}
+      placeholder={filterLabel}
+      aria-label={filterLabel}
       class="w-full max-w-xs rounded-full border border-line bg-raised px-3.5 py-1.5 text-xs text-ink outline-none transition-colors focus:border-accent sm:w-auto"
     />
+    {isMotion && <a href={localePath('/search', locale)} class="mr-1 text-xs text-accent underline underline-offset-4">{t('searchSite', locale)} →</a>}
     <button type="button" class:list={['list-chip', chipActive]} data-list-cat="all" aria-pressed="true">{L.all}</button>
     {categories.map((cat) => (
       <button type="button" class:list={['list-chip', chipIdle]} data-list-cat={cat} aria-pressed="false">{cat}</button>

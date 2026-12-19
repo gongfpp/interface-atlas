@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useSearch, type SearchDoc } from '@/lib/use-search';
 import { groupResults, indexById, SEARCH_SUGGESTIONS, TYPE_LABEL } from '@/lib/search-meta';
 import { localePath } from '@/lib/i18n';
@@ -6,8 +6,12 @@ import { trackSearchResult } from '@/lib/track';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const subscribeReady = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
 
 export default function SearchDialog({ locale, autoOpen = false }: { locale: 'zh' | 'en'; autoOpen?: boolean }) {
+  const ready = useSyncExternalStore(subscribeReady, clientReady, serverReady);
   // /search?q=xxx 落地页：初始即打开并预填
   // SSR 预渲染无 window，守卫后回退到默认值
   const initialQuery =
@@ -101,7 +105,8 @@ export default function SearchDialog({ locale, autoOpen = false }: { locale: 'zh
     }
   };
 
-  if (!open) return null;
+  // 直接打开搜索页时，等事件可处理后再显示输入框。
+  if (!open || !ready) return null;
 
   const empty = !loadingIndex && !loadError && results.length === 0 && Boolean(query);
   const statusText = loadingIndex
