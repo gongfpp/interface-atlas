@@ -180,11 +180,25 @@ const themeScript = `
   <body class:list={['min-h-screen bg-paper text-ink', immersiveStyle && 'atlas-mode']} data-atlas-style={immersiveStyle}>
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-raised focus:px-3 focus:py-2">{locale === 'zh' ? '跳到主要内容' : 'Skip to content'}</a>
     {!immersiveStyle && <Header locale={locale} sticky={stickyHeader} />}
+    {!immersiveStyle && (<>
+      <div
+        id="search-feedback"
+        class="fixed right-4 top-16 z-50 w-max max-w-[calc(100%-2rem)] rounded-lg border border-line bg-raised px-4 py-3 text-sm text-ink shadow-lg"
+        hidden
+        data-loading={locale === 'zh' ? '正在加载搜索…' : 'Loading search…'}
+        data-error={locale === 'zh' ? '搜索未能加载。可以重新加载页面后重试。' : 'Search could not load. Reload this page to retry.'}
+      >
+        <p role="status"></p>
+        <button type="button" hidden class="mt-2 rounded border border-line px-2 py-1 hover:border-accent">
+          {locale === 'zh' ? '重新加载并搜索' : 'Reload and search'}
+        </button>
+      </div>
+      <SearchDialog client:search={autoOpenSearch} locale={locale} autoOpen={autoOpenSearch} />
+    </>)}
     <main id="main" tabindex="-1" class={immersiveStyle ? 'atlas-main' : 'mx-auto w-full max-w-6xl px-5 md:px-8'}>
       <slot />
     </main>
     <Footer locale={locale} />
-    {!immersiveStyle && <SearchDialog client:idle locale={locale} autoOpen={autoOpenSearch} />}
     <script>
       import { startAnalytics } from '@/lib/analytics';
       import { initInteractionMotion, initPageMotion } from '@/lib/interaction-motion';

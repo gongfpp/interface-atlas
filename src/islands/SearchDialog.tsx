@@ -16,7 +16,7 @@ export default function SearchDialog({ locale, autoOpen = false }: { locale: 'zh
   // SSR 预渲染无 window，守卫后回退到默认值
   const initialQuery =
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('q') : null;
-  const [open, setOpen] = useState(() => autoOpen || Boolean(initialQuery));
+  const [open, setOpen] = useState(autoOpen);
   const { query, setQuery, results, active, setActive, loadingIndex, loadError, ensureIndex } = useSearch(initialQuery ?? '');
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -53,17 +53,21 @@ export default function SearchDialog({ locale, autoOpen = false }: { locale: 'zh
       requestAnimationFrame(() => inputRef.current?.focus());
     };
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (open) close(); else onOpen();
-      }
       if (e.key === 'Escape' && open) close();
     };
-    window.addEventListener('ia:search-open', onOpen);
+    const onRequest = (event: Event) => {
+      if (open && (event as CustomEvent<{ toggle: boolean }>).detail?.toggle) {
+        delete document.documentElement.dataset.searchRequested;
+        close();
+      } else {
+        onOpen();
+      }
+    };
+    window.addEventListener('ia:search-open', onRequest);
     if (document.documentElement.dataset.searchRequested === 'true') onOpen();
     window.addEventListener('keydown', onKey);
     return () => {
-      window.removeEventListener('ia:search-open', onOpen);
+      window.removeEventListener('ia:search-open', onRequest);
       window.removeEventListener('keydown', onKey);
     };
   }, [ensureIndex, close, open]);

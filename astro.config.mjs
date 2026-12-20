@@ -18,18 +18,29 @@ const serializeContent = createSitemapSerializer(base);
 export default defineConfig({
   site,
   base,
-  integrations: [react(), ...(publishSitemap ? [sitemap({
-    filter: (page) => !/^\/(?:en\/)?(?:viewport|style-scenes|style-covers|404|search|saved|board)(?:\/|$)/.test(new URL(page).pathname),
-    // 仅标记本轮实质改写的正文，不用每次构建时间覆盖整站。
-    serialize(item) {
-      const route = new URL(item.url).pathname.replace(/^\/en\//, '/');
-      if (/^\/(?:compare\/[^/]+|styles\/(?:pixel-art|neobrutalism|liquid-glass|glassmorphism|minimalism)|patterns\/paywall|components\/(?:dropdown|tooltip)|about|privacy|gallery)\/$/.test(route)) {
-        item.lastmod = '2026-12-12';
-      }
-      return serializeContent(item);
+  integrations: [
+    react(),
+    {
+      name: 'atlas-search-intent',
+      hooks: {
+        'astro:config:setup': ({ addClientDirective }) => {
+          addClientDirective({ name: 'search', entrypoint: './src/islands/search-intent.ts' });
+        },
+      },
     },
-  })] : [])],
-  vite: {
+    ...(publishSitemap ? [sitemap({
+      filter: (page) => !/^\/(?:en\/)?(?:viewport|style-scenes|style-covers|404|search|saved|board)(?:\/|$)/.test(new URL(page).pathname),
+      // 仅标记本轮实质改写的正文，不用每次构建时间覆盖整站。
+      serialize(item) {
+        const route = new URL(item.url).pathname.replace(/^\/en\//, '/');
+        if (/^\/(?:compare\/[^/]+|styles\/(?:pixel-art|neobrutalism|liquid-glass|glassmorphism|minimalism)|patterns\/paywall|components\/(?:dropdown|tooltip)|about|privacy|gallery)\/$/.test(route)) {
+          item.lastmod = '2026-12-12';
+        }
+        return serializeContent(item);
+      },
+    })] : []),
+  ],
+    vite: {
     plugins: [tailwindcss(), demoPreloadCompat()],
   },
   i18n: {

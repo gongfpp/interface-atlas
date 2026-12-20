@@ -17,10 +17,3 @@ const label = locale === 'zh' ? '搜索' : 'Search';
   <span class="hidden sm:inline">{label}</span>
   <kbd class="hidden rounded border border-line px-1 text-[10px] md:inline">⌘K</kbd>
 </button>
-
-<script is:inline>
-  document.getElementById('search-open')?.addEventListener('click', () => {
-    document.documentElement.dataset.searchRequested = 'true';
-    window.dispatchEvent(new CustomEvent('ia:search-open'));
-  });
-</script>
