@@ -1,16 +1,14 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ConceptListView from '@/components/ConceptListView.astro';
-import StyleListView from '@/components/StyleListView.astro';
 import { getConcepts, type ConceptType } from '@/lib/content';
 import { TYPE_LABELS, TYPE_INTROS, type Locale } from '@/lib/i18n';
 import ButtonMotionEntry from '@/components/ButtonMotionEntry.astro';
 import MenuExampleEntry from '@/components/MenuExampleEntry.astro';
-import { getStylePreviews } from '@/lib/style-previews';
 import { BUTTON_MOTIONS } from '@/lib/button-motions';
 
 export async function getStaticPaths() {
-  const types = ['components', 'patterns', 'styles', 'pages', 'motion', 'foundation', 'a11y'];
+  const types = ['components', 'patterns', 'pages', 'motion', 'foundation', 'a11y'];
   return types.map((type) => ({ params: { type } }));
 }
 
@@ -19,13 +17,8 @@ interface Props {
 }
 const { type } = Astro.params as { type: ConceptType };
 const locale: Locale = 'en';
-const isStyles = type === 'styles';
 const concepts = (await getConcepts(type)).sort((a, b) => a.id.localeCompare(b.id));
-const styleSpecs = isStyles ? await getStylePreviews() : [];
-const metadata = type === 'styles' ? {
-  title: `${styleSpecs.length} UI Design Styles with Interactive Examples`,
-  description: `Explore ${styleSpecs.length} UI design styles, from minimalism to glassmorphism. Try an interactive mini site for each style to compare layouts and components.`,
-} : type === 'motion' ? {
+const metadata = type === 'motion' ? {
   title: `UI Motion Examples and ${BUTTON_MOTIONS.length} Interactive Button Effects`,
   description: `Explore live UI motion examples and try ${BUTTON_MOTIONS.length} interactive button effects, including feedback for hover, click, long press, and drag.`,
 } : {
@@ -43,15 +36,11 @@ const metadata = type === 'styles' ? {
   <section class="pt-14 pb-8">
     <h1 class="font-serif text-3xl font-semibold md:text-4xl">{TYPE_LABELS[type].en}</h1>
     <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-2">{TYPE_INTROS[type].en}</p>
-    <p class="mt-2 text-sm text-ink-3">{isStyles ? `${styleSpecs.length} styles · click any to see live component demos` : `${concepts.length} concepts`}</p>
+    <p class="mt-2 text-sm text-ink-3">{concepts.length} concepts</p>
   </section>
 
   {type === 'motion' && <ButtonMotionEntry locale={locale} />}
   {type === 'components' && <MenuExampleEntry locale={locale} />}
 
-  {isStyles ? (
-    <StyleListView specs={styleSpecs} locale={locale} />
-  ) : (
-    <ConceptListView concepts={concepts} locale={locale} />
-  )}
+  <ConceptListView concepts={concepts} locale={locale} />
 </BaseLayout>

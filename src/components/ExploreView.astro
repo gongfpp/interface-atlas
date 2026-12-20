@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ConceptCard from '@/components/ConceptCard.astro';
+import ConceptCardWithStyle from '@/components/ConceptCardWithStyle.astro';
 import { getConcepts } from '@/lib/content';
 import { CONCEPT_TYPES } from '@/content.config';
 import { TYPE_LABELS, type Locale } from '@/lib/i18n';
@@ -76,7 +76,7 @@ const actionPrimary =
     {groups.flatMap((g) =>
       g.concepts.map((c) => (
         <div data-explore-item data-type={c.conceptType}>
-          <ConceptCard concept={c} locale={locale} />
+          <ConceptCardWithStyle concept={c} locale={locale} />
         </div>
       )),
     )}

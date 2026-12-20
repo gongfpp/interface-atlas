@@ -1,0 +1,23 @@
+---
+import ConceptCard, { type Props as CardProps } from './ConceptCard.astro';
+import StyleThumb from './StyleThumb.astro';
+import { getStylePreviews } from '@/lib/style-previews';
+import type { StyleCardLayout } from '@/lib/style-card-images';
+
+interface Props extends CardProps {
+  styleCardLayout?: StyleCardLayout;
+}
+
+const { styleCardLayout, ...card } = Astro.props;
+const styleSpec = card.concept.conceptType === 'styles'
+  ? (await getStylePreviews()).find(spec => spec.slug === card.concept.id)
+  : undefined;
+---
+
+{styleSpec ? (
+  <ConceptCard {...card}>
+    <div slot="thumbnail" class="overflow-hidden border-b border-line" aria-hidden="true">
+      <StyleThumb spec={styleSpec} locale={card.locale} cardLayout={styleCardLayout} compact />
+    </div>
+  </ConceptCard>
+) : <ConceptCard {...card} />}

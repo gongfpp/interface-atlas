@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import FieldExample from '@/components/FieldExample.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ConceptCard from '@/components/ConceptCard.astro';
+import ConceptCardWithStyle from '@/components/ConceptCardWithStyle.astro';
 import ButtonMotionEntry from '@/components/ButtonMotionEntry.astro';
 import MenuExampleEntry from '@/components/MenuExampleEntry.astro';
 import CompareTable from '@/components/CompareTable.astro';
@@ -351,7 +351,7 @@ const jsonLd = buildArticleJsonLd({
       <section class="pb-10" data-track-region="related-concepts">
         <h2 class={sectionTitle}>{locale === 'zh' ? '相关概念' : 'Related concepts'}</h2>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-          {related.map((r) => <ConceptCard concept={r.concept} locale={locale} relation={r.relation} />)}
+          {related.map((r) => <ConceptCardWithStyle concept={r.concept} locale={locale} relation={r.relation} />)}
         </div>
       </section>
     )}
