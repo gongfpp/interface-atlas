@@ -96,7 +96,7 @@ for (const { prefix, examples, task, styleLabel, motionLabel, globalLabel } of [
     await expect(combo).toHaveValue(examples[0]);
     await expect(combo).toHaveAttribute('aria-activedescendant', 'hero-opt-patterns-skeleton-loading');
     await combo.press('Enter');
-    await expect(page).toHaveURL(`${prefix}/patterns/skeleton-loading`);
+    await expect(page).toHaveURL(`${prefix}/patterns/skeleton-loading/`);
 
     await page.goto(`${prefix}/`);
     const second = hero.getByRole('button', { name: examples[1], exact: true });
@@ -105,7 +105,7 @@ for (const { prefix, examples, task, styleLabel, motionLabel, globalLabel } of [
     await expect(combo).toHaveValue(examples[1]);
     await expect(combo).toHaveAttribute('aria-activedescendant', 'hero-opt-components-command-palette');
     await combo.press('Enter');
-    await expect(page).toHaveURL(`${prefix}/components/command-palette`);
+    await expect(page).toHaveURL(`${prefix}/components/command-palette/`);
   });
 
   test(`home task guide is reachable in the mobile first screen (${prefix || 'zh'})`, async ({ page }) => {
@@ -114,7 +114,7 @@ for (const { prefix, examples, task, styleLabel, motionLabel, globalLabel } of [
     const taskEntry = page.locator('[data-track-region="home-hero"]').getByRole('link', { name: task });
     await expect(taskEntry).toBeInViewport({ ratio: 1 });
     await taskEntry.click();
-    await expect(page).toHaveURL(`${prefix}/tasks/dashboard`);
+    await expect(page).toHaveURL(`${prefix}/tasks/dashboard/`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(task);
   });
 
@@ -124,7 +124,7 @@ for (const { prefix, examples, task, styleLabel, motionLabel, globalLabel } of [
     await expect(styleFilter).toBeVisible();
     await styleFilter.fill('glassmorphism');
     await expect(page.locator('.style-reference-row:visible')).toHaveCount(1);
-    await expect(page.locator('.style-reference-row:visible')).toHaveAttribute('href', `${prefix}/styles/glassmorphism`);
+    await expect(page.locator('.style-reference-row:visible')).toHaveAttribute('href', `${prefix}/styles/glassmorphism/`);
     await styleFilter.fill('zzzzqqq');
     await expect(page.locator('[data-style-empty]')).toBeVisible();
     await styleFilter.clear();

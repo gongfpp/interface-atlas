@@ -29,7 +29,7 @@ test('style list defers search modules until the trigger receives focus', async 
   await expect(first).toContainText('玻璃拟态');
   await expect(first).toHaveAttribute('aria-selected', 'true');
   await input.press('Enter');
-  await expect(page).toHaveURL('/styles/glassmorphism');
+  await expect(page).toHaveURL('/styles/glassmorphism/');
 });
 
 test('motion list retains the first click while search code is slow', async ({ page }) => {

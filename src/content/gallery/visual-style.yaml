@@ -5,7 +5,7 @@ description:
   zh: 原始视觉风格模板图，以同一画布比较字体、颜色、材质与空间语言。
   en: The original visual-style template comparing typography, color, material, and spatial treatments.
 aliases: [视觉风格模板]
-related_example: /styles/glassmorphism#playground
+related_example: /styles/glassmorphism
 images:
   - file: /images/gallery/visual-style/overview.webp
     title: {zh: 视觉风格模板原图, en: Visual Style Template Original}

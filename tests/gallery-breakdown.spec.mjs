@@ -21,10 +21,12 @@ for (const locale of ['zh', 'en']) {
       const prefix = locale === 'en' ? '/en' : '';
       await page.goto(`${prefix}/gallery/${id}`);
       const link = page.getByRole('link', { name: locale === 'zh' ? '试用对应的交互示例' : 'Try the live example' });
-      await expect(link).toHaveAttribute('href', `${prefix}${path}#playground`);
+      const fullPage = path.startsWith('/styles/');
+      const target = `${prefix}${path}/${fullPage ? '' : '#playground'}`;
+      await expect(link).toHaveAttribute('href', target);
       await link.click();
-      await expect(page).toHaveURL(`${prefix}${path}#playground`);
-      await expect(page.locator('#playground')).toBeVisible();
+      await expect(page).toHaveURL(target);
+      await expect(page.locator(fullPage ? '[data-atlas-root]' : '#playground')).toBeVisible();
     });
   }
 
