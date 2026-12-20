@@ -114,6 +114,12 @@ Source PNG bytes are retained; Astro Image generates WebP at build time and CSS 
 
 Anton and the fallback Bebas Neue are distributed under SIL OFL 1.1 with the linked licenses; other typography uses system fonts.
 
+网页使用 `src/assets/fonts/Anton-Latin.woff2`，覆盖展示字所用的基本拉丁字母、数字、标点，并保留不换行空格和版权符号。源码保留原始 TTF，供文案超出当前字符范围时重新生成。用带 Brotli 支持的 FontTools 运行下列命令，随后同步 `src/styles/reference-scenes.css` 的 `unicode-range`。
+
+```sh
+pyftsubset src/assets/fonts/Anton-Regular.ttf --output-file=src/assets/fonts/Anton-Latin.woff2 --flavor=woff2 --unicodes=U+0020-007E,U+00A0,U+00A9 --name-IDs=0,1,2,3,4,5,6,13,14
+```
+
 ## 验收方法与当前边界 / Verification method and current boundary
 
 VERTEX 与 The Paper Room 是交互与窄屏方法的样板，不代替其余风格验收。本次逐风格结果、基线差异和同尺寸前后截图集中在 [迁移与验收记录](<style-page-acceptance.md>)；早期样板或旧提交的绿色结果不能当作新候选的通过证明。
