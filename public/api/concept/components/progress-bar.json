@@ -2,6 +2,7 @@
   "id": "progress-bar",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "进度条",
     "en": "Progress Bar"
@@ -20,8 +21,8 @@
     "Loading"
   ],
   "description": {
-    "zh": "用横条从左到右填充来表示任务完成比例的加载指示，常配百分比或步骤文字。 适用于时长可预测的确定性任务：上传、下载、安装与分步表单。",
-    "en": "A loading indicator where a horizontal bar fills left to right to express task completion, usually with a percentage or step label. For determinate tasks with predictable duration: uploads, downloads, installs and multi-step forms."
+    "zh": "进度条用横条已填充的长度表示任务完成的比例，让用户看出还剩多少。上传文件时，可以用已上传的字节数除以文件总大小来计算百分比，并把它显示在横条旁边。",
+    "en": "A progress bar fills in proportion to the work completed. For a file upload, divide bytes sent by total bytes to show a percentage beside the bar."
   },
   "use_when": [
     {

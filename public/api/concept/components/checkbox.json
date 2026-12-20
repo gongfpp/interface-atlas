@@ -2,6 +2,7 @@
   "id": "checkbox",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "复选框",
     "en": "Checkbox"
@@ -19,8 +20,8 @@
     "Input"
   ],
   "description": {
-    "zh": "用方形勾选框表示一组可多选的独立开关项，点击在选中与未选中间切换。 父级项可呈现半选态（部分子项选中），常用于批量选择、筛选与同意条款。",
-    "en": "Square toggles for a set of independently selectable items, flipping between checked and unchecked on click. A parent can show an indeterminate state when only some children are checked — used for bulk selection, filters and consent."
+    "zh": "复选框让用户分别勾选或取消多个选项，适合同时选择多项任务。任务清单中，如果只勾选了部分任务，顶部的全选框可以显示一条短横线，表示当前处于半选状态。",
+    "en": "Checkboxes let people select several items independently. In a task list, a dash in the parent box means only some tasks are checked."
   },
   "use_when": [
     {

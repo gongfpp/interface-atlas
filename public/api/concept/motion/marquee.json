@@ -2,6 +2,7 @@
   "id": "marquee",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "跑马灯",
     "en": "Marquee"
@@ -18,8 +19,8 @@
     "Decoration"
   ],
   "description": {
-    "zh": "一条内容带在水平方向匀速循环滚动，首尾无缝衔接。 用于 logo 墙、合作方名单、公告与促销横幅——用\"连续流动\"表达数量多与不间断， 而不是引导用户逐条读完。",
-    "en": "A horizontal strip of content scrolling continuously and looping seamlessly. Used for logo walls, partner lists, announcements and promo banners — the endless flow signals abundance; it never asks users to read every item."
+    "zh": "跑马灯让一排文字或标志沿水平方向匀速滚动，末尾接回开头，形成连续的内容带。它适合在有限宽度内展示一长串合作品牌，逐条必读的公告则更适合静态列表。",
+    "en": "A marquee scrolls a row of text or logos in a continuous loop. It suits a long strip of partner logos, but essential notices are easier to read in a list."
   },
   "use_when": [
     {

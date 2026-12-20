@@ -2,6 +2,7 @@
   "id": "avatar",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "头像",
     "en": "Avatar"
@@ -20,8 +21,8 @@
     "Identity"
   ],
   "description": {
-    "zh": "以圆形或圆角方形小图代表用户或组织：照片、姓名首字母或图标占位。 常与姓名一起出现在导航、评论与成员列表，可附在线状态点或多人叠加。",
-    "en": "A small round or rounded-square image representing a user or organisation: photo, initials or an icon placeholder. Appears with names in navs, comments and member lists; can carry a status dot or stack several people together."
+    "zh": "头像是代表用户或组织的小图，帮助读者在成员列表或评论里快速认出同一个人。没有照片时可以用姓名首字母占位，旁边的状态点则用来区分在线、忙碌和离线。",
+    "en": "An avatar is a small image that identifies a person or team. In a member list, initials can replace a missing photo and a dot can show availability."
   },
   "use_when": [
     {

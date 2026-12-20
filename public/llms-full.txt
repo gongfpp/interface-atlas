@@ -226,9 +226,9 @@
 - Type: components · Aliases: 头像 · 用户头像 · 圆形头像 · 人员头像 · 账号图片 · 首字母头像 · 名字前面的小圆图
 - Page: /components/avatar · JSON: /api/concept/components/avatar.json · MD: /components/avatar.md
 
-**What / 这是什么:** 以圆形或圆角方形小图代表用户或组织：照片、姓名首字母或图标占位。 常与姓名一起出现在导航、评论与成员列表，可附在线状态点或多人叠加。
+**What / 这是什么:** 头像是代表用户或组织的小图，帮助读者在成员列表或评论里快速认出同一个人。没有照片时可以用姓名首字母占位，旁边的状态点则用来区分在线、忙碌和离线。
 
-**What (en):** A small round or rounded-square image representing a user or organisation: photo, initials or an icon placeholder. Appears with names in navs, comments and member lists; can carry a status dot or stack several people together.
+**What (en):** An avatar is a small image that identifies a person or team. In a member list, initials can replace a missing photo and a dot can show availability.
 
 **When to use:** 用户身份的稳定视觉锚点（导航、评论、成员）；无图时用姓名首字母 + 品牌底色兜底；群组、多负责人场景做叠加展示
 
@@ -415,9 +415,9 @@
 - Type: components · Aliases: 复选框 · 勾选框 · 多选框 · 打勾框 · 勾选项 · 勾选框选择
 - Page: /components/checkbox · JSON: /api/concept/components/checkbox.json · MD: /components/checkbox.md
 
-**What / 这是什么:** 用方形勾选框表示一组可多选的独立开关项，点击在选中与未选中间切换。 父级项可呈现半选态（部分子项选中），常用于批量选择、筛选与同意条款。
+**What / 这是什么:** 复选框让用户分别勾选或取消多个选项，适合同时选择多项任务。任务清单中，如果只勾选了部分任务，顶部的全选框可以显示一条短横线，表示当前处于半选状态。
 
-**What (en):** Square toggles for a set of independently selectable items, flipping between checked and unchecked on click. A parent can show an indeterminate state when only some children are checked — used for bulk selection, filters and consent.
+**What (en):** Checkboxes let people select several items independently. In a task list, a dash in the parent box means only some tasks are checked.
 
 **When to use:** 多个选项可以同时选中、互不影响；批量操作前勾选列表项；「同意条款」等单条独立确认
 
@@ -884,9 +884,9 @@
 - Type: components · Aliases: 气泡卡片 · 弹出卡片 · 浮层 · 气泡框 · 弹出面板 · 点击弹出的小卡片 · 帮助气泡
 - Page: /components/popover · JSON: /api/concept/components/popover.json · MD: /components/popover.md
 
-**What / 这是什么:** 点击触发元素后在其旁边弹出的非模态浮层，可承载文字说明、小型表单、日期选择等中等复杂内容。 无遮罩、不阻断页面其余部分，点击外部区域或 Esc 即关闭。
+**What / 这是什么:** 气泡卡片是点击控件后在它旁边打开的小浮层，可以容纳说明文字和可操作的内容。比如在指标旁放一个详情入口，读者点开就能查看计算方法，关闭后继续阅读原表格。
 
-**What (en):** A non-modal layer that pops up beside its trigger on click, carrying medium-complex content such as text, a mini-form or a date picker. No backdrop and no blocking of the rest of the page; clicking outside or pressing Esc closes it.
+**What (en):** A popover opens beside a control and can hold text and actions. Put one next to a metric so readers can check its formula without leaving the table.
 
 **When to use:** 点击后需要承载可交互内容（小表单、过滤、颜色选择）；补充说明的信息量超过一行 tooltip；需要保持底层页面可见且可用
 
@@ -912,9 +912,9 @@
 - Type: components · Aliases: 进度条 · 加载进度 · 进度指示条 · 百分比进度条 · 上传进度条 · linear progress · 显示百分之多少的横条
 - Page: /components/progress-bar · JSON: /api/concept/components/progress-bar.json · MD: /components/progress-bar.md
 
-**What / 这是什么:** 用横条从左到右填充来表示任务完成比例的加载指示，常配百分比或步骤文字。 适用于时长可预测的确定性任务：上传、下载、安装与分步表单。
+**What / 这是什么:** 进度条用横条已填充的长度表示任务完成的比例，让用户看出还剩多少。上传文件时，可以用已上传的字节数除以文件总大小来计算百分比，并把它显示在横条旁边。
 
-**What (en):** A loading indicator where a horizontal bar fills left to right to express task completion, usually with a percentage or step label. For determinate tasks with predictable duration: uploads, downloads, installs and multi-step forms.
+**What (en):** A progress bar fills in proportion to the work completed. For a file upload, divide bytes sent by total bytes to show a percentage beside the bar.
 
 **When to use:** 时长可预测的确定性任务（上传、导出）；分步流程中展示当前进行到第几步；时长超过 3 秒、需要传达量感
 
@@ -1322,9 +1322,9 @@
 - Type: components · Aliases: 消息提示条 · 吐司 · 轻提示 · 通知条 · snackbar · 自动消失提示 · 右下角弹出的小提示
 - Page: /components/toast · JSON: /api/concept/components/toast.json · MD: /components/toast.md
 
-**What / 这是什么:** 在视口角落短暂出现、自动消失的小消息条，用来告知操作结果（已保存、已复制、上传完成）。 不打断当前流程，通常附一个操作入口（撤销、查看），停留约 3~5 秒后淡出。
+**What / 这是什么:** 轻提示是一条短暂出现后自动消失的消息，用来告知操作结果，用户无需停下手头的工作。保存成功时可以用它确认结果，需要用户立即处理的错误则应保留在页面上。
 
-**What (en):** A small message bar that appears in a viewport corner and dismisses itself, reporting an operation result (saved, copied, upload done). Non-blocking, usually with one action (undo, view), lingering for about 3–5 seconds before fading out.
+**What (en):** A toast briefly reports an outcome and disappears on its own. Use it to confirm a save, and keep errors that require action visible on the page.
 
 **When to use:** 操作成功、状态更新等轻量反馈；配合撤销动作（删除后可撤销）；后台任务完成通知（上传、导出）
 
@@ -1375,9 +1375,9 @@
 - Type: components · Aliases: 提示气泡 · 悬浮提示 · 气泡提示 · 悬停提示 · 小黑框提示 · title 提示 · 鼠标放上去显示的小提示
 - Page: /components/tooltip · JSON: /api/concept/components/tooltip.json · MD: /components/tooltip.md
 
-**What / 这是什么:** 悬停在元素上短暂出现的小型文字气泡，用来解释图标按钮、缩写或被截断的文本。 纯提示、不可交互，移开即消失；通常延迟约 300ms 出现以避免扫过时闪烁。
+**What / 这是什么:** 工具提示是鼠标悬停或键盘聚焦时出现在控件旁的简短说明，常用来解释没有文字的图标按钮。如果说明里还需要让用户点击链接或操作按钮，可以改用能交互的浮层。
 
-**What (en):** A small text bubble that appears briefly on hover, explaining icon buttons, abbreviations or truncated text. Purely informational and non-interactive, it disappears on mouse leave; usually shows after a ~300ms delay to avoid flicker while moving across the screen.
+**What (en):** A tooltip labels a control on hover or keyboard focus. Use it for an icon button, and choose a popover if the explanation needs links or buttons.
 
 **When to use:** 纯图标按钮需要文字说明；文本被截断，需要展示完整内容；补充不关键的专业术语或快捷键
 
@@ -2030,9 +2030,9 @@
 - Type: motion · Aliases: 悬浮发光 · hover 发光 · 按钮发光 · 鼠标放上去发光 · 边缘光晕 · glow effect
 - Page: /motion/hover-glow · JSON: /api/concept/motion/hover-glow.json · MD: /motion/hover-glow.md
 
-**What / 这是什么:** 鼠标悬停时元素边缘泛出柔和光晕，用外发光阴影或径向渐变沿边框晕开， 颜色多为品牌强调色。相比投影的"物理抬升"，光晕暗示的是"能量"与"可交互"， 常用于深色界面、游戏感产品与霓虹风格按钮。
+**What / 这是什么:** 悬停发光是指鼠标移到按钮上时，边缘出现一圈柔和的光晕，提示这个按钮可以点击。深色页面里，如果想突出当前指向的按钮又要保持它的位置，可以只改变光晕。
 
-**What (en):** On hover, a soft glow blooms around the element's edges — an outer box-shadow or radial gradient tinted with the brand accent. Unlike a shadow's physical lift, glow signals energy and interactivity; common on dark UIs, gaming products and neon-style buttons.
+**What (en):** A hover glow lights up the edges of a button under the pointer. On a dark page, it can highlight the target while keeping the button in place.
 
 **When to use:** 深色界面上突出主操作按钮或图标；霓虹 / 游戏 / 科技感的产品调性；与 hover-lift 二选一，避免同时叠加
 
@@ -2058,9 +2058,9 @@
 - Type: motion · Aliases: 卡片悬浮 · hover 浮起 · 鼠标放上去浮起来 · 上浮效果 · 悬停抬升 · 卡片浮起来
 - Page: /motion/hover-lift · JSON: /api/concept/motion/hover-lift.json · MD: /motion/hover-lift.md
 
-**What / 这是什么:** 鼠标悬停时卡片或按钮轻轻上浮（translateY -2～6px）并加深投影， 像被无形的手托起。最常见的"这个可以点"的桌面端暗示， 成本极低但立刻让页面有层次和呼吸感。
+**What / 这是什么:** 鼠标悬停在卡片上时，卡片会向上浮起几像素，底部阴影随之加深。商品列表里多张卡片并排时，这个变化能提示用户当前指向哪一张、点击会打开哪件商品。
 
-**What (en):** On hover, a card or button lifts slightly (translateY -2–6px) while its shadow deepens — as if raised by an invisible hand. The most common desktop affordance for "this is clickable": nearly free, instantly adds depth and life.
+**What (en):** A hover lift raises a card slightly and deepens its shadow when the pointer moves over it. In a product grid, it shows which item a click will open.
 
 **When to use:** 卡片网格、商品卡、文章卡等可点击块；桌面端为主的交互（hover 是桌面专属语言）；平面层级需要区分可交互与静态元素
 
@@ -2085,9 +2085,9 @@
 - Type: motion · Aliases: 加载图标 · 转圈加载 · 加载中图标 · 转圈圈 · loading 转圈 · 旋转加载
 - Page: /motion/loading-spinner · JSON: /api/concept/motion/loading-spinner.json · MD: /motion/loading-spinner.md
 
-**What / 这是什么:** 用一个持续旋转的圆环或圆点表示"正在处理"。占用空间极小、语义全球通用， 适合嵌入按钮内、跟随光标或作为局部区块的轻量加载反馈。 它只表达"忙碌"，不表达进度多少，也不预告还剩多久。
+**What / 这是什么:** 加载指示器用旋转的圆环或循环跳动的圆点告诉用户，系统仍在处理请求。提交表单后，如果只能确认请求正在进行，却算不出完成了多少，就适合用它代替百分比进度条。
 
-**What (en):** A continuously rotating ring or dots that says "work in progress". Tiny in footprint and universally understood, it fits inside buttons, cursors or small regions as lightweight feedback. It communicates busyness only — neither progress amount nor time remaining.
+**What (en):** A spinner uses a rotating ring or looping dots to show that work is underway. Use it after submitting a form when you cannot measure progress.
 
 **When to use:** 1～5 秒的短时等待（请求、提交、刷新）；按钮内联表示"点击已生效，处理中"；局部小区域加载，不值得整页骨架屏
 
@@ -2140,9 +2140,9 @@
 - Type: motion · Aliases: 横向滚动广告位 · 跑马灯 · 无限滚动条带 · 循环滚动横幅 · 滚动字幕
 - Page: /motion/marquee · JSON: /api/concept/motion/marquee.json · MD: /motion/marquee.md
 
-**What / 这是什么:** 一条内容带在水平方向匀速循环滚动，首尾无缝衔接。 用于 logo 墙、合作方名单、公告与促销横幅——用"连续流动"表达数量多与不间断， 而不是引导用户逐条读完。
+**What / 这是什么:** 跑马灯让一排文字或标志沿水平方向匀速滚动，末尾接回开头，形成连续的内容带。它适合在有限宽度内展示一长串合作品牌，逐条必读的公告则更适合静态列表。
 
-**What (en):** A horizontal strip of content scrolling continuously and looping seamlessly. Used for logo walls, partner lists, announcements and promo banners — the endless flow signals abundance; it never asks users to read every item.
+**What (en):** A marquee scrolls a row of text or logos in a continuous loop. It suits a long strip of partner logos, but essential notices are easier to read in a list.
 
 **When to use:** 合作方/logo 墙，展示"很多谁在用我们"；公告条、促销横幅的循环展示；内容远超容器宽度且无需逐条阅读
 
@@ -2196,9 +2196,9 @@
 - Type: motion · Aliases: 数字滚动增长 · 数字从小到大 · 计数动画 · 数字跳到目标值 · 数据滚动
 - Page: /motion/number-counter · JSON: /api/concept/motion/number-counter.json · MD: /motion/number-counter.md
 
-**What / 这是什么:** 数字从 0（或旧值）滚动增长到目标值，让计数过程本身表达"数据在增长"。 常用于数据看板大数字、统计区与里程碑（"10 万用户"）。 数字成为动效的主角，比静态数值更有说服力。
+**What / 这是什么:** 数字滚动让一个数值从零或旧值逐步变化到目标值，把读者的注意力引向最终数字。产品首页展示累计下载量时，可以让数字滚动一次，停在准确的总数上供人查看。
 
-**What (en):** Animates a number from zero (or a previous value) up to its target, so the counting itself tells the story of growth. Common on dashboard KPIs, stats sections and milestones ("100k users") — the digit becomes the animation, far more persuasive than a static figure.
+**What (en):** An animated counter counts up from zero or a previous value to a target. For total downloads, run it once and leave the final number visible.
 
 **When to use:** 首屏或统计区的大数字（KPI、用户数、下载量）；数字进入视口时触发一次，强调里程碑；数值更新时从旧值过渡到新值，保持连续感
 
@@ -2251,9 +2251,9 @@
 - Type: motion · Aliases: 视差滚动 · 背景慢速滚动 · 分层滚动 · 视差效果
 - Page: /motion/parallax · JSON: /api/concept/motion/parallax.json · MD: /motion/parallax.md
 
-**What / 这是什么:** 滚动时不同图层以不同速度移动——背景慢、前景快—— 用速度差制造纵深。 是"2D 里伪造 3D"最便宜的手段， 常见于首屏大图与滚动叙事页面。
+**What / 这是什么:** 视差滚动让远景、中景和近景随页面滚动以不同速度移动，在平面上表现距离。设计网页首屏插画时，让远处的背景比近处的物体移动得慢，就能看出前后层次。
 
-**What (en):** On scroll, layers move at different speeds — background slower, foreground faster — and the velocity gap reads as depth. The cheapest way to fake 3D in 2D; a staple of hero sections and scrollytelling.
+**What (en):** Parallax scrolling creates depth by moving layers at different speeds. In a hero illustration, let the background move more slowly than the foreground.
 
 **When to use:** 首屏大图或插画需要纵深与电影感；滚动叙事页面，图层分段讲述；装饰性背景纹理缓慢移动
 
@@ -2279,9 +2279,9 @@
 - Type: motion · Aliases: 点击反馈 · 按钮缩一下 · 按下缩放 · 按压缩小 · tap feedback · active scale
 - Page: /motion/press-feedback · JSON: /api/concept/motion/press-feedback.json · MD: /motion/press-feedback.md
 
-**What / 这是什么:** 用户按下按钮、卡片等可点击元素时，元素轻微缩小（通常 0.95～0.98）， 松开后弹回。一个几十毫秒的细节，让界面"手感"立刻从网页变成实体按键。
+**What / 这是什么:** 按压反馈让按钮在按下时轻微缩小或下沉，松开后恢复原状，让用户知道这次按压已被识别。用在提交按钮上时，还要单独显示处理结果，按下并不代表提交成功。
 
-**What (en):** When users press a clickable element it scales down slightly (typically 0.95–0.98) and springs back on release. A few tens of milliseconds that make a UI feel like physical buttons instead of flat web pages.
+**What (en):** Press feedback briefly shrinks or lowers a button until release. On a submit button, show the outcome separately so a press cannot imply success.
 
 **When to use:** 所有可点击元素：按钮、卡片、图标按钮；移动端与触屏界面（按压是最主要操作）；需要"实体感"的产品调性
 
@@ -2307,9 +2307,9 @@
 - Type: motion · Aliases: 水波纹 · 点击涟漪 · 波纹扩散 · material 点击效果 · 涟漪动画
 - Page: /motion/ripple · JSON: /api/concept/motion/ripple.json · MD: /motion/ripple.md
 
-**What / 这是什么:** 点击位置向外扩散一圈半透明圆形波纹后消散，把"点中了哪里"可视化。 Material Design 的标志性按压反馈， 让无生命的点击立刻获得物理感——像石头落进水面。
+**What / 这是什么:** 点击涟漪是从手指或鼠标按下的位置向外扩散、逐渐淡去的圆形波纹，让用户看清点中了哪里。在宽按钮或整行都能点击的列表里，波纹的起点能标出实际触点。
 
-**What (en):** A translucent circle expands from the exact tap point and fades out, visualising where the press landed. Material Design's signature press feedback — it gives clicks a physical sense, like a stone dropped on water.
+**What (en):** A ripple spreads from the point of contact and fades to show where a tap landed. On a wide button or list row, it pinpoints the touch location.
 
 **When to use:** 按钮、列表项、卡片等大面积可点击元素；触屏为主的界面（按压即触发，不依赖 hover）；密集列表中需要明确"点在了哪里"
 
@@ -2502,9 +2502,9 @@
 - Type: motion · Aliases: 消息提示滑入 · 弹出提示 · toast 动画 · 通知滑入 · 底部提示浮现
 - Page: /motion/toast-slide-in · JSON: /api/concept/motion/toast-slide-in.json · MD: /motion/toast-slide-in.md
 
-**What / 这是什么:** 操作结果以一条短提示从屏幕边缘滑入（常为底部或右上角）， 停留数秒后自动滑出。 动效分三段：滑入—停留—滑出， 方向与来源一致——从边缘来，回边缘去。
+**What / 这是什么:** 提示滑入让一条短消息从屏幕边缘进入，停留片刻再沿原路退出，提醒用户刚才的操作有了结果。保存成功后用它显示确认消息，用户可以继续编辑，无需关掉弹窗。
 
-**What (en):** A short notice slides in from a screen edge — bottom or top-right — lingers a few seconds, then slides back out. Three phases: enter, hold, exit; it always returns toward the edge it came from.
+**What (en):** A toast slides in from the edge, pauses and slides back out to report an outcome. Use it to confirm a save while the user keeps editing.
 
 **When to use:** 操作成功、失败、已撤销等轻量结果反馈；不打断当前任务的异步完成通知；配合撤销操作的短时窗口提示
 
@@ -3980,9 +3980,9 @@ Explore 打开晚宴意向表，填写称呼、日期、人数并保存对应结
 - Type: styles · Aliases: 便当盒布局 · 便当格网格 · Bento网格 · 苹果发布会那种格子布局 · 拼块仪表盘 · 不等宽卡片网格 · Bento Box Layout · Bento Grid
 - Page: /styles/bento-grid · JSON: /api/concept/styles/bento-grid.json · MD: /styles/bento-grid.md
 
-**What / 这是什么:** 把界面装进便当盒的布局语言：一组圆角矩形像分格便当一样拼合，各格跨度不同 ——大格承载主内容，小格陈列数据与点缀，格与格之间留窄缝对齐同一套网格。 它是卡片网格的升级：用面积差异直接表达信息优先级。
+**What / 这是什么:** 便当盒网格把大小不同的卡片排在同一套网格上，用面积大小表示内容的主次。做产品概览时，可以用大格介绍核心功能，在旁边的小格里列出数据和次要功能。
 
-**What (en):** A layout language that packs the interface like a bento box: rounded tiles of varying spans snap to one grid with narrow gutters — big cells carry the hero content, small cells hold stats and garnish. A card-grid upgrade where area itself encodes priority.
+**What (en):** A bento grid uses tiles of different sizes to show priority. Give the main feature a large tile and put supporting figures in smaller ones.
 
 **When to use:** 仪表盘 个人主页 产品概览，内容模块多且优先级分明；功能特性展示页，一格一卖点整齐陈列；想用面积对比引导视觉动线，避免均质卡片海洋
 
@@ -4005,9 +4005,9 @@ Explore 打开晚宴意向表，填写称呼、日期、人数并保存对应结
 - Type: styles · Aliases: 粗野主义 · 野兽派网页 · 那种很糙的黑白网页 · 超大字不修边幅 · 原始网页风 · brutalism · web brutalism · brutalist web design
 - Page: /styles/brutalism · JSON: /api/concept/styles/brutalism.json · MD: /styles/brutalism.md
 
-**What / 这是什么:** 用裸露的结构、超大字号和原始对比色强调「反精致」的网页视觉语言。黑白硬切、可见网格、 直角硬边，保留默认 HTML 的诚实感；信息直接砸向读者，拒绝圆角、渐变与装饰性打磨。
+**What / 这是什么:** 粗野主义网页用醒目的大字、直角边框和强烈的明暗对比，直接露出版面的网格结构。用在作品集首页时，项目名称本身就能成为视觉焦点，图片可以放在次要位置。
 
-**What (en):** Raw structure, oversized type and blunt contrast as an anti-polish web look. Monochrome cuts, visible grids and hard square edges keep the honesty of default HTML. Information hits the reader straight on; radii, gradients and decorative refinement are refused.
+**What (en):** Brutalist web design exposes the grid with oversized type, sharp corners and stark contrast. On a portfolio, a project title can dominate the page.
 
 **When to use:** 设计师作品集、独立出版、艺术机构官网，态度本身就是内容；想在同质化的精致界面里用「不修边幅」制造强烈记忆点；低密度宣言页、活动页，超大字当海报使
 
@@ -4080,9 +4080,9 @@ Explore 打开晚宴意向表，填写称呼、日期、人数并保存对应结
 - Type: styles · Aliases: 赛博朋克 · 赛博风格 · 霓虹故障风 · 黑底荧光紫青 · 数字废土风 · 黑客终端风 · Cyberpunk UI · Neon Glitch
 - Page: /styles/cyberpunk · JSON: /api/concept/styles/cyberpunk.json · MD: /styles/cyberpunk.md
 
-**What / 这是什么:** "High tech, low life" 的视觉语言：近黑的深底上，霓虹青与品红发光描边切割 界面，等宽字体与终端符号贯穿，扫描线 故障位移 毛刺纹理营造信息系统过载 的压抑未来感。光是从黑暗里切出来的，界面像一台被劫持的显示器。
+**What / 这是什么:** 赛博朋克界面用近黑背景衬托青色和品红色的霓虹光，配合切角面板和扫描线，营造科幻终端的质感。设计游戏菜单时，可以把发光描边留给当前选中的操作。
 
-**What (en):** "High tech, low life" as a visual language: neon cyan and magenta edges cut through a near-black ground, monospace type and terminal glyphs run throughout, and scanlines plus glitch offsets suggest overloaded systems. Light is sliced out of darkness — the screen feels hijacked.
+**What (en):** Cyberpunk UI pairs neon cyan and magenta with dark, angular panels and scan lines. In a game menu, a glowing edge can mark the selected action.
 
 **When to use:** 游戏 科幻项目 黑客主题社区，风格即世界观；音乐 夜店 电竞品牌，需要强烈的亚文化信号；深色为主的产品，可低成本叠加霓虹点缀
 
@@ -4105,9 +4105,9 @@ Explore 打开晚宴意向表，填写称呼、日期、人数并保存对应结
 - Type: styles · Aliases: 杂志编辑风 · 杂志风 · 编辑排版风 · 报刊风格 · 首字下沉那种排版 · 衬线大标题风 · Magazine Layout · Editorial Design
 - Page: /styles/editorial · JSON: /api/concept/styles/editorial.json · MD: /styles/editorial.md
 
-**What / 这是什么:** 把页面当作杂志版面经营的视觉语言：衬线大标题、首字下沉、细分栏、章节 编号与发丝分隔线，图文穿插而节奏如翻页。黑白灰为底、衬线与无衬线搭配， 用版式语言讲故事，而非用装饰堆砌氛围。
+**What / 这是什么:** 杂志编辑风用大标题、分栏和细分隔线组织图文，让读者一眼看出文章的阅读顺序。长篇专题可以用章节编号标出段落层次，再用首字下沉提示正文从哪里开始。
 
-**What (en):** A visual language that lays out the page like a magazine spread: serif display headings, drop caps, hairline column rules, issue numbering and generous margins, with imagery woven into a page-turning rhythm. Black, white and grey grounds, serif-and-sans pairing — the layout tells the story, not ornament.
+**What (en):** Editorial design guides readers through text and images with headlines, columns and fine rules. A drop cap can mark where a long story begins.
 
 **When to use:** 内容型产品：长文 数字杂志 作品集 品牌刊物；品牌想传达文化质感与文字的尊严；图片与文字有明确主次关系的叙事页面
 
@@ -4130,9 +4130,9 @@ Explore 打开晚宴意向表，填写称呼、日期、人数并保存对应结
 - Type: styles · Aliases: 扁平化 · 扁平风格 · 扁平化设计 · 没有阴影那种平面设计 · 色块图标风格 · 扁平UI · Flat UI · Flat Design
 - Page: /styles/flat-design · JSON: /api/concept/styles/flat-design.json · MD: /styles/flat-design.md
 
-**What / 这是什么:** 拒绝一切拟真修饰的视觉语言：纯色块、几何形状、无渐变无投影无纹理，靠颜色、 形状与排版建立层级。它是拟物化的反面——界面不再模仿实物，而是承认自己 是一块发光的平面，用清晰与直接换取效率与一致性。
+**What / 这是什么:** 扁平化设计用纯色块、简单的几何形状和字体大小区分界面层级，很少依赖材质或投影。设计工具栏时，可以给主按钮填上醒目的颜色，让次要操作只显示文字。
 
-**What (en):** A visual language that strips out all simulation: solid color blocks, simple geometry, no gradients, shadows or textures. Hierarchy comes from color, shape and typography alone. The opposite of skeuomorphism — the interface admits it is a glowing plane and trades decoration for clarity.
+**What (en):** Flat design uses solid colors, simple shapes and type to show hierarchy. In a toolbar, fill the main button and leave secondary actions as text.
 
 **When to use:** 系统级产品需要跨平台一致与极低成本维护；图标 信息图 后台界面，要求一眼识别 快速扫读；移动端小屏幕，装饰会挤占内容空间
 
@@ -4280,9 +4280,9 @@ Explore 打开晚宴意向表，填写称呼、日期、人数并保存对应结
 - Type: styles · Aliases: 新粗野主义 · 粗野风 · 大黑边风格 · 硬阴影风格 · 新残酷主义 · Neo-brutalism · Brutalist Web Design
 - Page: /styles/neobrutalism · JSON: /api/concept/styles/neobrutalism.json · MD: /styles/neobrutalism.md
 
-**What / 这是什么:** 用粗黑描边、高饱和撞色与生硬的偏移实心阴影构成的高对比视觉语言：元素像彩色 贴纸一样直接砸在页面上，配合夸张的圆角与醒目标签。它刻意拒绝精致与圆滑， 以"丑得理直气壮"的态度换取强烈的记忆点与年轻个性。
+**What / 这是什么:** 新粗野主义用粗黑描边、鲜艳撞色和错位的实心阴影，让按钮和卡片看起来像贴纸。设计品牌活动页时，可以让按钮按下后移向阴影，给人按下实体按键的感觉。
 
-**What (en):** A loud visual language of thick black outlines, saturated clashing colors and hard offset shadows: elements sit on the page like bold stickers, paired with chunky radii and punchy badges. It deliberately rejects polish and subtlety, trading refinement for instant recognition and a rebellious, playful voice.
+**What (en):** Neobrutalism gives buttons a sticker-like look with bold outlines, bright colors and hard shadows. On press, the button can move into its shadow.
 
 **When to use:** 面向年轻群体的品牌 活动 开发者工具官网；想在千篇一律的精致界面里制造强烈记忆点；营销页 作品集 创意社区等低密度高表现力场景
 
@@ -4373,9 +4373,9 @@ Explore 进入自然物件系列，查看三个产品、加入/移除选物清�
 - Type: styles · Aliases: 像素风 · 像素游戏界面 · 8位机风格 · 马赛克复古风 · 点阵字界面 · pixel art UI · 8-bit UI · pixel retro
 - Page: /styles/pixel-art · JSON: /api/concept/styles/pixel-art.json · MD: /styles/pixel-art.md
 
-**What / 这是什么:** 用硬像素边缘、有限色板与点阵字形表示「游戏机记忆」的界面视觉语言。锯齿即正确， 缩放必须整数倍，抖动网点做过渡。刻意站在抗锯齿的对立面。
+**What / 这是什么:** 像素风界面用边缘分明的色块、有限的色板和点阵字形，还原早期游戏机画面的颗粒感。做复古游戏菜单时，把图标按整数倍放大，可以让每一格像素都保持清晰。
 
-**What (en):** Hard pixel edges, a limited palette and bitmap faces as a console-nostalgia interface look. Aliasing is correct, scaling must be integer, dithering does the gradients. Deliberately against anti-aliasing.
+**What (en):** Pixel art UI uses crisp blocks of color and bitmap lettering to evoke early games. Scale menu icons by whole numbers to keep pixels sharp.
 
 **When to use:** 游戏、独立游戏发行、复古主题产品，风格即世界观；想用点阵与有限色制造怀旧亲和，或做游戏化进度反馈；徽章、成就、状态点等小尺寸图标需要强识别
 

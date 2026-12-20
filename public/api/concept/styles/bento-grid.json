@@ -2,6 +2,7 @@
   "id": "bento-grid",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "便当盒网格",
     "en": "Bento Grid"
@@ -21,8 +22,8 @@
     "Layout"
   ],
   "description": {
-    "zh": "把界面装进便当盒的布局语言：一组圆角矩形像分格便当一样拼合，各格跨度不同 ——大格承载主内容，小格陈列数据与点缀，格与格之间留窄缝对齐同一套网格。 它是卡片网格的升级：用面积差异直接表达信息优先级。",
-    "en": "A layout language that packs the interface like a bento box: rounded tiles of varying spans snap to one grid with narrow gutters — big cells carry the hero content, small cells hold stats and garnish. A card-grid upgrade where area itself encodes priority."
+    "zh": "便当盒网格把大小不同的卡片排在同一套网格上，用面积大小表示内容的主次。做产品概览时，可以用大格介绍核心功能，在旁边的小格里列出数据和次要功能。",
+    "en": "A bento grid uses tiles of different sizes to show priority. Give the main feature a large tile and put supporting figures in smaller ones."
   },
   "use_when": [
     {

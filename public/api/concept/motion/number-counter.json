@@ -2,6 +2,7 @@
   "id": "number-counter",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "数字滚动",
     "en": "Number Counter"
@@ -18,8 +19,8 @@
     "Data"
   ],
   "description": {
-    "zh": "数字从 0（或旧值）滚动增长到目标值，让计数过程本身表达\"数据在增长\"。 常用于数据看板大数字、统计区与里程碑（\"10 万用户\"）。 数字成为动效的主角，比静态数值更有说服力。",
-    "en": "Animates a number from zero (or a previous value) up to its target, so the counting itself tells the story of growth. Common on dashboard KPIs, stats sections and milestones (\"100k users\") — the digit becomes the animation, far more persuasive than a static figure."
+    "zh": "数字滚动让一个数值从零或旧值逐步变化到目标值，把读者的注意力引向最终数字。产品首页展示累计下载量时，可以让数字滚动一次，停在准确的总数上供人查看。",
+    "en": "An animated counter counts up from zero or a previous value to a target. For total downloads, run it once and leave the final number visible."
   },
   "use_when": [
     {

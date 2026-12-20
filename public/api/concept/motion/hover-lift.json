@@ -2,6 +2,7 @@
   "id": "hover-lift",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "悬浮上浮",
     "en": "Hover Lift"
@@ -19,8 +20,8 @@
     "Hover"
   ],
   "description": {
-    "zh": "鼠标悬停时卡片或按钮轻轻上浮（translateY -2～6px）并加深投影， 像被无形的手托起。最常见的\"这个可以点\"的桌面端暗示， 成本极低但立刻让页面有层次和呼吸感。",
-    "en": "On hover, a card or button lifts slightly (translateY -2–6px) while its shadow deepens — as if raised by an invisible hand. The most common desktop affordance for \"this is clickable\": nearly free, instantly adds depth and life."
+    "zh": "鼠标悬停在卡片上时，卡片会向上浮起几像素，底部阴影随之加深。商品列表里多张卡片并排时，这个变化能提示用户当前指向哪一张、点击会打开哪件商品。",
+    "en": "A hover lift raises a card slightly and deepens its shadow when the pointer moves over it. In a product grid, it shows which item a click will open."
   },
   "use_when": [
     {

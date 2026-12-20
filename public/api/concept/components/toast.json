@@ -2,6 +2,7 @@
   "id": "toast",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "轻提示",
     "en": "Toast"
@@ -20,8 +21,8 @@
     "Overlay"
   ],
   "description": {
-    "zh": "在视口角落短暂出现、自动消失的小消息条，用来告知操作结果（已保存、已复制、上传完成）。 不打断当前流程，通常附一个操作入口（撤销、查看），停留约 3~5 秒后淡出。",
-    "en": "A small message bar that appears in a viewport corner and dismisses itself, reporting an operation result (saved, copied, upload done). Non-blocking, usually with one action (undo, view), lingering for about 3–5 seconds before fading out."
+    "zh": "轻提示是一条短暂出现后自动消失的消息，用来告知操作结果，用户无需停下手头的工作。保存成功时可以用它确认结果，需要用户立即处理的错误则应保留在页面上。",
+    "en": "A toast briefly reports an outcome and disappears on its own. Use it to confirm a save, and keep errors that require action visible on the page."
   },
   "use_when": [
     {

@@ -2,6 +2,7 @@
   "id": "tooltip",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "工具提示",
     "en": "Tooltip"
@@ -24,8 +25,8 @@
     "en": "Tooltip vs Popover with Accessible HTML Examples"
   },
   "description": {
-    "zh": "悬停在元素上短暂出现的小型文字气泡，用来解释图标按钮、缩写或被截断的文本。 纯提示、不可交互，移开即消失；通常延迟约 300ms 出现以避免扫过时闪烁。",
-    "en": "A small text bubble that appears briefly on hover, explaining icon buttons, abbreviations or truncated text. Purely informational and non-interactive, it disappears on mouse leave; usually shows after a ~300ms delay to avoid flicker while moving across the screen."
+    "zh": "工具提示是鼠标悬停或键盘聚焦时出现在控件旁的简短说明，常用来解释没有文字的图标按钮。如果说明里还需要让用户点击链接或操作按钮，可以改用能交互的浮层。",
+    "en": "A tooltip labels a control on hover or keyboard focus. Use it for an icon button, and choose a popover if the explanation needs links or buttons."
   },
   "use_when": [
     {

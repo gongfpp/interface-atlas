@@ -2,6 +2,7 @@
   "id": "loading-spinner",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "加载指示器",
     "en": "Loading Spinner"
@@ -19,8 +20,8 @@
     "Loading"
   ],
   "description": {
-    "zh": "用一个持续旋转的圆环或圆点表示\"正在处理\"。占用空间极小、语义全球通用， 适合嵌入按钮内、跟随光标或作为局部区块的轻量加载反馈。 它只表达\"忙碌\"，不表达进度多少，也不预告还剩多久。",
-    "en": "A continuously rotating ring or dots that says \"work in progress\". Tiny in footprint and universally understood, it fits inside buttons, cursors or small regions as lightweight feedback. It communicates busyness only — neither progress amount nor time remaining."
+    "zh": "加载指示器用旋转的圆环或循环跳动的圆点告诉用户，系统仍在处理请求。提交表单后，如果只能确认请求正在进行，却算不出完成了多少，就适合用它代替百分比进度条。",
+    "en": "A spinner uses a rotating ring or looping dots to show that work is underway. Use it after submitting a form when you cannot measure progress."
   },
   "use_when": [
     {

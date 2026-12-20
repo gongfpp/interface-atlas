@@ -2,6 +2,7 @@
   "id": "toast-slide-in",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "提示滑入",
     "en": "Toast Slide-in"
@@ -18,8 +19,8 @@
     "Feedback"
   ],
   "description": {
-    "zh": "操作结果以一条短提示从屏幕边缘滑入（常为底部或右上角）， 停留数秒后自动滑出。 动效分三段：滑入—停留—滑出， 方向与来源一致——从边缘来，回边缘去。",
-    "en": "A short notice slides in from a screen edge — bottom or top-right — lingers a few seconds, then slides back out. Three phases: enter, hold, exit; it always returns toward the edge it came from."
+    "zh": "提示滑入让一条短消息从屏幕边缘进入，停留片刻再沿原路退出，提醒用户刚才的操作有了结果。保存成功后用它显示确认消息，用户可以继续编辑，无需关掉弹窗。",
+    "en": "A toast slides in from the edge, pauses and slides back out to report an outcome. Use it to confirm a save while the user keeps editing."
   },
   "use_when": [
     {

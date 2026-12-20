@@ -2,6 +2,7 @@
   "id": "brutalism",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "粗野主义",
     "en": "Brutalism"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "用裸露的结构、超大字号和原始对比色强调「反精致」的网页视觉语言。黑白硬切、可见网格、 直角硬边，保留默认 HTML 的诚实感；信息直接砸向读者，拒绝圆角、渐变与装饰性打磨。",
-    "en": "Raw structure, oversized type and blunt contrast as an anti-polish web look. Monochrome cuts, visible grids and hard square edges keep the honesty of default HTML. Information hits the reader straight on; radii, gradients and decorative refinement are refused."
+    "zh": "粗野主义网页用醒目的大字、直角边框和强烈的明暗对比，直接露出版面的网格结构。用在作品集首页时，项目名称本身就能成为视觉焦点，图片可以放在次要位置。",
+    "en": "Brutalist web design exposes the grid with oversized type, sharp corners and stark contrast. On a portfolio, a project title can dominate the page."
   },
   "use_when": [
     {

@@ -2,6 +2,7 @@
   "id": "editorial",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "杂志编辑风",
     "en": "Editorial"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "把页面当作杂志版面经营的视觉语言：衬线大标题、首字下沉、细分栏、章节 编号与发丝分隔线，图文穿插而节奏如翻页。黑白灰为底、衬线与无衬线搭配， 用版式语言讲故事，而非用装饰堆砌氛围。",
-    "en": "A visual language that lays out the page like a magazine spread: serif display headings, drop caps, hairline column rules, issue numbering and generous margins, with imagery woven into a page-turning rhythm. Black, white and grey grounds, serif-and-sans pairing — the layout tells the story, not ornament."
+    "zh": "杂志编辑风用大标题、分栏和细分隔线组织图文，让读者一眼看出文章的阅读顺序。长篇专题可以用章节编号标出段落层次，再用首字下沉提示正文从哪里开始。",
+    "en": "Editorial design guides readers through text and images with headlines, columns and fine rules. A drop cap can mark where a long story begins."
   },
   "use_when": [
     {

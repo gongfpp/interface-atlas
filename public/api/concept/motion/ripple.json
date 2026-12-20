@@ -2,6 +2,7 @@
   "id": "ripple",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "点击涟漪",
     "en": "Ripple"
@@ -18,8 +19,8 @@
     "Feedback"
   ],
   "description": {
-    "zh": "点击位置向外扩散一圈半透明圆形波纹后消散，把\"点中了哪里\"可视化。 Material Design 的标志性按压反馈， 让无生命的点击立刻获得物理感——像石头落进水面。",
-    "en": "A translucent circle expands from the exact tap point and fades out, visualising where the press landed. Material Design's signature press feedback — it gives clicks a physical sense, like a stone dropped on water."
+    "zh": "点击涟漪是从手指或鼠标按下的位置向外扩散、逐渐淡去的圆形波纹，让用户看清点中了哪里。在宽按钮或整行都能点击的列表里，波纹的起点能标出实际触点。",
+    "en": "A ripple spreads from the point of contact and fades to show where a tap landed. On a wide button or list row, it pinpoints the touch location."
   },
   "use_when": [
     {

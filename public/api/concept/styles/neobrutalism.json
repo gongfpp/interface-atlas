@@ -2,6 +2,7 @@
   "id": "neobrutalism",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "新粗野主义",
     "en": "Neobrutalism"
@@ -24,8 +25,8 @@
     "en": "Neobrutalism UI Examples and CSS Button Shadows"
   },
   "description": {
-    "zh": "用粗黑描边、高饱和撞色与生硬的偏移实心阴影构成的高对比视觉语言：元素像彩色 贴纸一样直接砸在页面上，配合夸张的圆角与醒目标签。它刻意拒绝精致与圆滑， 以\"丑得理直气壮\"的态度换取强烈的记忆点与年轻个性。",
-    "en": "A loud visual language of thick black outlines, saturated clashing colors and hard offset shadows: elements sit on the page like bold stickers, paired with chunky radii and punchy badges. It deliberately rejects polish and subtlety, trading refinement for instant recognition and a rebellious, playful voice."
+    "zh": "新粗野主义用粗黑描边、鲜艳撞色和错位的实心阴影，让按钮和卡片看起来像贴纸。设计品牌活动页时，可以让按钮按下后移向阴影，给人按下实体按键的感觉。",
+    "en": "Neobrutalism gives buttons a sticker-like look with bold outlines, bright colors and hard shadows. On press, the button can move into its shadow."
   },
   "use_when": [
     {

@@ -2,6 +2,7 @@
   "id": "pixel-art",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "像素风",
     "en": "Pixel Art UI"
@@ -25,8 +26,8 @@
     "en": "Pixel Art UI Design with an Interactive Canvas and CSS"
   },
   "description": {
-    "zh": "用硬像素边缘、有限色板与点阵字形表示「游戏机记忆」的界面视觉语言。锯齿即正确， 缩放必须整数倍，抖动网点做过渡。刻意站在抗锯齿的对立面。",
-    "en": "Hard pixel edges, a limited palette and bitmap faces as a console-nostalgia interface look. Aliasing is correct, scaling must be integer, dithering does the gradients. Deliberately against anti-aliasing."
+    "zh": "像素风界面用边缘分明的色块、有限的色板和点阵字形，还原早期游戏机画面的颗粒感。做复古游戏菜单时，把图标按整数倍放大，可以让每一格像素都保持清晰。",
+    "en": "Pixel art UI uses crisp blocks of color and bitmap lettering to evoke early games. Scale menu icons by whole numbers to keep pixels sharp."
   },
   "use_when": [
     {

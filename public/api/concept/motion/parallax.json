@@ -2,6 +2,7 @@
   "id": "parallax",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "视差滚动",
     "en": "Parallax"
@@ -17,8 +18,8 @@
     "Depth"
   ],
   "description": {
-    "zh": "滚动时不同图层以不同速度移动——背景慢、前景快—— 用速度差制造纵深。 是\"2D 里伪造 3D\"最便宜的手段， 常见于首屏大图与滚动叙事页面。",
-    "en": "On scroll, layers move at different speeds — background slower, foreground faster — and the velocity gap reads as depth. The cheapest way to fake 3D in 2D; a staple of hero sections and scrollytelling."
+    "zh": "视差滚动让远景、中景和近景随页面滚动以不同速度移动，在平面上表现距离。设计网页首屏插画时，让远处的背景比近处的物体移动得慢，就能看出前后层次。",
+    "en": "Parallax scrolling creates depth by moving layers at different speeds. In a hero illustration, let the background move more slowly than the foreground."
   },
   "use_when": [
     {

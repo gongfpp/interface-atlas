@@ -2,6 +2,7 @@
   "id": "popover",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "气泡卡片",
     "en": "Popover"
@@ -19,8 +20,8 @@
     "Overlay"
   ],
   "description": {
-    "zh": "点击触发元素后在其旁边弹出的非模态浮层，可承载文字说明、小型表单、日期选择等中等复杂内容。 无遮罩、不阻断页面其余部分，点击外部区域或 Esc 即关闭。",
-    "en": "A non-modal layer that pops up beside its trigger on click, carrying medium-complex content such as text, a mini-form or a date picker. No backdrop and no blocking of the rest of the page; clicking outside or pressing Esc closes it."
+    "zh": "气泡卡片是点击控件后在它旁边打开的小浮层，可以容纳说明文字和可操作的内容。比如在指标旁放一个详情入口，读者点开就能查看计算方法，关闭后继续阅读原表格。",
+    "en": "A popover opens beside a control and can hold text and actions. Put one next to a metric so readers can check its formula without leaving the table."
   },
   "use_when": [
     {

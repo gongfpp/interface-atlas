@@ -2,6 +2,7 @@
   "id": "hover-glow",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "悬停发光",
     "en": "Hover Glow"
@@ -19,8 +20,8 @@
     "Hover"
   ],
   "description": {
-    "zh": "鼠标悬停时元素边缘泛出柔和光晕，用外发光阴影或径向渐变沿边框晕开， 颜色多为品牌强调色。相比投影的\"物理抬升\"，光晕暗示的是\"能量\"与\"可交互\"， 常用于深色界面、游戏感产品与霓虹风格按钮。",
-    "en": "On hover, a soft glow blooms around the element's edges — an outer box-shadow or radial gradient tinted with the brand accent. Unlike a shadow's physical lift, glow signals energy and interactivity; common on dark UIs, gaming products and neon-style buttons."
+    "zh": "悬停发光是指鼠标移到按钮上时，边缘出现一圈柔和的光晕，提示这个按钮可以点击。深色页面里，如果想突出当前指向的按钮又要保持它的位置，可以只改变光晕。",
+    "en": "A hover glow lights up the edges of a button under the pointer. On a dark page, it can highlight the target while keeping the button in place."
   },
   "use_when": [
     {

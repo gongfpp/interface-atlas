@@ -2,6 +2,7 @@
   "id": "cyberpunk",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "赛博朋克",
     "en": "Cyberpunk"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "\"High tech, low life\" 的视觉语言：近黑的深底上，霓虹青与品红发光描边切割 界面，等宽字体与终端符号贯穿，扫描线 故障位移 毛刺纹理营造信息系统过载 的压抑未来感。光是从黑暗里切出来的，界面像一台被劫持的显示器。",
-    "en": "\"High tech, low life\" as a visual language: neon cyan and magenta edges cut through a near-black ground, monospace type and terminal glyphs run throughout, and scanlines plus glitch offsets suggest overloaded systems. Light is sliced out of darkness — the screen feels hijacked."
+    "zh": "赛博朋克界面用近黑背景衬托青色和品红色的霓虹光，配合切角面板和扫描线，营造科幻终端的质感。设计游戏菜单时，可以把发光描边留给当前选中的操作。",
+    "en": "Cyberpunk UI pairs neon cyan and magenta with dark, angular panels and scan lines. In a game menu, a glowing edge can mark the selected action."
   },
   "use_when": [
     {

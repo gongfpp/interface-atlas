@@ -2,6 +2,7 @@
   "id": "press-feedback",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "按压反馈",
     "en": "Press Feedback"
@@ -19,8 +20,8 @@
     "Interaction"
   ],
   "description": {
-    "zh": "用户按下按钮、卡片等可点击元素时，元素轻微缩小（通常 0.95～0.98）， 松开后弹回。一个几十毫秒的细节，让界面\"手感\"立刻从网页变成实体按键。",
-    "en": "When users press a clickable element it scales down slightly (typically 0.95–0.98) and springs back on release. A few tens of milliseconds that make a UI feel like physical buttons instead of flat web pages."
+    "zh": "按压反馈让按钮在按下时轻微缩小或下沉，松开后恢复原状，让用户知道这次按压已被识别。用在提交按钮上时，还要单独显示处理结果，按下并不代表提交成功。",
+    "en": "Press feedback briefly shrinks or lowers a button until release. On a submit button, show the outcome separately so a press cannot imply success."
   },
   "use_when": [
     {
