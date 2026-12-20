@@ -7,7 +7,10 @@ test('style list defers search modules until the trigger receives focus', async 
   page.on('request', request => requests.push(new URL(request.url()).pathname));
 
   await page.goto('/styles');
-  await page.waitForLoadState('networkidle');
+  // 等到旧的 client:idle 本会运行的时机，图片请求则可以继续。
+  await page.evaluate(() => new Promise(resolve => {
+    requestIdleCallback(() => resolve(), { timeout: 1000 });
+  }));
   expect(requests.filter(path => /\/(SearchDialog|client|react)\.[^/]+\.js$/.test(path))).toEqual([]);
 
   const trigger = page.locator('#search-open');
