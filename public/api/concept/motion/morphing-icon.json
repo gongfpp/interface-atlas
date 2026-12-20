@@ -2,6 +2,7 @@
   "id": "morphing-icon",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "图标变形",
     "en": "Morphing Icon"
@@ -18,8 +19,8 @@
     "Feedback"
   ],
   "description": {
-    "zh": "一个图标在两种状态间平滑变形，而不是替换—— 最经典是汉堡三横变关闭叉。 用同一组线条的旋转、位移与透明度组合完成， 传达\"同一个控件换了状态\"。",
-    "en": "One icon smoothly morphs between two states instead of being swapped — classically the hamburger turning into a close X. Built from the same strokes rotating, translating and fading, it says \"same control, new state\"."
+    "zh": "图标变形让同一组线条平滑地变成另一个符号，提示用户这个控件的状态和用途已经改变。打开导航菜单时，三条横线可以转成关闭用的叉号，再次点击时又在原位变回三条横线。",
+    "en": "Icon morphing reshapes one symbol into another to show a change of state. A menu icon turns into an X when opened and back into three lines when closed."
   },
   "use_when": [
     {

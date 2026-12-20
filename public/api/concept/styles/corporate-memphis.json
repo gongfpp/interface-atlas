@@ -2,6 +2,7 @@
   "id": "corporate-memphis",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "企业孟菲斯",
     "en": "Corporate Memphis"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "用扁平抽象人形与受限纯色表示「友好大厂」的插画视觉语言：小头长肢、无面部细节、 紫黄桃等有限色板，圆润色块构图。生产成本低、人人可画，也因此高度同质。",
-    "en": "Flat abstract human figures and a limited solid palette as the friendly big-tech illustration look: small heads, exaggerated limbs, no facial detail, purple-yellow-peach blocks in rounded compositions. Cheap to mass-produce — and therefore highly homogenous."
+    "zh": "企业孟菲斯用小脑袋、长手脚的扁平人物和少量纯色，表现轻松友好的工作与生活场景。和常用几何纹样做装饰的孟菲斯风格相比，它更常用人物的姿势来讲故事。",
+    "en": "Corporate Memphis uses flat figures with tiny heads and long limbs. A waving figure can welcome new users where a geometric pattern would just decorate."
   },
   "use_when": [
     {

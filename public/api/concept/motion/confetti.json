@@ -2,6 +2,7 @@
   "id": "confetti",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "撒花彩带",
     "en": "Confetti"
@@ -18,8 +19,8 @@
     "Celebration"
   ],
   "description": {
-    "zh": "完成关键动作后从一点爆出彩色纸屑飘落，用一次性高能量庆祝\"做成了\"。 只在里程碑出现：提交成功、任务完成、订阅达成—— 正因为稀有，才有庆祝的分量。",
-    "en": "On completing a key action, a burst of coloured pieces erupts and falls — a one-shot, high-energy celebration. It belongs only to milestones: submission success, task done, subscription reached. Rarity is what gives it weight."
+    "zh": "撒花彩带在关键任务完成时让彩色纸屑从一点散开再飘落，用短暂的庆祝动作告诉用户目标已经达成。它适合出现在完成整组挑战的那一刻，日常每次勾选小任务都播放容易分散注意力。",
+    "en": "Confetti marks a milestone with a burst of colored pieces that drift down. Save it for finishing a challenge so routine clicks stay quiet."
   },
   "use_when": [
     {

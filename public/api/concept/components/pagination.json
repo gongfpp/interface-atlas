@@ -2,6 +2,7 @@
   "id": "pagination",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "分页",
     "en": "Pagination"
@@ -19,8 +20,8 @@
     "Data"
   ],
   "description": {
-    "zh": "用带页码的控件把长结果集切分为离散页面：用户显式点击页码或上一页 / 下一页 按钮取回对应片段，当前位置永远可知、可分享、可回退。与无限滚动的\"失控 漂移\"相对，它是数据浏览中最可控的方式，也是搜索结果与后台表格的默认选择。",
-    "en": "A page-numbered control that slices long result sets into discrete pages: users explicitly click a page number or prev / next to fetch that slice, so the current position is always known, shareable and reversible. The controlled counterpart to infinite scrolling's endless drift — the default for search results and admin tables."
+    "zh": "分页把长列表分成有编号的页面，用当前页码标明用户正在浏览哪一段内容。查找搜索结果时，可以用上一页和下一页顺序浏览，也可以直接点选页码，回到之前看过的那一页。",
+    "en": "Pagination divides a long list into numbered pages and marks the current one. In search results, use Next to browse or pick a page number to revisit it."
   },
   "use_when": [
     {

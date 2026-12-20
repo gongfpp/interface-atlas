@@ -2,6 +2,7 @@
   "id": "y2k",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "Y2K 千禧美学",
     "en": "Y2K Aesthetic"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "复刻千禧年前后数码乐观主义的视觉语言：镀铬液态金属、iMac 糖果半透明塑料、 气泡字与闪光星形、粉紫蓝渐变配银白高光。它混合了对未来的天真想象与低分辨率 3D 的笨拙质感，甜腻、闪亮、毫不克制。",
-    "en": "A visual language reviving turn-of-the-millennium digital optimism: liquid chrome, iMac translucent candy plastics, bubble type, sparkle stars, and pink-purple-blue gradients on silver highlights. It mixes naive futurism with clumsy low-poly 3D — sweet, shiny, gloriously unrestrained."
+    "zh": "Y2K 千禧美学用镀铬金属、半透明糖果色塑料和闪亮的星形装饰，重现千禧年前后的数码产品质感。设计音乐封面时，可以把银色高光叠在粉蓝渐变上，让标题像立体的金属字。",
+    "en": "Y2K design recalls early 2000s gadgets with chrome and translucent candy colors. On an album cover, silver highlights give lettering a metallic sheen."
   },
   "use_when": [
     {

@@ -2,6 +2,7 @@
   "id": "elastic-bounce",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "弹性回跳",
     "en": "Elastic Bounce"
@@ -18,8 +19,8 @@
     "Personality"
   ],
   "description": {
-    "zh": "元素到位后不是稳稳停住，而是带一两次越过后回弹的振荡， 像有弹性地\"Q 一下\"。 给界面注入物理感和俏皮感， 常用于成功状态、奖励时刻或品牌化入场。",
-    "en": "The element overshoots its resting point and oscillates once or twice before settling — a springy \"boing\". It injects physics and playfulness, best saved for success states, reward moments and branded entrances."
+    "zh": "弹性回跳让元素短暂越过目标位置或尺寸，再回到最终状态，形成轻快的弹跳感。任务提交成功时，完成标记可以先放大再缩回原来的大小，吸引用户注意刚刚发生的状态变化。",
+    "en": "An elastic bounce briefly overshoots a target before settling back. After a task succeeds, a checkmark can grow past its final size and shrink back."
   },
   "use_when": [
     {

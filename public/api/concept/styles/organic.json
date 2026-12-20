@@ -2,6 +2,7 @@
   "id": "organic",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "有机自然",
     "en": "Organic"
@@ -17,8 +18,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "以自然形态、温暖材质和低饱和大地色建立亲近感的视觉语言。页面通过不规则曲线、圆润容器和宽松留白形成舒展节奏，文字与按钮仍保持明确边界。适合生活方式与可持续主题；自然装饰应衬托内容，而不能牺牲可读性、信息层级或操作效率。",
-    "en": "A visual language of natural shapes, warm materials and muted earth tones. Soft contours and generous spacing create an unhurried rhythm while text and controls keep clear boundaries. It suits lifestyle and sustainability themes, provided organic decoration supports content without weakening readability or interaction."
+    "zh": "有机自然风格用柔和的大地色、不规则曲线和宽松的留白，让界面呈现自然的形态与节奏。展示家居器物时，可以用圆润的轮廓衬托产品，同时为名称和操作按钮留出清晰的位置。",
+    "en": "Organic design pairs earthy colors with flowing curves and generous space. In a homeware catalog, rounded shapes can frame products without hiding labels."
   },
   "use_when": [
     {

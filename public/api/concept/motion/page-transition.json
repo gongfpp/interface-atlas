@@ -2,6 +2,7 @@
   "id": "page-transition",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "页面切换过渡",
     "en": "Page Transition"
@@ -19,8 +20,8 @@
     "Navigation"
   ],
   "description": {
-    "zh": "页面之间切换时，旧页面滑出或淡出、新页面滑入或淡入，让路由跳转 从\"硬切\"变成一段 200～400ms 的连续运动。方向应与信息层级一致： 进入下级页面向左推入，返回时向右退出，帮助用户建立空间心智模型。",
-    "en": "When navigating, the outgoing page slides or fades away while the incoming one arrives — turning a hard cut into 200–400ms of continuous motion. Direction should mirror hierarchy: pushing left to go deeper, exiting right to go back, building a spatial mental model."
+    "zh": "页面切换过渡用滑动或淡入淡出衔接前后两个页面，帮助用户看清跳转方向。点开文章时，详情页从右侧滑入，返回列表时再向右退场，用户可以从运动方向判断自己回到了上一级。",
+    "en": "Page transitions connect two screens with motion that signals navigation direction. An article slides in from the right and slides back out on return."
   },
   "use_when": [
     {

@@ -2,6 +2,7 @@
   "id": "retro-futurism",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "复古未来主义",
     "en": "Retro-Futurism"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "\"过去的人想象中的未来\"的视觉语言：奶油橙棕的暖色底、粗圆角机身、轨道线 与星球贴纸、像素化屏幕与 CRT 荧光，乐观却已过时的科技感。它把登机舱 仪表盘、老式家电与太空竞赛海报揉成一种温暖的怀旧未来。",
-    "en": "The future as imagined by the past: cream-orange-brown warm palettes, chunky rounded casings, orbit lines and planet decals, pixel screens and CRT phosphor — optimistic tech that has aged. Space-age dashboards, vintage appliances and space-race posters fold into one warm nostalgic future."
+    "zh": "复古未来主义借用过去的人对未来的想象，把太空时代的轨道线和老式设备的圆角外壳带进界面。设计音乐播放器时，可以用奶油色面板和橙色按键，营造老式科幻电影里的仪表盘质感。",
+    "en": "Retrofuturism shows the future as imagined in the past. A cream panel, orange controls and orbital lines can turn a music player into a space-age console."
   },
   "use_when": [
     {

@@ -2,6 +2,7 @@
   "id": "multi-select",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "多选框组",
     "en": "Multi-select"
@@ -18,8 +19,8 @@
     "Input"
   ],
   "description": {
-    "zh": "允许从一组选项中挑选多个值，并以标签形式回显已选集合的选择控件。与单选下拉不同，展开面板在选择后保持打开，已选项可逐个移除；适合标签、权限、筛选条件等需要累积多个值的表单场景。选项很多时应配合搜索。",
-    "en": "A control for picking several values from one option set, echoing the chosen ones as removable chips. Unlike a single select, the panel stays open after each pick and every chip can be removed on its own. Fits tags, permissions and filter facets; pair it with search when the set is large."
+    "zh": "多选框组允许用户从同一份列表中连续选择多个值，并把已选项显示为可移除的标签。为文章选择主题时，可以同时选中动效和排版，之后单独移除其中一个，保留其余选择。",
+    "en": "A multi-select lets users pick several values from one list and shows them as removable tags. An author can drop Motion while keeping Typography."
   },
   "use_when": [
     {

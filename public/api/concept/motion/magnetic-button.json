@@ -2,6 +2,7 @@
   "id": "magnetic-button",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "磁吸按钮",
     "en": "Magnetic Button"
@@ -19,8 +20,8 @@
     "Hover"
   ],
   "description": {
-    "zh": "鼠标靠近按钮时，按钮像被磁铁吸住一样朝光标方向偏移一小段距离， 离开后弹性归位。偏移量按光标与按钮中心的距离计算，通常限制在 8～20px。 一种高\"手感\"的桌面端彩蛋交互，常出现在作品集与创意官网。",
-    "en": "As the cursor approaches, the button is pulled toward it like iron to a magnet, then springs home on leave. The offset is computed from cursor-to-center distance and usually clamped to 8–20px. A tactile desktop flourish common on portfolios and creative sites."
+    "zh": "磁吸按钮会在鼠标靠近时朝指针方向移动一小段距离，指针离开后再回到原位。作品集首页可以用这种效果突出联系按钮，和普通悬停变色相比，按钮移动的方向会随鼠标位置变化。",
+    "en": "A magnetic button shifts toward a nearby pointer and returns when it leaves. On a portfolio, the contact button can follow the cursor within a small area."
   },
   "use_when": [
     {

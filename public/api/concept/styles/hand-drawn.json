@@ -2,6 +2,7 @@
   "id": "hand-drawn",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "手绘涂鸦",
     "en": "Hand-drawn UI"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "用抖动线条、歪斜描边、纸张纹理和马克笔高亮表示「人手画的」的界面视觉语言。 圆故意画不圆，边框带手感抖动，图标像随手勾的。以人的温度对抗机器级完美。",
-    "en": "Wobbly strokes, skewed borders, paper texture and marker highlights as a human-made interface look. Circles stay imperfect, outlines tremble, icons read as quick sketches. Human warmth against machine-perfect UI."
+    "zh": "手绘涂鸦用略微歪斜的线条、不规则的边框和纸张纹理，让界面看起来像随手画下的笔记。制作活动邀请页时，可以用马克笔色块标出日期，再用手绘线条圈出报名入口。",
+    "en": "Hand-drawn design uses uneven outlines and paper textures to mimic a sketch. On an invitation, a marker stroke can draw attention to the date."
   },
   "use_when": [
     {

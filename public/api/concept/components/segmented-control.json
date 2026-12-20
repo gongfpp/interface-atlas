@@ -2,6 +2,7 @@
   "id": "segmented-control",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "分段控制器",
     "en": "Segmented Control"
@@ -16,8 +17,8 @@
     "Selection"
   ],
   "description": {
-    "zh": "将少量互斥选项并排放在同一个容器中的选择控件。选中状态通过底色、文字和边界同时表达，切换后立即更新当前视图或设置。它适合时间范围、显示方式等轻量选择；选项应简短、稳定且始终可见。与标签页不同，它通常修改同一内容的呈现方式，而不是进入另一组内容。",
-    "en": "A compact group of mutually exclusive choices with an immediately visible selection. Use it to change a time range or display mode within the same view. Keep labels short and all choices visible. Unlike tabs, it usually changes how the current content is presented rather than moving between separate panels."
+    "zh": "分段控制器把少量互斥选项并排放在一起，选中一项就更新当前内容的呈现方式。查看任务统计时，可按周、月、年切换同一张图的统计周期，标签页则常用来切换不同的内容面板。",
+    "en": "A segmented control groups a few visible choices and applies one at a time. Switch between week, month and year to change the range of a task chart."
   },
   "use_when": [
     {

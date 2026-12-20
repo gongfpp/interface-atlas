@@ -2,6 +2,7 @@
   "id": "split-button",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "分体按钮",
     "en": "Split Button"
@@ -17,8 +18,8 @@
     "Action"
   ],
   "description": {
-    "zh": "由主操作区与附属箭头组成的复合按钮：主区直接执行默认动作，箭头展开同组的备选菜单。比「按钮加独立下拉」少一次定位，比整键打开菜单的下拉按钮更快命中高频操作，常用于保存、发送、新建等带变体的动作。",
-    "en": "A two-part button whose main area runs the default action while an attached arrow opens a menu of related ones. It saves a targeting step compared with a separate button and menu, and hits the frequent action faster than a dropdown whose whole face opens a list. Common for save, send and new-with-variants."
+    "zh": "分体按钮把常用操作和备选菜单放在相邻的两个点击区域，点击主区就能直接执行默认操作。编辑文档时，点保存即可保留修改，点旁边的箭头还能选择保存并发布或存为模板。",
+    "en": "A split button pairs a default action with an arrow for alternatives. Click Save directly or open the menu to save and publish or save as a template."
   },
   "use_when": [
     {

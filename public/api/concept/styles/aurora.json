@@ -2,6 +2,7 @@
   "id": "aurora",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "极光渐变",
     "en": "Aurora Gradient"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "用大面积流动渐变光斑营造氛围的视觉语言：青绿 紫 蓝 多色模糊色块在背景 中缓慢漂移融合，前景内容保持极简克制。色彩是主角——像极光一样柔和 跨 色相 渐次过渡，界面因此获得呼吸感与情绪温度。",
-    "en": "An atmosphere built from large flowing gradient blooms: teal, violet and blue blurred blobs drift and merge across the background while the foreground stays minimal. Color is the protagonist — soft, cross-hue, aurora-like transitions that give the interface breath and warmth."
+    "zh": "极光渐变把多种颜色的柔和光斑叠在背景里，让色彩像夜空中的极光一样自然交融。用在首页首屏时，可以让光斑缓慢漂移，标题和按钮保持静止，方便访客阅读和操作。",
+    "en": "Aurora gradients blend soft pools of color across a background. On a landing page, let the colors drift while the headline and button stay still."
   },
   "use_when": [
     {

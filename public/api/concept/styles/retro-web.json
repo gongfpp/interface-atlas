@@ -2,6 +2,7 @@
   "id": "retro-web",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "复古互联网",
     "en": "Retro Web"
@@ -19,8 +20,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "借用早期个人网站与桌面浏览器的视觉语言：灰色凹凸边框、衬线文字、蓝色下划线链接、侧栏目录和访客计数器。它表达的是手工制作网页的亲切感；不等同于像素艺术，也不需要牺牲今天的键盘操作、响应式布局和阅读体验。",
-    "en": "A visual language borrowed from early personal websites and desktop browsers: grey beveled borders, serif text, blue underlined links, directory sidebars and visitor counters. It recalls the intimacy of a handmade website without sacrificing modern keyboard access, responsive layout or readability."
+    "zh": "复古互联网风格用蓝色下划线链接、灰色立体边框和侧栏目录，重现早期个人网站的样子。制作个人主页时，访客可以沿目录找到项目和留言簿，即使不用像素画也能认出这种风格。",
+    "en": "Retro web design recalls early personal sites with blue links and beveled borders. A sidebar with a guestbook evokes the era without pixel art."
   },
   "use_when": [
     {

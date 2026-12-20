@@ -2,6 +2,7 @@
   "id": "breadcrumb",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "面包屑",
     "en": "Breadcrumb"
@@ -19,8 +20,8 @@
     "Navigation"
   ],
   "description": {
-    "zh": "用\"首页 / 分类 / 子类 / 当前页\"的层级路径表示用户在信息架构中所处的位置： 每个上级都可点击跳回，末项为当前页不可点。这是防止用户迷路成本最低的手段， 命名源自童话中沿途撒下用来标记归路的面包屑。常置于页面标题上方。",
-    "en": "A hierarchical path like \"Home / Library / Page\" that states where the user sits in the information architecture: every ancestor is a link back, and the last item marks the current page. The cheapest way to keep users oriented — the name comes from the breadcrumbs Hansel dropped to find his way home. Usually placed above the page title."
+    "zh": "面包屑按层级列出从入口到当前页面的路径，帮助用户看清自己在哪里，并直接返回任意上级。浏览组件库里的导航文件夹时，点击路径中的组件库就能回到上层，无需逐页后退。",
+    "en": "Breadcrumbs show the hierarchy leading to the current page. In a nested folder, select a parent to go straight there regardless of browsing history."
   },
   "use_when": [
     {

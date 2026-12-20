@@ -2314,6 +2314,7 @@
       "apiUrl": "/api/concept/components/breadcrumb.json",
       "md": "/components/breadcrumb.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "面包屑",
         "en": "Breadcrumb"
@@ -2331,8 +2332,8 @@
         "Navigation"
       ],
       "description": {
-        "zh": "用\"首页 / 分类 / 子类 / 当前页\"的层级路径表示用户在信息架构中所处的位置： 每个上级都可点击跳回，末项为当前页不可点。这是防止用户迷路成本最低的手段， 命名源自童话中沿途撒下用来标记归路的面包屑。常置于页面标题上方。",
-        "en": "A hierarchical path like \"Home / Library / Page\" that states where the user sits in the information architecture: every ancestor is a link back, and the last item marks the current page. The cheapest way to keep users oriented — the name comes from the breadcrumbs Hansel dropped to find his way home. Usually placed above the page title."
+        "zh": "面包屑按层级列出从入口到当前页面的路径，帮助用户看清自己在哪里，并直接返回任意上级。浏览组件库里的导航文件夹时，点击路径中的组件库就能回到上层，无需逐页后退。",
+        "en": "Breadcrumbs show the hierarchy leading to the current page. In a nested folder, select a parent to go straight there regardless of browsing history."
       },
       "use_when": [
         {
@@ -4780,6 +4781,7 @@
       "apiUrl": "/api/concept/components/fab.json",
       "md": "/components/fab.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "悬浮按钮",
         "en": "Floating Action Button"
@@ -4796,8 +4798,8 @@
         "Action"
       ],
       "description": {
-        "zh": "锚在视口角落、悬浮于内容之上的圆形按钮，承载当前页面唯一的主操作（新建、撰写、扫码）。 用阴影和位置宣告「我在所有内容之上」，比行内主按钮更醒目，但一屏只应有一个。点击后可展开 为带标签的扩展形态，或扇出一组快捷动作。",
-        "en": "A circular button anchored to a corner of the viewport, floating above the content and carrying the one primary action of the current view (create, compose, scan). Shadow and placement declare \"I sit above everything\" — louder than an inline primary button, but there should be only one per screen. On click it may expand into a labeled bar or fan out into a set of quick actions."
+        "zh": "悬浮按钮浮在页面内容上方，通常放在屏幕角落，让用户随时找到当前页面最重要的操作。浏览文档列表时，点击加号可以展开新建草稿、扫描文档和导入文件等快捷操作。",
+        "en": "A floating action button keeps a primary action above page content. In a document list, a plus button can reveal shortcuts to draft, scan or import."
       },
       "disambiguation": {
         "zh": "悬浮按钮不是「更显眼的主按钮」：主按钮嵌在页面布局里、随内容滚动；悬浮按钮脱离文档流、 常驻视口角落并覆盖在内容之上。判断标准是它是否悬浮在滚动内容之上，而不是颜色有多亮。",
@@ -6356,6 +6358,7 @@
       "apiUrl": "/api/concept/components/multi-select.json",
       "md": "/components/multi-select.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "多选框组",
         "en": "Multi-select"
@@ -6372,8 +6375,8 @@
         "Input"
       ],
       "description": {
-        "zh": "允许从一组选项中挑选多个值，并以标签形式回显已选集合的选择控件。与单选下拉不同，展开面板在选择后保持打开，已选项可逐个移除；适合标签、权限、筛选条件等需要累积多个值的表单场景。选项很多时应配合搜索。",
-        "en": "A control for picking several values from one option set, echoing the chosen ones as removable chips. Unlike a single select, the panel stays open after each pick and every chip can be removed on its own. Fits tags, permissions and filter facets; pair it with search when the set is large."
+        "zh": "多选框组允许用户从同一份列表中连续选择多个值，并把已选项显示为可移除的标签。为文章选择主题时，可以同时选中动效和排版，之后单独移除其中一个，保留其余选择。",
+        "en": "A multi-select lets users pick several values from one list and shows them as removable tags. An author can drop Motion while keeping Typography."
       },
       "use_when": [
         {
@@ -6823,6 +6826,7 @@
       "apiUrl": "/api/concept/components/pagination.json",
       "md": "/components/pagination.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "分页",
         "en": "Pagination"
@@ -6840,8 +6844,8 @@
         "Data"
       ],
       "description": {
-        "zh": "用带页码的控件把长结果集切分为离散页面：用户显式点击页码或上一页 / 下一页 按钮取回对应片段，当前位置永远可知、可分享、可回退。与无限滚动的\"失控 漂移\"相对，它是数据浏览中最可控的方式，也是搜索结果与后台表格的默认选择。",
-        "en": "A page-numbered control that slices long result sets into discrete pages: users explicitly click a page number or prev / next to fetch that slice, so the current position is always known, shareable and reversible. The controlled counterpart to infinite scrolling's endless drift — the default for search results and admin tables."
+        "zh": "分页把长列表分成有编号的页面，用当前页码标明用户正在浏览哪一段内容。查找搜索结果时，可以用上一页和下一页顺序浏览，也可以直接点选页码，回到之前看过的那一页。",
+        "en": "Pagination divides a long list into numbered pages and marks the current one. In search results, use Next to browse or pick a page number to revisit it."
       },
       "use_when": [
         {
@@ -7945,6 +7949,7 @@
       "apiUrl": "/api/concept/components/segmented-control.json",
       "md": "/components/segmented-control.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "分段控制器",
         "en": "Segmented Control"
@@ -7959,8 +7964,8 @@
         "Selection"
       ],
       "description": {
-        "zh": "将少量互斥选项并排放在同一个容器中的选择控件。选中状态通过底色、文字和边界同时表达，切换后立即更新当前视图或设置。它适合时间范围、显示方式等轻量选择；选项应简短、稳定且始终可见。与标签页不同，它通常修改同一内容的呈现方式，而不是进入另一组内容。",
-        "en": "A compact group of mutually exclusive choices with an immediately visible selection. Use it to change a time range or display mode within the same view. Keep labels short and all choices visible. Unlike tabs, it usually changes how the current content is presented rather than moving between separate panels."
+        "zh": "分段控制器把少量互斥选项并排放在一起，选中一项就更新当前内容的呈现方式。查看任务统计时，可按周、月、年切换同一张图的统计周期，标签页则常用来切换不同的内容面板。",
+        "en": "A segmented control groups a few visible choices and applies one at a time. Switch between week, month and year to change the range of a task chart."
       },
       "use_when": [
         {
@@ -8589,6 +8594,7 @@
       "apiUrl": "/api/concept/components/slider.json",
       "md": "/components/slider.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "滑块",
         "en": "Slider"
@@ -8606,8 +8612,8 @@
         "Input"
       ],
       "description": {
-        "zh": "用轨道上可拖动的手柄在连续区间内取值，拖动时数值与已填充轨道实时跟随。 适合调音量、亮度、价格区间等量级选择，比输入框更直观； 可带刻度标记、步进与双端区间形态。",
-        "en": "A draggable handle on a track picks a value from a continuous range, with the number and filled track following in real time. Ideal for magnitudes like volume, brightness or price ranges — more intuitive than a text box; supports tick marks, steps and a dual-handle range form."
+        "zh": "滑块让用户沿轨道拖动手柄来调整数值，手柄的位置和已填充的轨道同时表示当前大小。调节音量时，可以一边拖动一边查看音量数值，无需先想好具体数字再用键盘输入。",
+        "en": "A slider adjusts a value as you drag a thumb along a track. For volume, you can watch the value change instead of typing a number in advance."
       },
       "use_when": [
         {
@@ -8793,6 +8799,7 @@
       "apiUrl": "/api/concept/components/split-button.json",
       "md": "/components/split-button.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "分体按钮",
         "en": "Split Button"
@@ -8808,8 +8815,8 @@
         "Action"
       ],
       "description": {
-        "zh": "由主操作区与附属箭头组成的复合按钮：主区直接执行默认动作，箭头展开同组的备选菜单。比「按钮加独立下拉」少一次定位，比整键打开菜单的下拉按钮更快命中高频操作，常用于保存、发送、新建等带变体的动作。",
-        "en": "A two-part button whose main area runs the default action while an attached arrow opens a menu of related ones. It saves a targeting step compared with a separate button and menu, and hits the frequent action faster than a dropdown whose whole face opens a list. Common for save, send and new-with-variants."
+        "zh": "分体按钮把常用操作和备选菜单放在相邻的两个点击区域，点击主区就能直接执行默认操作。编辑文档时，点保存即可保留修改，点旁边的箭头还能选择保存并发布或存为模板。",
+        "en": "A split button pairs a default action with an arrow for alternatives. Click Save directly or open the menu to save and publish or save as a template."
       },
       "use_when": [
         {
@@ -9026,6 +9033,7 @@
       "apiUrl": "/api/concept/components/stepper.json",
       "md": "/components/stepper.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "步骤条",
         "en": "Stepper"
@@ -9040,8 +9048,8 @@
         "Feedback"
       ],
       "description": {
-        "zh": "用有序节点展示任务的阶段、当前位置和已完成步骤的进度组件。它通常与分步表单配合，把较长任务拆成易理解的阶段。步骤条负责说明进度，下一步和上一步负责推进流程；进入下一步前应校验当前输入，返回时应保留已经填写的信息。",
-        "en": "An ordered progress indicator that explains the stages of a task, the current step and completed work. Pair it with a multi-step form to make a long task easier to understand. Validate before advancing, preserve values when going back, and keep progress indication distinct from the controls that move the flow forward."
+        "zh": "步骤条用一组有序节点标出流程中的已完成步骤、当前步骤和剩余步骤，帮助用户估计还有多少工作。创建工作区时，步骤条显示进度，用户通过上一步和下一步按钮在各阶段之间移动。",
+        "en": "A stepper shows completed, current and upcoming stages of a task. During workspace setup, it tracks progress while Back and Next move between stages."
       },
       "use_when": [
         {
@@ -15357,6 +15365,7 @@
       "apiUrl": "/api/concept/motion/confetti.json",
       "md": "/motion/confetti.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "撒花彩带",
         "en": "Confetti"
@@ -15373,8 +15382,8 @@
         "Celebration"
       ],
       "description": {
-        "zh": "完成关键动作后从一点爆出彩色纸屑飘落，用一次性高能量庆祝\"做成了\"。 只在里程碑出现：提交成功、任务完成、订阅达成—— 正因为稀有，才有庆祝的分量。",
-        "en": "On completing a key action, a burst of coloured pieces erupts and falls — a one-shot, high-energy celebration. It belongs only to milestones: submission success, task done, subscription reached. Rarity is what gives it weight."
+        "zh": "撒花彩带在关键任务完成时让彩色纸屑从一点散开再飘落，用短暂的庆祝动作告诉用户目标已经达成。它适合出现在完成整组挑战的那一刻，日常每次勾选小任务都播放容易分散注意力。",
+        "en": "Confetti marks a milestone with a burst of colored pieces that drift down. Save it for finishing a challenge so routine clicks stay quiet."
       },
       "use_when": [
         {
@@ -15679,6 +15688,7 @@
       "apiUrl": "/api/concept/motion/elastic-bounce.json",
       "md": "/motion/elastic-bounce.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "弹性回跳",
         "en": "Elastic Bounce"
@@ -15695,8 +15705,8 @@
         "Personality"
       ],
       "description": {
-        "zh": "元素到位后不是稳稳停住，而是带一两次越过后回弹的振荡， 像有弹性地\"Q 一下\"。 给界面注入物理感和俏皮感， 常用于成功状态、奖励时刻或品牌化入场。",
-        "en": "The element overshoots its resting point and oscillates once or twice before settling — a springy \"boing\". It injects physics and playfulness, best saved for success states, reward moments and branded entrances."
+        "zh": "弹性回跳让元素短暂越过目标位置或尺寸，再回到最终状态，形成轻快的弹跳感。任务提交成功时，完成标记可以先放大再缩回原来的大小，吸引用户注意刚刚发生的状态变化。",
+        "en": "An elastic bounce briefly overshoots a target before settling back. After a task succeeds, a checkmark can grow past its final size and shrink back."
       },
       "use_when": [
         {
@@ -16380,6 +16390,7 @@
       "apiUrl": "/api/concept/motion/magnetic-button.json",
       "md": "/motion/magnetic-button.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "磁吸按钮",
         "en": "Magnetic Button"
@@ -16397,8 +16408,8 @@
         "Hover"
       ],
       "description": {
-        "zh": "鼠标靠近按钮时，按钮像被磁铁吸住一样朝光标方向偏移一小段距离， 离开后弹性归位。偏移量按光标与按钮中心的距离计算，通常限制在 8～20px。 一种高\"手感\"的桌面端彩蛋交互，常出现在作品集与创意官网。",
-        "en": "As the cursor approaches, the button is pulled toward it like iron to a magnet, then springs home on leave. The offset is computed from cursor-to-center distance and usually clamped to 8–20px. A tactile desktop flourish common on portfolios and creative sites."
+        "zh": "磁吸按钮会在鼠标靠近时朝指针方向移动一小段距离，指针离开后再回到原位。作品集首页可以用这种效果突出联系按钮，和普通悬停变色相比，按钮移动的方向会随鼠标位置变化。",
+        "en": "A magnetic button shifts toward a nearby pointer and returns when it leaves. On a portfolio, the contact button can follow the cursor within a small area."
       },
       "use_when": [
         {
@@ -16702,6 +16713,7 @@
       "apiUrl": "/api/concept/motion/morphing-icon.json",
       "md": "/motion/morphing-icon.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "图标变形",
         "en": "Morphing Icon"
@@ -16718,8 +16730,8 @@
         "Feedback"
       ],
       "description": {
-        "zh": "一个图标在两种状态间平滑变形，而不是替换—— 最经典是汉堡三横变关闭叉。 用同一组线条的旋转、位移与透明度组合完成， 传达\"同一个控件换了状态\"。",
-        "en": "One icon smoothly morphs between two states instead of being swapped — classically the hamburger turning into a close X. Built from the same strokes rotating, translating and fading, it says \"same control, new state\"."
+        "zh": "图标变形让同一组线条平滑地变成另一个符号，提示用户这个控件的状态和用途已经改变。打开导航菜单时，三条横线可以转成关闭用的叉号，再次点击时又在原位变回三条横线。",
+        "en": "Icon morphing reshapes one symbol into another to show a change of state. A menu icon turns into an X when opened and back into three lines when closed."
       },
       "use_when": [
         {
@@ -17024,6 +17036,7 @@
       "apiUrl": "/api/concept/motion/page-transition.json",
       "md": "/motion/page-transition.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "页面切换过渡",
         "en": "Page Transition"
@@ -17041,8 +17054,8 @@
         "Navigation"
       ],
       "description": {
-        "zh": "页面之间切换时，旧页面滑出或淡出、新页面滑入或淡入，让路由跳转 从\"硬切\"变成一段 200～400ms 的连续运动。方向应与信息层级一致： 进入下级页面向左推入，返回时向右退出，帮助用户建立空间心智模型。",
-        "en": "When navigating, the outgoing page slides or fades away while the incoming one arrives — turning a hard cut into 200–400ms of continuous motion. Direction should mirror hierarchy: pushing left to go deeper, exiting right to go back, building a spatial mental model."
+        "zh": "页面切换过渡用滑动或淡入淡出衔接前后两个页面，帮助用户看清跳转方向。点开文章时，详情页从右侧滑入，返回列表时再向右退场，用户可以从运动方向判断自己回到了上一级。",
+        "en": "Page transitions connect two screens with motion that signals navigation direction. An article slides in from the right and slides back out on return."
       },
       "use_when": [
         {
@@ -18182,6 +18195,7 @@
       "apiUrl": "/api/concept/motion/spring-animation.json",
       "md": "/motion/spring-animation.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "弹簧动画",
         "en": "Spring Animation"
@@ -18201,8 +18215,8 @@
         "Physics"
       ],
       "description": {
-        "zh": "用弹簧物理（刚度、阻尼）驱动的运动：可冲过终点再回落稳定，也可临界阻尼稳稳停住。比固定缓动更有质量感与连续性，适合拖拽落位、开关拨动与强调出现。过冲幅度需克制，避免失控感。",
-        "en": "Motion driven by spring physics (stiffness, damping): it may overshoot and settle, or stop dead at critical damping. Compared with fixed easing it carries mass and continuity — good for drag snap-into-place, switch throws and emphatic entrances. Keep overshoot modest or it reads as broken."
+        "zh": "弹簧动画模拟物体受弹力和阻尼作用靠近目标的过程，既可以越过终点再回落，也可以平稳停下。示例用缓动曲线模拟不同手感，沿同一条轨道就能比较小球到达终点时的差别。",
+        "en": "Spring animation models how tension and damping guide motion toward a target. The demo uses easing curves to compare overshoot with a smooth stop."
       },
       "use_when": [
         {
@@ -29318,6 +29332,7 @@
       "apiUrl": "/api/concept/styles/aurora.json",
       "md": "/styles/aurora.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "极光渐变",
         "en": "Aurora Gradient"
@@ -29337,8 +29352,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "用大面积流动渐变光斑营造氛围的视觉语言：青绿 紫 蓝 多色模糊色块在背景 中缓慢漂移融合，前景内容保持极简克制。色彩是主角——像极光一样柔和 跨 色相 渐次过渡，界面因此获得呼吸感与情绪温度。",
-        "en": "An atmosphere built from large flowing gradient blooms: teal, violet and blue blurred blobs drift and merge across the background while the foreground stays minimal. Color is the protagonist — soft, cross-hue, aurora-like transitions that give the interface breath and warmth."
+        "zh": "极光渐变把多种颜色的柔和光斑叠在背景里，让色彩像夜空中的极光一样自然交融。用在首页首屏时，可以让光斑缓慢漂移，标题和按钮保持静止，方便访客阅读和操作。",
+        "en": "Aurora gradients blend soft pools of color across a background. On a landing page, let the colors drift while the headline and button stay still."
       },
       "use_when": [
         {
@@ -30951,6 +30966,7 @@
       "apiUrl": "/api/concept/styles/corporate-memphis.json",
       "md": "/styles/corporate-memphis.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "企业孟菲斯",
         "en": "Corporate Memphis"
@@ -30970,8 +30986,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "用扁平抽象人形与受限纯色表示「友好大厂」的插画视觉语言：小头长肢、无面部细节、 紫黄桃等有限色板，圆润色块构图。生产成本低、人人可画，也因此高度同质。",
-        "en": "Flat abstract human figures and a limited solid palette as the friendly big-tech illustration look: small heads, exaggerated limbs, no facial detail, purple-yellow-peach blocks in rounded compositions. Cheap to mass-produce — and therefore highly homogenous."
+        "zh": "企业孟菲斯用小脑袋、长手脚的扁平人物和少量纯色，表现轻松友好的工作与生活场景。和常用几何纹样做装饰的孟菲斯风格相比，它更常用人物的姿势来讲故事。",
+        "en": "Corporate Memphis uses flat figures with tiny heads and long limbs. A waving figure can welcome new users where a geometric pattern would just decorate."
       },
       "use_when": [
         {
@@ -32602,6 +32618,7 @@
       "apiUrl": "/api/concept/styles/hand-drawn.json",
       "md": "/styles/hand-drawn.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "手绘涂鸦",
         "en": "Hand-drawn UI"
@@ -32621,8 +32638,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "用抖动线条、歪斜描边、纸张纹理和马克笔高亮表示「人手画的」的界面视觉语言。 圆故意画不圆，边框带手感抖动，图标像随手勾的。以人的温度对抗机器级完美。",
-        "en": "Wobbly strokes, skewed borders, paper texture and marker highlights as a human-made interface look. Circles stay imperfect, outlines tremble, icons read as quick sketches. Human warmth against machine-perfect UI."
+        "zh": "手绘涂鸦用略微歪斜的线条、不规则的边框和纸张纹理，让界面看起来像随手画下的笔记。制作活动邀请页时，可以用马克笔色块标出日期，再用手绘线条圈出报名入口。",
+        "en": "Hand-drawn design uses uneven outlines and paper textures to mimic a sketch. On an invitation, a marker stroke can draw attention to the date."
       },
       "use_when": [
         {
@@ -34510,6 +34527,7 @@
       "apiUrl": "/api/concept/styles/organic.json",
       "md": "/styles/organic.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "有机自然",
         "en": "Organic"
@@ -34525,8 +34543,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "以自然形态、温暖材质和低饱和大地色建立亲近感的视觉语言。页面通过不规则曲线、圆润容器和宽松留白形成舒展节奏，文字与按钮仍保持明确边界。适合生活方式与可持续主题；自然装饰应衬托内容，而不能牺牲可读性、信息层级或操作效率。",
-        "en": "A visual language of natural shapes, warm materials and muted earth tones. Soft contours and generous spacing create an unhurried rhythm while text and controls keep clear boundaries. It suits lifestyle and sustainability themes, provided organic decoration supports content without weakening readability or interaction."
+        "zh": "有机自然风格用柔和的大地色、不规则曲线和宽松的留白，让界面呈现自然的形态与节奏。展示家居器物时，可以用圆润的轮廓衬托产品，同时为名称和操作按钮留出清晰的位置。",
+        "en": "Organic design pairs earthy colors with flowing curves and generous space. In a homeware catalog, rounded shapes can frame products without hiding labels."
       },
       "use_when": [
         {
@@ -35081,6 +35099,7 @@
       "apiUrl": "/api/concept/styles/retro-futurism.json",
       "md": "/styles/retro-futurism.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "复古未来主义",
         "en": "Retro-Futurism"
@@ -35100,8 +35119,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "\"过去的人想象中的未来\"的视觉语言：奶油橙棕的暖色底、粗圆角机身、轨道线 与星球贴纸、像素化屏幕与 CRT 荧光，乐观却已过时的科技感。它把登机舱 仪表盘、老式家电与太空竞赛海报揉成一种温暖的怀旧未来。",
-        "en": "The future as imagined by the past: cream-orange-brown warm palettes, chunky rounded casings, orbit lines and planet decals, pixel screens and CRT phosphor — optimistic tech that has aged. Space-age dashboards, vintage appliances and space-race posters fold into one warm nostalgic future."
+        "zh": "复古未来主义借用过去的人对未来的想象，把太空时代的轨道线和老式设备的圆角外壳带进界面。设计音乐播放器时，可以用奶油色面板和橙色按键，营造老式科幻电影里的仪表盘质感。",
+        "en": "Retrofuturism shows the future as imagined in the past. A cream panel, orange controls and orbital lines can turn a music player into a space-age console."
       },
       "use_when": [
         {
@@ -35404,6 +35423,7 @@
       "apiUrl": "/api/concept/styles/retro-web.json",
       "md": "/styles/retro-web.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "复古互联网",
         "en": "Retro Web"
@@ -35421,8 +35441,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "借用早期个人网站与桌面浏览器的视觉语言：灰色凹凸边框、衬线文字、蓝色下划线链接、侧栏目录和访客计数器。它表达的是手工制作网页的亲切感；不等同于像素艺术，也不需要牺牲今天的键盘操作、响应式布局和阅读体验。",
-        "en": "A visual language borrowed from early personal websites and desktop browsers: grey beveled borders, serif text, blue underlined links, directory sidebars and visitor counters. It recalls the intimacy of a handmade website without sacrificing modern keyboard access, responsive layout or readability."
+        "zh": "复古互联网风格用蓝色下划线链接、灰色立体边框和侧栏目录，重现早期个人网站的样子。制作个人主页时，访客可以沿目录找到项目和留言簿，即使不用像素画也能认出这种风格。",
+        "en": "Retro web design recalls early personal sites with blue links and beveled borders. A sidebar with a guestbook evokes the era without pixel art."
       },
       "use_when": [
         {
@@ -36614,6 +36634,7 @@
       "apiUrl": "/api/concept/styles/y2k.json",
       "md": "/styles/y2k.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "Y2K 千禧美学",
         "en": "Y2K Aesthetic"
@@ -36633,8 +36654,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "复刻千禧年前后数码乐观主义的视觉语言：镀铬液态金属、iMac 糖果半透明塑料、 气泡字与闪光星形、粉紫蓝渐变配银白高光。它混合了对未来的天真想象与低分辨率 3D 的笨拙质感，甜腻、闪亮、毫不克制。",
-        "en": "A visual language reviving turn-of-the-millennium digital optimism: liquid chrome, iMac translucent candy plastics, bubble type, sparkle stars, and pink-purple-blue gradients on silver highlights. It mixes naive futurism with clumsy low-poly 3D — sweet, shiny, gloriously unrestrained."
+        "zh": "Y2K 千禧美学用镀铬金属、半透明糖果色塑料和闪亮的星形装饰，重现千禧年前后的数码产品质感。设计音乐封面时，可以把银色高光叠在粉蓝渐变上，让标题像立体的金属字。",
+        "en": "Y2K design recalls early 2000s gadgets with chrome and translucent candy colors. On an album cover, silver highlights give lettering a metallic sheen."
       },
       "use_when": [
         {

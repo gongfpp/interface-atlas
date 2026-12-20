@@ -2,6 +2,7 @@
   "id": "slider",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "滑块",
     "en": "Slider"
@@ -19,8 +20,8 @@
     "Input"
   ],
   "description": {
-    "zh": "用轨道上可拖动的手柄在连续区间内取值，拖动时数值与已填充轨道实时跟随。 适合调音量、亮度、价格区间等量级选择，比输入框更直观； 可带刻度标记、步进与双端区间形态。",
-    "en": "A draggable handle on a track picks a value from a continuous range, with the number and filled track following in real time. Ideal for magnitudes like volume, brightness or price ranges — more intuitive than a text box; supports tick marks, steps and a dual-handle range form."
+    "zh": "滑块让用户沿轨道拖动手柄来调整数值，手柄的位置和已填充的轨道同时表示当前大小。调节音量时，可以一边拖动一边查看音量数值，无需先想好具体数字再用键盘输入。",
+    "en": "A slider adjusts a value as you drag a thumb along a track. For volume, you can watch the value change instead of typing a number in advance."
   },
   "use_when": [
     {

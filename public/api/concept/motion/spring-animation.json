@@ -2,6 +2,7 @@
   "id": "spring-animation",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "弹簧动画",
     "en": "Spring Animation"
@@ -21,8 +22,8 @@
     "Physics"
   ],
   "description": {
-    "zh": "用弹簧物理（刚度、阻尼）驱动的运动：可冲过终点再回落稳定，也可临界阻尼稳稳停住。比固定缓动更有质量感与连续性，适合拖拽落位、开关拨动与强调出现。过冲幅度需克制，避免失控感。",
-    "en": "Motion driven by spring physics (stiffness, damping): it may overshoot and settle, or stop dead at critical damping. Compared with fixed easing it carries mass and continuity — good for drag snap-into-place, switch throws and emphatic entrances. Keep overshoot modest or it reads as broken."
+    "zh": "弹簧动画模拟物体受弹力和阻尼作用靠近目标的过程，既可以越过终点再回落，也可以平稳停下。示例用缓动曲线模拟不同手感，沿同一条轨道就能比较小球到达终点时的差别。",
+    "en": "Spring animation models how tension and damping guide motion toward a target. The demo uses easing curves to compare overshoot with a smooth stop."
   },
   "use_when": [
     {
