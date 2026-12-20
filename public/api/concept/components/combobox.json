@@ -2,6 +2,7 @@
   "id": "combobox",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "可搜索选择框",
     "en": "Combobox"
@@ -16,8 +17,8 @@
     "Form"
   ],
   "description": {
-    "zh": "把文本输入和候选选项组合在一起的选择组件。用户可以输入关键词缩小范围，再通过鼠标或键盘确定一个值。输入文本、当前高亮项和最终选中值是不同状态；当没有匹配项时，应解释结果并允许清空重选。它适合选项较多、用户又可能记得部分名称的场景。",
-    "en": "A text field paired with a list of suggestions. People type to narrow a set, then commit a value with pointer or keyboard. Typed text, the active suggestion and the committed selection are separate states. Provide a clear empty result and a way to clear the field when nothing matches."
+    "zh": "可搜索选择框把输入框和候选列表放在一起，让用户输入部分名称就能缩小选择范围。查找设计风格时，输入关键词只会筛选列表，点击候选项或按回车确认后才算选定。",
+    "en": "A combobox pairs a text field with a list of choices. Type part of a style name to narrow the list, then click a result or press Enter to select it."
   },
   "use_when": [
     {

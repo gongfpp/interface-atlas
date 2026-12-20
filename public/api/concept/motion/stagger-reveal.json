@@ -2,6 +2,7 @@
   "id": "stagger-reveal",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "逐项浮现",
     "en": "Stagger Reveal"
@@ -18,8 +19,8 @@
     "Entrance"
   ],
   "description": {
-    "zh": "一组元素不一起出现，而是按固定间隔依次淡入或上浮，像点名一样逐个到位。 间隔 40～120ms 即可让列表\"有秩序地醒来\"， 比整块淡入更有生命感，也比真实逐项加载等待感更低。",
-    "en": "Instead of appearing at once, a group of items enters one after another at a fixed interval — like roll call. A 40–120ms gap lets a list wake up in order: livelier than a single fade, less impatient than true sequential loading."
+    "zh": "逐项浮现让一组元素以短暂间隔依次淡入或上移，引导视线沿着列表往下看。即使所有数据都已就绪，任务卡片也可以错开出现，用户看到的先后顺序由动画控制。",
+    "en": "A staggered reveal starts each item a little later than the last. Task cards can fade in one by one even when all the data is already available."
   },
   "use_when": [
     {

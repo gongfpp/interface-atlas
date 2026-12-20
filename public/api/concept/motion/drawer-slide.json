@@ -2,6 +2,7 @@
   "id": "drawer-slide",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "抽屉滑入",
     "en": "Drawer Slide"
@@ -18,8 +19,8 @@
     "Overlay"
   ],
   "description": {
-    "zh": "面板从屏幕边缘（常为右侧或底部）滑入并带遮罩，像从抽屉里拉出来。 转场方向即空间隐喻：从边缘滑入表示\"叠加的临时层\"， 关闭时原路滑回，保持心智模型不换。",
-    "en": "A panel slides in from a screen edge — usually right or bottom — over a scrim, like pulling out a drawer. Direction carries the spatial metaphor: entering from the edge marks it as a temporary layer, and it exits back the same way, keeping the mental model intact."
+    "zh": "抽屉滑入让临时面板从屏幕边缘移入，关闭时沿原路退出，帮助用户看清面板与原页面的关系。打开筛选项时，面板可以从右侧或底部滑入，遮罩下仍能看到原来的页面。",
+    "en": "A drawer slides in from a screen edge and retreats the same way. A filter panel can enter from the right or bottom while the page stays visible behind it."
   },
   "use_when": [
     {

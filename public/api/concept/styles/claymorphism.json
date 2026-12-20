@@ -2,6 +2,7 @@
   "id": "claymorphism",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "黏土风",
     "en": "Claymorphism"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "把控件捏成软黏土的视觉语言：大圆角、柔和粉彩底色，双重阴影——向内的内 凹阴影加向外的膨胀投影——让元素像充了气的黏土块，圆润 饱满 软乎乎。 它是新拟物与 3D 卡通之间的一种手感化中间态。",
-    "en": "A visual language that molds controls from soft clay: generous radii on pastel grounds, with a double shadow — an inner concave plus an outer inflated drop — so elements feel like air-puffed clay: round, plump, squishable. A tactile middle ground between neumorphism and 3D cartoon."
+    "zh": "黏土风用大圆角、柔和的底色和内外阴影，让按钮看起来像手捏的彩色黏土。与从同色底板上微微凸起的新拟态相比，黏土风的轮廓更饱满，适合表现玩具般的立体感。",
+    "en": "Claymorphism uses rounded corners and layered shadows to make buttons look like soft clay. Its plump forms stand out more than neumorphic relief."
   },
   "use_when": [
     {

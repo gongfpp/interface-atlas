@@ -2,6 +2,7 @@
   "id": "swiss-style",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "瑞士风格",
     "en": "Swiss Style"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "以客观网格与排版传达信息的视觉语言：严密的数学网格、无衬线字体、左对齐、 黑白加一个强调色（经典为红），用留白与字号对比建立秩序。装饰被视为噪音， 设计的目标是让信息以最短的路径被读懂。",
-    "en": "A visual language of objective grids and typography: strict mathematical grids, sans-serif faces, flush-left setting, black and white plus one accent (classically red). Order comes from whitespace and type scale. Decoration is noise; the goal is information read along the shortest path."
+    "zh": "瑞士风格用严谨的网格、左对齐的无衬线文字和充足留白，让读者一眼看出信息层级。排版展览日程时，可以用字号区分标题与说明，只在关键日期上使用醒目的红色。",
+    "en": "Swiss design uses grids, left-aligned sans serif type and white space to guide reading. On a schedule, a red accent can highlight key dates."
   },
   "use_when": [
     {

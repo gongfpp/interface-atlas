@@ -2,6 +2,7 @@
   "id": "bauhaus",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "包豪斯",
     "en": "Bauhaus"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "用基础几何与三原色做构成游戏的视觉语言：圆 三角 方三种形状，红 黄 蓝 三原色加黑，不对称但平衡的构图，装饰服从功能。每一块色面与线条都参与 结构，海报像一场几何关系的研究。",
-    "en": "A visual language of playing composition with geometry: circle, triangle and square in primary red, yellow and blue plus black, asymmetric yet balanced. Decoration obeys function — every plane and line carries structure, and a poster reads as a study in geometric relations."
+    "zh": "包豪斯风格用圆形、三角形和方形搭配红黄蓝三原色，在不对称的画面里取得平衡。设计展览海报时，可以让色块划分信息区域，用几何图形的大小变化引导读者先看主题再看细节。",
+    "en": "Bauhaus design balances circles, triangles and squares in bold primary colors. On an exhibition poster, blocks of color group related details."
   },
   "use_when": [
     {

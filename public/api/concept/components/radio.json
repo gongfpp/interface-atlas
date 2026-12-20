@@ -2,6 +2,7 @@
   "id": "radio",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "单选框",
     "en": "Radio"
@@ -19,8 +20,8 @@
     "Input"
   ],
   "description": {
-    "zh": "用一组圆形按钮表示互斥选项，同组内只能选中一个且不可取消。 与复选框的核心区别是多选与单选；选中圆点用填充动画反馈， 选项少（2～5 个）时平铺展示比下拉选择效率更高。",
-    "en": "A set of circular buttons for mutually exclusive options — exactly one selected per group, never unset. The core contrast with checkboxes is single versus multi selection; the dot fills with animation on select, and with 2–5 options a visible radio group beats a dropdown."
+    "zh": "单选框把一组互斥选项同时列出来，选中新选项时会自动取消原来的选择。挑选订阅方案时，用户可以直接比较各档价格和功能，选项较少时比展开下拉选择框更方便。",
+    "en": "Radio buttons show mutually exclusive choices together. With only a few plans, users can compare prices and features without opening a dropdown."
   },
   "use_when": [
     {

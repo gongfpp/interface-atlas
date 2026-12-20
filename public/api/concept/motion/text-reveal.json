@@ -2,6 +2,7 @@
   "id": "text-reveal",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "文字显现",
     "en": "Text Reveal"
@@ -18,8 +19,8 @@
     "Text"
   ],
   "description": {
-    "zh": "把标题或段落按行、按词逐个显现，而不是整块淡入。文字\"被说出来\"的节奏感让信息有先后与分量， 常用于落地页首屏大标题、章节开场与滚动叙事， 通常进入视口时触发一次。",
-    "en": "Reveals a headline line by line or word by word instead of fading the whole block in. The spoken-rhythm staggering gives copy order and weight — a staple of landing-page hero titles, section intros and scrollytelling, usually triggered once on entering the viewport."
+    "zh": "文字显现把标题或段落拆成行、词或单字，按顺序露出文字来控制阅读节奏。落地页开场时，可以让每行标题从遮罩下方依次向上滑出，比整段同时淡入更容易突出每一句话。",
+    "en": "A text reveal brings words or lines into view in sequence. A landing page headline can slide up through a mask one line at a time to pace the opening."
   },
   "use_when": [
     {

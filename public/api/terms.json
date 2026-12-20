@@ -1184,6 +1184,7 @@
       "apiUrl": "/api/concept/components/accordion.json",
       "md": "/components/accordion.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "手风琴",
         "en": "Accordion"
@@ -1202,8 +1203,8 @@
         "Layout"
       ],
       "description": {
-        "zh": "由多个可折叠区块组成的垂直列表：点击标题展开内容、再点收起，可互斥（同时只开一项） 也可多开。用于在有限空间里收纳成组内容，让用户按需展开。",
-        "en": "A vertical list of collapsible sections: clicking a header expands its content and clicking again collapses it, either exclusively (one open at a time) or independently. Packs grouped content into limited space for on-demand expansion."
+        "zh": "手风琴把一组内容叠成纵向列表，点击每项标题就能在原处展开或收起详情。常见问题页可以只展开当前问题，也可以允许同时打开多条答案，方便读者来回对照。",
+        "en": "An accordion stacks sections under headings that open and close in place. An FAQ can show one answer at a time or keep several open for comparison."
       },
       "use_when": [
         {
@@ -3696,6 +3697,7 @@
       "apiUrl": "/api/concept/components/combobox.json",
       "md": "/components/combobox.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "可搜索选择框",
         "en": "Combobox"
@@ -3710,8 +3712,8 @@
         "Form"
       ],
       "description": {
-        "zh": "把文本输入和候选选项组合在一起的选择组件。用户可以输入关键词缩小范围，再通过鼠标或键盘确定一个值。输入文本、当前高亮项和最终选中值是不同状态；当没有匹配项时，应解释结果并允许清空重选。它适合选项较多、用户又可能记得部分名称的场景。",
-        "en": "A text field paired with a list of suggestions. People type to narrow a set, then commit a value with pointer or keyboard. Typed text, the active suggestion and the committed selection are separate states. Provide a clear empty result and a way to clear the field when nothing matches."
+        "zh": "可搜索选择框把输入框和候选列表放在一起，让用户输入部分名称就能缩小选择范围。查找设计风格时，输入关键词只会筛选列表，点击候选项或按回车确认后才算选定。",
+        "en": "A combobox pairs a text field with a list of choices. Type part of a style name to narrow the list, then click a result or press Enter to select it."
       },
       "use_when": [
         {
@@ -4278,6 +4280,7 @@
       "apiUrl": "/api/concept/components/drawer.json",
       "md": "/components/drawer.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "抽屉",
         "en": "Drawer"
@@ -4296,8 +4299,8 @@
         "Navigation"
       ],
       "description": {
-        "zh": "从屏幕边缘（多为右侧或左侧）滑入、通常带遮罩的面板。比模态框轻：能承载较长内容又不离开当前页面， 关闭后原样回到上下文；移动端常以左滑导航或底部抽屉的形式出现。",
-        "en": "A panel that slides in from a screen edge (usually right or left), usually with a backdrop. Lighter than a modal: it carries longer content without leaving the page, and closing restores the original context. On mobile it appears as a nav drawer or a bottom sheet."
+        "zh": "抽屉是从屏幕边缘打开的临时面板，让用户留在当前页面查看详情或处理任务。浏览订单列表时，可以在侧边打开一笔订单的详情，关闭面板后继续查看原来的列表。",
+        "en": "A drawer opens a panel at the edge of the screen without leaving the page. Inspect an order in the side panel, then close it to resume browsing the list."
       },
       "use_when": [
         {
@@ -4498,6 +4501,7 @@
       "apiUrl": "/api/concept/components/dropdown.json",
       "md": "/components/dropdown.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "下拉菜单",
         "en": "Dropdown"
@@ -4519,8 +4523,8 @@
         "en": "Dropdown Menus vs Native Select with Examples"
       },
       "description": {
-        "zh": "由触发按钮就近弹出的一组操作菜单，用于收纳次要操作，保持界面整洁。 典型形态是「···」更多按钮；面板带阴影浮于内容之上，点击菜单项即执行并关闭， 危险操作以红色项与分隔线隔离。",
-        "en": "A menu of actions popping near its trigger to tuck away secondary operations and keep the interface tidy — the classic form being a \"···\" more button. The panel floats over content with a shadow; picking an item executes and closes, and destructive actions sit isolated below a divider in red."
+        "zh": "下拉菜单在触发按钮旁列出一组可执行的操作，让不常用的命令随手可得。文件旁的更多菜单可以收纳重命名、创建副本和归档等命令，点击命令就能对当前文件执行操作。",
+        "en": "A dropdown menu lists actions beside a trigger button. A file menu offers commands like Rename and Archive, while a select sets a form value."
       },
       "use_when": [
         {
@@ -7552,6 +7556,7 @@
       "apiUrl": "/api/concept/components/radio.json",
       "md": "/components/radio.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "单选框",
         "en": "Radio"
@@ -7569,8 +7574,8 @@
         "Input"
       ],
       "description": {
-        "zh": "用一组圆形按钮表示互斥选项，同组内只能选中一个且不可取消。 与复选框的核心区别是多选与单选；选中圆点用填充动画反馈， 选项少（2～5 个）时平铺展示比下拉选择效率更高。",
-        "en": "A set of circular buttons for mutually exclusive options — exactly one selected per group, never unset. The core contrast with checkboxes is single versus multi selection; the dot fills with animation on select, and with 2–5 options a visible radio group beats a dropdown."
+        "zh": "单选框把一组互斥选项同时列出来，选中新选项时会自动取消原来的选择。挑选订阅方案时，用户可以直接比较各档价格和功能，选项较少时比展开下拉选择框更方便。",
+        "en": "Radio buttons show mutually exclusive choices together. With only a few plans, users can compare prices and features without opening a dropdown."
       },
       "use_when": [
         {
@@ -8128,6 +8133,7 @@
       "apiUrl": "/api/concept/components/select.json",
       "md": "/components/select.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "下拉选择",
         "en": "Select"
@@ -8145,8 +8151,8 @@
         "Input"
       ],
       "description": {
-        "zh": "用收起的单行控件承载一组互斥选项，点击展开面板后选择其一，选中值常驻显示在触发器上。 比 radio 更省空间，适合选项多于 5 个的场景；面板支持滚动、分组或搜索，选择即关闭。",
-        "en": "A collapsed single-line control holding a set of mutually exclusive options; expanding the panel reveals them and the chosen value stays on the trigger. More space-efficient than radios, suited to more than 5 options; the panel can scroll, group or search, and picking one closes it."
+        "zh": "下拉选择把一组选项收在单行控件里，展开选中一项后，控件会显示当前值。设置时区时，它比平铺所有城市的单选框更省空间，也方便用户在列表收起后核对已选城市。",
+        "en": "A select shows the current value in a compact field and opens a list of choices. For time zones, it saves space compared with a row of radio buttons."
       },
       "use_when": [
         {
@@ -9209,6 +9215,7 @@
       "apiUrl": "/api/concept/components/switch.json",
       "md": "/components/switch.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "开关",
         "en": "Switch"
@@ -9226,8 +9233,8 @@
         "Input"
       ],
       "description": {
-        "zh": "用滑轨上的圆形滑块表示二元设置的开与关，拨动立即生效，无需确认。 滑块位移与轨道变色同时反馈状态，右侧或内嵌「开 / 关」文字辅助辨认， 是设置页的标准控件。",
-        "en": "A thumb sliding on a track represents a binary setting that takes effect immediately, no confirmation needed. Thumb travel and track color change together signal the state, with an on/off text hint beside or inside — the standard control of settings pages."
+        "zh": "开关用滑块的位置表示一项设置是否开启，拨动后立即生效，无需另点保存。推送通知和自动保存都适合用开关，如果需要等整张表单提交后才应用修改，可以改用复选框。",
+        "en": "A switch turns a setting on or off immediately. Use it for push notifications or autosave, and use a checkbox for changes that wait for submission."
       },
       "use_when": [
         {
@@ -9649,6 +9656,7 @@
       "apiUrl": "/api/concept/components/tabs.json",
       "md": "/components/tabs.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "标签页",
         "en": "Tabs"
@@ -9666,8 +9674,8 @@
         "Layout"
       ],
       "description": {
-        "zh": "用一排可切换的标签把同一区域的内容分成互斥视图：标签头常驻可点击，仅当前 标签对应的面板可见，其余隐藏。适合把高度相关的几类内容压缩在同一区域内 就地切换，避免整页跳转。键盘上用左右方向键在标签间移动，是可访问性的经典范例。",
-        "en": "A row of switchable labels that divide one region into mutually exclusive views: the tab headers stay visible and clickable, and only the active tab's panel shows while the rest stay hidden. Packs several tightly related contents into one area to switch in place instead of full-page navigation. Arrow-key navigation between tabs makes it a classic accessibility showcase."
+        "zh": "标签页把相关内容放在同一区域，每次只显示当前标签对应的面板，切换时标签栏保持可见。查看项目时，可以在项目概览、最近动态和设计文件之间切换，无需离开当前页面。",
+        "en": "Tabs show one panel at a time beneath a persistent row of labels. Switch between a project overview, recent activity and design files on the same page."
       },
       "use_when": [
         {
@@ -15187,6 +15195,7 @@
       "apiUrl": "/api/concept/motion/accordion-expand.json",
       "md": "/motion/accordion-expand.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "手风琴展开",
         "en": "Accordion Expand"
@@ -15203,8 +15212,8 @@
         "Disclosure"
       ],
       "description": {
-        "zh": "点击标题后内容区在高度方向展开或收起，像手风琴风箱。 关键是用 grid-template-rows 从 0fr 到 1fr 的高度动画， 让内容\"推开来\"而不是瞬间出现， 同时箭头旋转呼应状态。",
-        "en": "Tapping a header expands or collapses the content vertically, like a bellows. The crux is animating grid-template-rows from 0fr to 1fr so content unfolds instead of popping in, with the chevron rotating in sync."
+        "zh": "手风琴展开是点击标题后让内容区逐渐增高、再次点击时逐渐收起的动效。常见问题列表里，答案展开时会把下方问题往下推，标题旁的箭头也随之转动，提示这一项当前的状态。",
+        "en": "An accordion animation expands or collapses a section below its heading. In an FAQ, the answer pushes later questions down as the arrow turns."
       },
       "use_when": [
         {
@@ -15508,6 +15517,7 @@
       "apiUrl": "/api/concept/motion/drawer-slide.json",
       "md": "/motion/drawer-slide.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "抽屉滑入",
         "en": "Drawer Slide"
@@ -15524,8 +15534,8 @@
         "Overlay"
       ],
       "description": {
-        "zh": "面板从屏幕边缘（常为右侧或底部）滑入并带遮罩，像从抽屉里拉出来。 转场方向即空间隐喻：从边缘滑入表示\"叠加的临时层\"， 关闭时原路滑回，保持心智模型不换。",
-        "en": "A panel slides in from a screen edge — usually right or bottom — over a scrim, like pulling out a drawer. Direction carries the spatial metaphor: entering from the edge marks it as a temporary layer, and it exits back the same way, keeping the mental model intact."
+        "zh": "抽屉滑入让临时面板从屏幕边缘移入，关闭时沿原路退出，帮助用户看清面板与原页面的关系。打开筛选项时，面板可以从右侧或底部滑入，遮罩下仍能看到原来的页面。",
+        "en": "A drawer slides in from a screen edge and retreats the same way. A filter panel can enter from the right or bottom while the page stays visible behind it."
       },
       "use_when": [
         {
@@ -17672,6 +17682,7 @@
       "apiUrl": "/api/concept/motion/scroll-driven-animation.json",
       "md": "/motion/scroll-driven-animation.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "滚动驱动动画",
         "en": "Scroll-driven Animation"
@@ -17690,8 +17701,8 @@
         "Scroll"
       ],
       "description": {
-        "zh": "动画进度绑定滚动位置而非时间：滚到哪、动到哪，可来回擦洗。能做滚动进度条、随滚动展开的叙事与视差层。与滚动显现不同，它不是触发后播完，而是由滚动位置精确擦洗进度。",
-        "en": "Animation progress is tied to scroll position rather than time: scrub to where you want, even backwards. It powers scroll-linked progress bars, scroll-unfurled storytelling and parallax layers. Unlike scroll reveal it does not play once after a trigger — scroll position scrubs the timeline."
+        "zh": "滚动驱动动画把播放进度直接绑定到滚动位置，向回滚动时动画也跟着倒退。阅读长文时，顶部进度条随阅读位置伸缩，而滚动显现通常在内容进入视口后自行播完。",
+        "en": "Scroll-driven animation ties progress to scroll position. A reading bar shrinks as you scroll back up, while a scroll reveal can play on its own."
       },
       "use_when": [
         {
@@ -17849,6 +17860,7 @@
       "apiUrl": "/api/concept/motion/scroll-reveal.json",
       "md": "/motion/scroll-reveal.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "滚动显现",
         "en": "Scroll Reveal"
@@ -17866,8 +17878,8 @@
         "Scroll"
       ],
       "description": {
-        "zh": "元素滚动进入视口时才播放淡入、上浮或滑入动画，之前保持隐藏或占位。 把\"一次性呈现全部内容\"变成\"随阅读节奏逐段揭示\"，让长页面的信息 更有秩序感。通常由 IntersectionObserver 触发，只播一次。",
-        "en": "Elements stay hidden until they enter the viewport, then play a fade, rise or slide-in — once. It replaces \"dump everything at once\" with content revealed at the pace of reading, giving long pages a sense of order. Usually triggered by IntersectionObserver."
+        "zh": "滚动显现是在内容进入视口时触发淡入或上浮，让长页面的各段内容随阅读依次出现。比如标题进入画面后，说明和按钮可以接着浮现，即使用户停止滚动，动画也能播完。",
+        "en": "A scroll reveal starts when content enters the viewport. A heading, description and button can fade in one after another even if scrolling stops."
       },
       "use_when": [
         {
@@ -18009,6 +18021,7 @@
       "apiUrl": "/api/concept/motion/shared-element-transition.json",
       "md": "/motion/shared-element-transition.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "共享元素转场",
         "en": "Shared Element Transition"
@@ -18025,8 +18038,8 @@
         "Transition"
       ],
       "description": {
-        "zh": "列表里的缩略图或卡片在打开详情时\"飞\"成详情页主图—— 同一个元素跨两个视图连续运动， 而不是各自出现。 元素身份在转场中保持连续， 是最强的上下文延续。",
-        "en": "A thumbnail in a list \"flies\" into the hero of the detail view — the same element moving continuously across two states instead of both views fading. Identity stays continuous through the transition: the strongest form of context preservation."
+        "zh": "共享元素转场让同一个视觉元素在两个视图之间连续移动或缩放，帮助用户看清新内容来自哪里。打开列表卡片时，卡片可以放大成详情面板，关闭时再缩回列表中的原位置。",
+        "en": "A shared element transition keeps one object in view as the scene changes. A list card grows into a detail panel and shrinks back when closed."
       },
       "use_when": [
         {
@@ -18347,6 +18360,7 @@
       "apiUrl": "/api/concept/motion/stagger-reveal.json",
       "md": "/motion/stagger-reveal.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "逐项浮现",
         "en": "Stagger Reveal"
@@ -18363,8 +18377,8 @@
         "Entrance"
       ],
       "description": {
-        "zh": "一组元素不一起出现，而是按固定间隔依次淡入或上浮，像点名一样逐个到位。 间隔 40～120ms 即可让列表\"有秩序地醒来\"， 比整块淡入更有生命感，也比真实逐项加载等待感更低。",
-        "en": "Instead of appearing at once, a group of items enters one after another at a fixed interval — like roll call. A 40–120ms gap lets a list wake up in order: livelier than a single fade, less impatient than true sequential loading."
+        "zh": "逐项浮现让一组元素以短暂间隔依次淡入或上移，引导视线沿着列表往下看。即使所有数据都已就绪，任务卡片也可以错开出现，用户看到的先后顺序由动画控制。",
+        "en": "A staggered reveal starts each item a little later than the last. Task cards can fade in one by one even when all the data is already available."
       },
       "use_when": [
         {
@@ -18509,6 +18523,7 @@
       "apiUrl": "/api/concept/motion/text-reveal.json",
       "md": "/motion/text-reveal.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "文字显现",
         "en": "Text Reveal"
@@ -18525,8 +18540,8 @@
         "Text"
       ],
       "description": {
-        "zh": "把标题或段落按行、按词逐个显现，而不是整块淡入。文字\"被说出来\"的节奏感让信息有先后与分量， 常用于落地页首屏大标题、章节开场与滚动叙事， 通常进入视口时触发一次。",
-        "en": "Reveals a headline line by line or word by word instead of fading the whole block in. The spoken-rhythm staggering gives copy order and weight — a staple of landing-page hero titles, section intros and scrollytelling, usually triggered once on entering the viewport."
+        "zh": "文字显现把标题或段落拆成行、词或单字，按顺序露出文字来控制阅读节奏。落地页开场时，可以让每行标题从遮罩下方依次向上滑出，比整段同时淡入更容易突出每一句话。",
+        "en": "A text reveal brings words or lines into view in sequence. A landing page headline can slide up through a mask one line at a time to pace the opening."
       },
       "use_when": [
         {
@@ -18836,6 +18851,7 @@
       "apiUrl": "/api/concept/motion/view-transition.json",
       "md": "/motion/view-transition.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "视图过渡",
         "en": "View Transition"
@@ -18853,8 +18869,8 @@
         "Navigation"
       ],
       "description": {
-        "zh": "用浏览器原生 View Transitions API 在页面状态切换时做平滑过渡：旧视图淡出、新视图淡入，关键元素可共享形变。它把状态跳变藏进连续的空间叙事，让\"换了一屏\"读起来像\"移了一步\"，而不是硬切。",
-        "en": "A browser-native transition between page states via the View Transitions API: the old view fades out, the new one fades in, and key elements can morph as shared targets. It hides the jump inside continuous spatial narrative so \"a new screen\" reads as \"one step over\" rather than a hard cut."
+        "zh": "视图过渡用淡入淡出或滑动衔接新旧画面，让用户看清页面状态的切换。比如从列表打开详情时，可以让旧视图逐渐淡出、新视图同时淡入，无需指定某张卡片作为共享元素。",
+        "en": "A view transition connects two screen states with a fade or slide. A list can crossfade into a detail view without animating an individual card."
       },
       "use_when": [
         {
@@ -29057,6 +29073,7 @@
       "apiUrl": "/api/concept/styles/art-deco.json",
       "md": "/styles/art-deco.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "装饰艺术",
         "en": "Art Deco"
@@ -29072,8 +29089,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "以几何秩序、对称构图、放射线和阶梯轮廓构成鲜明装饰感的视觉语言。网页中的现代演绎常使用深色底、金属色细线和展示字体，强调仪式感与主次节奏。装饰应集中于标题、边框和关键视觉；正文、表单和导航仍需保留简洁清楚的阅读与操作方式。",
-        "en": "A decorative visual language built from geometry, symmetry, radiating lines and stepped forms. A contemporary web interpretation often pairs dark surfaces with metallic hairlines and display typography. Concentrate decoration in headings, frames and key visuals while keeping body text, forms and navigation straightforward."
+        "zh": "装饰艺术风格用对称构图、放射线和阶梯轮廓组织画面，常在深色背景上用金属色细线勾边。爵士晚宴邀请页可以用线框突出活动标题，给日期和预约选项留出清晰的阅读空间。",
+        "en": "Art Deco pairs symmetry with sunbursts and stepped outlines. On a jazz invitation, fine metallic lines frame the title and leave dates easy to read."
       },
       "use_when": [
         {
@@ -29623,6 +29640,7 @@
       "apiUrl": "/api/concept/styles/bauhaus.json",
       "md": "/styles/bauhaus.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "包豪斯",
         "en": "Bauhaus"
@@ -29642,8 +29660,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "用基础几何与三原色做构成游戏的视觉语言：圆 三角 方三种形状，红 黄 蓝 三原色加黑，不对称但平衡的构图，装饰服从功能。每一块色面与线条都参与 结构，海报像一场几何关系的研究。",
-        "en": "A visual language of playing composition with geometry: circle, triangle and square in primary red, yellow and blue plus black, asymmetric yet balanced. Decoration obeys function — every plane and line carries structure, and a poster reads as a study in geometric relations."
+        "zh": "包豪斯风格用圆形、三角形和方形搭配红黄蓝三原色，在不对称的画面里取得平衡。设计展览海报时，可以让色块划分信息区域，用几何图形的大小变化引导读者先看主题再看细节。",
+        "en": "Bauhaus design balances circles, triangles and squares in bold primary colors. On an exhibition poster, blocks of color group related details."
       },
       "use_when": [
         {
@@ -30613,6 +30631,7 @@
       "apiUrl": "/api/concept/styles/claymorphism.json",
       "md": "/styles/claymorphism.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "黏土风",
         "en": "Claymorphism"
@@ -30632,8 +30651,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "把控件捏成软黏土的视觉语言：大圆角、柔和粉彩底色，双重阴影——向内的内 凹阴影加向外的膨胀投影——让元素像充了气的黏土块，圆润 饱满 软乎乎。 它是新拟物与 3D 卡通之间的一种手感化中间态。",
-        "en": "A visual language that molds controls from soft clay: generous radii on pastel grounds, with a double shadow — an inner concave plus an outer inflated drop — so elements feel like air-puffed clay: round, plump, squishable. A tactile middle ground between neumorphism and 3D cartoon."
+        "zh": "黏土风用大圆角、柔和的底色和内外阴影，让按钮看起来像手捏的彩色黏土。与从同色底板上微微凸起的新拟态相比，黏土风的轮廓更饱满，适合表现玩具般的立体感。",
+        "en": "Claymorphism uses rounded corners and layered shadows to make buttons look like soft clay. Its plump forms stand out more than neumorphic relief."
       },
       "use_when": [
         {
@@ -33242,6 +33261,7 @@
       "apiUrl": "/api/concept/styles/memphis.json",
       "md": "/styles/memphis.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "孟菲斯风格",
         "en": "Memphis Design"
@@ -33261,8 +33281,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "反功能主义的后现代视觉语言：波浪线 圆点 锯齿 斑点等天真涂鸦元素，与高饱和 撞色、黑色粗描边一起铺满画面，故意打破网格与秩序。它拥抱廉价与热闹，用 \"丑得快乐\"对抗优雅的现代主义。",
-        "en": "The postmodern anti-functionalist language: squiggles, dots, zigzags and confetti spots in saturated clashing colors with bold black outlines, deliberately breaking grids and order. It embraces the cheap and the festive — happily ugly against modernist good taste."
+        "zh": "孟菲斯风格把波点、波浪线和醒目的撞色放在一起，用粗黑描边和错位投影打破规整的排列。与同样使用几何图形的包豪斯相比，它常让涂鸦穿插在色块之间，营造活泼的节奏。",
+        "en": "Memphis design mixes dots, squiggles and clashing colors with bold outlines. Unlike Bauhaus geometry, its playful patterns often break the grid."
       },
       "use_when": [
         {
@@ -34246,6 +34266,7 @@
       "apiUrl": "/api/concept/styles/neumorphism.json",
       "md": "/styles/neumorphism.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "新拟态",
         "en": "Neumorphism"
@@ -34261,8 +34282,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "通过同色背景上的明暗双阴影表现凸起和凹陷的界面风格。元素像从同一块柔软材质中压出，适合少量控件的展示场景。它的视觉边界较弱，因此不能只靠阴影表达可点击、选中或禁用状态；需要明确文字、焦点轮廓与足够对比，并为深色主题重新计算阴影。",
-        "en": "A soft relief style that uses paired light and dark shadows on similarly colored surfaces. Controls appear pressed into or raised from a shared material. It works best with a small number of elements. Shadows alone cannot communicate interactivity, selection or disabled states; retain labels, visible focus and sufficient contrast."
+        "zh": "新拟态用一明一暗两道阴影，让控件看起来像从同色面板上隆起或向内凹陷。设计播放器时，可以用这种浮雕效果表现按键深浅，同时用图标和文字明确区分播放与暂停状态。",
+        "en": "Neumorphism pairs light and dark shadows to raise or inset controls on a matching surface. On a player, icons help distinguish play from pause."
       },
       "use_when": [
         {
@@ -35656,6 +35677,7 @@
       "apiUrl": "/api/concept/styles/skeuomorphism.json",
       "md": "/styles/skeuomorphism.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "拟物化",
         "en": "Skeuomorphism"
@@ -35675,8 +35697,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "用现实世界的材质与物理形态表示数字控件的视觉语言：皮革缝线、木质纹理、拉丝 金属、玻璃光泽，按钮做成可以按压的实体，开关做成拨杆。界面元件拥有高光、 投影与倒角，\"看起来像什么\"直接暗示\"能怎么用\"。",
-        "en": "A visual language that borrows real-world materials and physical forms for digital controls: leather stitching, wood grain, brushed metal, glass gloss. Buttons look pressable, switches look like levers — highlights, shadows and bevels make \"what it looks like\" teach \"how it works\"."
+        "zh": "拟物化把皮革纹理、玻璃光泽等材质细节用在数字控件上，借熟悉的外观提示操作方式。与同色浮雕般的新拟态相比，拟物按钮更像实体键，边缘高光和底部投影凸显按压深度。",
+        "en": "Skeuomorphism borrows real materials and shapes to suggest how controls work. A beveled button with a glossy rim invites a press like a physical key."
       },
       "use_when": [
         {
@@ -35975,6 +35997,7 @@
       "apiUrl": "/api/concept/styles/swiss-style.json",
       "md": "/styles/swiss-style.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "瑞士风格",
         "en": "Swiss Style"
@@ -35994,8 +36017,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "以客观网格与排版传达信息的视觉语言：严密的数学网格、无衬线字体、左对齐、 黑白加一个强调色（经典为红），用留白与字号对比建立秩序。装饰被视为噪音， 设计的目标是让信息以最短的路径被读懂。",
-        "en": "A visual language of objective grids and typography: strict mathematical grids, sans-serif faces, flush-left setting, black and white plus one accent (classically red). Order comes from whitespace and type scale. Decoration is noise; the goal is information read along the shortest path."
+        "zh": "瑞士风格用严谨的网格、左对齐的无衬线文字和充足留白，让读者一眼看出信息层级。排版展览日程时，可以用字号区分标题与说明，只在关键日期上使用醒目的红色。",
+        "en": "Swiss design uses grids, left-aligned sans serif type and white space to guide reading. On a schedule, a red accent can highlight key dates."
       },
       "use_when": [
         {
@@ -36265,6 +36288,7 @@
       "apiUrl": "/api/concept/styles/vaporwave.json",
       "md": "/styles/vaporwave.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "蒸汽波",
         "en": "Vaporwave"
@@ -36284,8 +36308,8 @@
         "Visual Language"
       ],
       "description": {
-        "zh": "用霓虹粉紫青、透视网格地平线、镀铬 3D 字与棕榈树剪影表示「消费主义怀旧」的视觉语言。 拼贴 80-90 年代商场、早期 CGI 与故障信号，甜腻、迷幻、又带着空洞的乐观。",
-        "en": "Neon pink-cyan-purple, a perspective grid horizon, retro 3D chrome type and palm silhouettes as consumer-nostalgia look. It collages 80s-90s mall culture, early CGI and signal glitch — sweet, hazy, hollowly optimistic."
+        "zh": "蒸汽波用粉紫色渐变、镀铬立体字和延伸到地平线的透视网格，营造早期电脑图形的怀旧感。设计复古音乐封面时，棕榈树剪影配上霓虹色天空，能让画面像一张虚构的度假明信片。",
+        "en": "Vaporwave combines neon pastels, chrome type and perspective grids to evoke early computer graphics. Palm silhouettes give album art a dreamy retro feel."
       },
       "use_when": [
         {

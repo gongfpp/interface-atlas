@@ -2,6 +2,7 @@
   "id": "memphis",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "孟菲斯风格",
     "en": "Memphis Design"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "反功能主义的后现代视觉语言：波浪线 圆点 锯齿 斑点等天真涂鸦元素，与高饱和 撞色、黑色粗描边一起铺满画面，故意打破网格与秩序。它拥抱廉价与热闹，用 \"丑得快乐\"对抗优雅的现代主义。",
-    "en": "The postmodern anti-functionalist language: squiggles, dots, zigzags and confetti spots in saturated clashing colors with bold black outlines, deliberately breaking grids and order. It embraces the cheap and the festive — happily ugly against modernist good taste."
+    "zh": "孟菲斯风格把波点、波浪线和醒目的撞色放在一起，用粗黑描边和错位投影打破规整的排列。与同样使用几何图形的包豪斯相比，它常让涂鸦穿插在色块之间，营造活泼的节奏。",
+    "en": "Memphis design mixes dots, squiggles and clashing colors with bold outlines. Unlike Bauhaus geometry, its playful patterns often break the grid."
   },
   "use_when": [
     {

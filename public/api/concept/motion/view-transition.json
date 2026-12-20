@@ -2,6 +2,7 @@
   "id": "view-transition",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "视图过渡",
     "en": "View Transition"
@@ -19,8 +20,8 @@
     "Navigation"
   ],
   "description": {
-    "zh": "用浏览器原生 View Transitions API 在页面状态切换时做平滑过渡：旧视图淡出、新视图淡入，关键元素可共享形变。它把状态跳变藏进连续的空间叙事，让\"换了一屏\"读起来像\"移了一步\"，而不是硬切。",
-    "en": "A browser-native transition between page states via the View Transitions API: the old view fades out, the new one fades in, and key elements can morph as shared targets. It hides the jump inside continuous spatial narrative so \"a new screen\" reads as \"one step over\" rather than a hard cut."
+    "zh": "视图过渡用淡入淡出或滑动衔接新旧画面，让用户看清页面状态的切换。比如从列表打开详情时，可以让旧视图逐渐淡出、新视图同时淡入，无需指定某张卡片作为共享元素。",
+    "en": "A view transition connects two screen states with a fade or slide. A list can crossfade into a detail view without animating an individual card."
   },
   "use_when": [
     {

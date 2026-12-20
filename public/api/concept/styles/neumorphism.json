@@ -2,6 +2,7 @@
   "id": "neumorphism",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "新拟态",
     "en": "Neumorphism"
@@ -17,8 +18,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "通过同色背景上的明暗双阴影表现凸起和凹陷的界面风格。元素像从同一块柔软材质中压出，适合少量控件的展示场景。它的视觉边界较弱，因此不能只靠阴影表达可点击、选中或禁用状态；需要明确文字、焦点轮廓与足够对比，并为深色主题重新计算阴影。",
-    "en": "A soft relief style that uses paired light and dark shadows on similarly colored surfaces. Controls appear pressed into or raised from a shared material. It works best with a small number of elements. Shadows alone cannot communicate interactivity, selection or disabled states; retain labels, visible focus and sufficient contrast."
+    "zh": "新拟态用一明一暗两道阴影，让控件看起来像从同色面板上隆起或向内凹陷。设计播放器时，可以用这种浮雕效果表现按键深浅，同时用图标和文字明确区分播放与暂停状态。",
+    "en": "Neumorphism pairs light and dark shadows to raise or inset controls on a matching surface. On a player, icons help distinguish play from pause."
   },
   "use_when": [
     {

@@ -2,6 +2,7 @@
   "id": "shared-element-transition",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "共享元素转场",
     "en": "Shared Element Transition"
@@ -18,8 +19,8 @@
     "Transition"
   ],
   "description": {
-    "zh": "列表里的缩略图或卡片在打开详情时\"飞\"成详情页主图—— 同一个元素跨两个视图连续运动， 而不是各自出现。 元素身份在转场中保持连续， 是最强的上下文延续。",
-    "en": "A thumbnail in a list \"flies\" into the hero of the detail view — the same element moving continuously across two states instead of both views fading. Identity stays continuous through the transition: the strongest form of context preservation."
+    "zh": "共享元素转场让同一个视觉元素在两个视图之间连续移动或缩放，帮助用户看清新内容来自哪里。打开列表卡片时，卡片可以放大成详情面板，关闭时再缩回列表中的原位置。",
+    "en": "A shared element transition keeps one object in view as the scene changes. A list card grows into a detail panel and shrinks back when closed."
   },
   "use_when": [
     {

@@ -2,6 +2,7 @@
   "id": "select",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "下拉选择",
     "en": "Select"
@@ -19,8 +20,8 @@
     "Input"
   ],
   "description": {
-    "zh": "用收起的单行控件承载一组互斥选项，点击展开面板后选择其一，选中值常驻显示在触发器上。 比 radio 更省空间，适合选项多于 5 个的场景；面板支持滚动、分组或搜索，选择即关闭。",
-    "en": "A collapsed single-line control holding a set of mutually exclusive options; expanding the panel reveals them and the chosen value stays on the trigger. More space-efficient than radios, suited to more than 5 options; the panel can scroll, group or search, and picking one closes it."
+    "zh": "下拉选择把一组选项收在单行控件里，展开选中一项后，控件会显示当前值。设置时区时，它比平铺所有城市的单选框更省空间，也方便用户在列表收起后核对已选城市。",
+    "en": "A select shows the current value in a compact field and opens a list of choices. For time zones, it saves space compared with a row of radio buttons."
   },
   "use_when": [
     {

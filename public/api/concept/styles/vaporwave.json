@@ -2,6 +2,7 @@
   "id": "vaporwave",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "蒸汽波",
     "en": "Vaporwave"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "用霓虹粉紫青、透视网格地平线、镀铬 3D 字与棕榈树剪影表示「消费主义怀旧」的视觉语言。 拼贴 80-90 年代商场、早期 CGI 与故障信号，甜腻、迷幻、又带着空洞的乐观。",
-    "en": "Neon pink-cyan-purple, a perspective grid horizon, retro 3D chrome type and palm silhouettes as consumer-nostalgia look. It collages 80s-90s mall culture, early CGI and signal glitch — sweet, hazy, hollowly optimistic."
+    "zh": "蒸汽波用粉紫色渐变、镀铬立体字和延伸到地平线的透视网格，营造早期电脑图形的怀旧感。设计复古音乐封面时，棕榈树剪影配上霓虹色天空，能让画面像一张虚构的度假明信片。",
+    "en": "Vaporwave combines neon pastels, chrome type and perspective grids to evoke early computer graphics. Palm silhouettes give album art a dreamy retro feel."
   },
   "use_when": [
     {

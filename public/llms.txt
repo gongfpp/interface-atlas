@@ -11,7 +11,7 @@
 
 ## Concepts
 
-- [Accordion / 手风琴](/api/concept/components/accordion.json): 由多个可折叠区块组成的垂直列表：点击标题展开内容、再点收起，可互斥（同时只开一项） 也可多开。用于在有限空间里收纳成组内容，让用户按需展开。
+- [Accordion / 手风琴](/api/concept/components/accordion.json): 手风琴把一组内容叠成纵向列表，点击每项标题就能在原处展开或收起详情。常见问题页可以只展开当前问题，也可以允许同时打开多条答案，方便读者来回对照。
 - [Alert / 警告提示](/api/concept/components/alert.json): 嵌在页面流内、带状态色底色的横条，用于必须被看见的消息：错误、警告、重要通知。 它占据文档流而不是覆盖内容，通常常驻直到问题被处理或用户手动关闭。
 - [Avatar / 头像](/api/concept/components/avatar.json): 头像是代表用户或组织的小图，帮助读者在成员列表或评论里快速认出同一个人。没有照片时可以用姓名首字母占位，旁边的状态点则用来区分在线、忙碌和离线。
 - [Badge / 徽标](/api/concept/components/badge.json): 附着在元素角落或行内的小型状态标记：圆点、数字计数或短文字标签。用于表达未读数量、 状态（新、已废弃）或分类；不参与交互，视觉上从属于宿主元素。
@@ -22,11 +22,11 @@
 - [Carousel / 轮播](/api/concept/components/carousel.json): 用水平滑动的轨道展示一组内容，同一时刻只突出一项，其余滑出视野或露出边缘作暗示。通过分页点、 箭头或自动播放切换，常用于首屏 Banner、图片画廊与推荐位。适
 - [Checkbox / 复选框](/api/concept/components/checkbox.json): 复选框让用户分别勾选或取消多个选项，适合同时选择多项任务。任务清单中，如果只勾选了部分任务，顶部的全选框可以显示一条短横线，表示当前处于半选状态。
 - [Color Picker / 色彩选择器](/api/concept/components/color-picker.json): 用于选定颜色值的控件，形式包括色板网格、渐变取色区加色相滑杆，或直接调用系统取色器。输出十六进制、RGB 或 OKLCH 等颜色值，常与文本输入、透明度滑杆组合
-- [Combobox / 可搜索选择框](/api/concept/components/combobox.json): 把文本输入和候选选项组合在一起的选择组件。用户可以输入关键词缩小范围，再通过鼠标或键盘确定一个值。输入文本、当前高亮项和最终选中值是不同状态；当没有匹配项时，应
+- [Combobox / 可搜索选择框](/api/concept/components/combobox.json): 可搜索选择框把输入框和候选列表放在一起，让用户输入部分名称就能缩小选择范围。查找设计风格时，输入关键词只会筛选列表，点击候选项或按回车确认后才算选定。
 - [Command Palette / 命令面板](/api/concept/components/command-palette.json): 用快捷键（⌘K / Ctrl+K）唤出的浮动搜索面板：输入即筛选命令、页面或内容， 键盘上下选择、回车执行。macOS Spotlight 把它带入大众视野， 
 - [Date Picker / 日期选择器](/api/concept/components/date-picker.json): 用日历网格选择日期的复合控件，通常由输入框触发弹出，也常内嵌展示。 头部提供年月切换，网格按周排列日期并高亮今天与选中日； 范围形态用两个日期夹出区间。避免手输
-- [Drawer / 抽屉](/api/concept/components/drawer.json): 从屏幕边缘（多为右侧或左侧）滑入、通常带遮罩的面板。比模态框轻：能承载较长内容又不离开当前页面， 关闭后原样回到上下文；移动端常以左滑导航或底部抽屉的形式出现。
-- [Dropdown / 下拉菜单](/api/concept/components/dropdown.json): 由触发按钮就近弹出的一组操作菜单，用于收纳次要操作，保持界面整洁。 典型形态是「···」更多按钮；面板带阴影浮于内容之上，点击菜单项即执行并关闭， 危险操作以红
+- [Drawer / 抽屉](/api/concept/components/drawer.json): 抽屉是从屏幕边缘打开的临时面板，让用户留在当前页面查看详情或处理任务。浏览订单列表时，可以在侧边打开一笔订单的详情，关闭面板后继续查看原来的列表。
+- [Dropdown / 下拉菜单](/api/concept/components/dropdown.json): 下拉菜单在触发按钮旁列出一组可执行的操作，让不常用的命令随手可得。文件旁的更多菜单可以收纳重命名、创建副本和归档等命令，点击命令就能对当前文件执行操作。
 - [Floating Action Button / 悬浮按钮](/api/concept/components/fab.json): 锚在视口角落、悬浮于内容之上的圆形按钮，承载当前页面唯一的主操作（新建、撰写、扫码）。 用阴影和位置宣告「我在所有内容之上」，比行内主按钮更醒目，但一屏只应有一
 - [File Upload / 文件上传区](/api/concept/components/file-upload.json): 用于选择文件、展示校验反馈并管理待处理文件列表的表单区域。常见形式为原生文件选择按钮或可拖放区域；拖拽必须有按钮选择作为替代。选择文件不代表已经上传，界面应清楚
 - [Filter Panel / 筛选面板](/api/concept/components/filter-panel.json): 集中承载筛选条件的面板，常驻列表侧边或以抽屉、浮层唤起：复选组、单选、滑杆组合出当前查询。 与列表实时联动刷新结果数，并支持已选条件回显与一键清除。
@@ -39,17 +39,17 @@
 - [Pagination / 分页](/api/concept/components/pagination.json): 用带页码的控件把长结果集切分为离散页面：用户显式点击页码或上一页 / 下一页 按钮取回对应片段，当前位置永远可知、可分享、可回退。与无限滚动的"失控 漂移"相对
 - [Popover / 气泡卡片](/api/concept/components/popover.json): 气泡卡片是点击控件后在它旁边打开的小浮层，可以容纳说明文字和可操作的内容。比如在指标旁放一个详情入口，读者点开就能查看计算方法，关闭后继续阅读原表格。
 - [Progress Bar / 进度条](/api/concept/components/progress-bar.json): 进度条用横条已填充的长度表示任务完成的比例，让用户看出还剩多少。上传文件时，可以用已上传的字节数除以文件总大小来计算百分比，并把它显示在横条旁边。
-- [Radio / 单选框](/api/concept/components/radio.json): 用一组圆形按钮表示互斥选项，同组内只能选中一个且不可取消。 与复选框的核心区别是多选与单选；选中圆点用填充动画反馈， 选项少（2～5 个）时平铺展示比下拉选择效
+- [Radio / 单选框](/api/concept/components/radio.json): 单选框把一组互斥选项同时列出来，选中新选项时会自动取消原来的选择。挑选订阅方案时，用户可以直接比较各档价格和功能，选项较少时比展开下拉选择框更方便。
 - [Rating / 评分](/api/concept/components/rating.json): 用有限等级收集主观评价的输入组件，常见形式是星级或带文字的满意度选项。悬停表示候选分值，点击或键盘选择才提交当前值。应提供每一档的文字含义，区分尚未评分与最低分
 - [Segmented Control / 分段控制器](/api/concept/components/segmented-control.json): 将少量互斥选项并排放在同一个容器中的选择控件。选中状态通过底色、文字和边界同时表达，切换后立即更新当前视图或设置。它适合时间范围、显示方式等轻量选择；选项应简短
-- [Select / 下拉选择](/api/concept/components/select.json): 用收起的单行控件承载一组互斥选项，点击展开面板后选择其一，选中值常驻显示在触发器上。 比 radio 更省空间，适合选项多于 5 个的场景；面板支持滚动、分组或
+- [Select / 下拉选择](/api/concept/components/select.json): 下拉选择把一组选项收在单行控件里，展开选中一项后，控件会显示当前值。设置时区时，它比平铺所有城市的单选框更省空间，也方便用户在列表收起后核对已选城市。
 - [Sidebar / 侧边栏](/api/concept/components/sidebar.json): 固定在页面一侧（通常左侧）的垂直导航区，承载产品的主要层级入口。 后台管理系统的事实标准：顶部放品牌与全局搜索，侧边栏放模块树，内容区专注任务。
 - [Slider / 滑块](/api/concept/components/slider.json): 用轨道上可拖动的手柄在连续区间内取值，拖动时数值与已填充轨道实时跟随。 适合调音量、亮度、价格区间等量级选择，比输入框更直观； 可带刻度标记、步进与双端区间形态
 - [Split Button / 分体按钮](/api/concept/components/split-button.json): 由主操作区与附属箭头组成的复合按钮：主区直接执行默认动作，箭头展开同组的备选菜单。比「按钮加独立下拉」少一次定位，比整键打开菜单的下拉按钮更快命中高频操作，常用
 - [Stepper / 步骤条](/api/concept/components/stepper.json): 用有序节点展示任务的阶段、当前位置和已完成步骤的进度组件。它通常与分步表单配合，把较长任务拆成易理解的阶段。步骤条负责说明进度，下一步和上一步负责推进流程；进入
-- [Switch / 开关](/api/concept/components/switch.json): 用滑轨上的圆形滑块表示二元设置的开与关，拨动立即生效，无需确认。 滑块位移与轨道变色同时反馈状态，右侧或内嵌「开 / 关」文字辅助辨认， 是设置页的标准控件。
+- [Switch / 开关](/api/concept/components/switch.json): 开关用滑块的位置表示一项设置是否开启，拨动后立即生效，无需另点保存。推送通知和自动保存都适合用开关，如果需要等整张表单提交后才应用修改，可以改用复选框。
 - [Table / 表格](/api/concept/components/table.json): 用行与列精确对齐数据的二维表格：一行一条记录、一列一个字段，适合逐列比较、排序与大容量数据浏览。 行可悬停高亮、点击选中，列头通常带排序控制。
-- [Tabs / 标签页](/api/concept/components/tabs.json): 用一排可切换的标签把同一区域的内容分成互斥视图：标签头常驻可点击，仅当前 标签对应的面板可见，其余隐藏。适合把高度相关的几类内容压缩在同一区域内 就地切换，避免
+- [Tabs / 标签页](/api/concept/components/tabs.json): 标签页把相关内容放在同一区域，每次只显示当前标签对应的面板，切换时标签栏保持可见。查看项目时，可以在项目概览、最近动态和设计文件之间切换，无需离开当前页面。
 - [Tag Input / 标签输入](/api/concept/components/tag-input.json): 在文本框里回车或输入分隔符，就把当前内容固化成一枚可删除的标签（chip），标签在框内横向排列， 输入光标始终停在末尾。兼顾「自由输入」与「逐项管理」，常用于收
 - [Textarea / 多行输入框](/api/concept/components/textarea.json): 用一块可多行增长的输入区收集长文本，如简介、备注、留言与反馈。 支持手动或自动增高，常配字数统计与提交按钮；超出上限时计数变红提醒， 内容换行显示而非溢出截断。
 - [Timeline / 时间线](/api/concept/components/timeline.json): 沿时间顺序组织事件的展示组件，通过时间、节点和内容说明事件之间的先后关系。它适合展示活动日志、项目进展或订单状态。时间线呈现已经发生或计划发生的事件，而步骤条强
@@ -78,12 +78,12 @@
 - [Skeleton Loading / 骨架屏](/api/concept/patterns/skeleton-loading.json): 用与真实内容结构一致的灰色占位块表示加载状态，通常带轻微的微光扫过或呼吸动画。 它告诉用户"内容马上就位，结构长这样"，而不是让用户盯着空白或转圈等待。
 - [Undo Action / 撤销操作](/api/concept/patterns/undo-action.json): 用"先执行、给反悔窗口"的方式处理高风险操作：删除等动作立即生效并展示结果，同时在底部弹出 带倒计时的撤销条，窗口期内一键恢复，倒计时结束才真正提交。相比弹窗确
 - [Wizard / 多步表单](/api/concept/patterns/wizard.json): 把长表单拆成有序步骤，每步聚焦少量字段，逐步推进到完成。用步骤指示器标出进度与当前位置，用户可回看已完成步骤、修正后再前进，末步通常汇总确认。它把"填不完的大表
-- [Art Deco / 装饰艺术](/api/concept/styles/art-deco.json): 以几何秩序、对称构图、放射线和阶梯轮廓构成鲜明装饰感的视觉语言。网页中的现代演绎常使用深色底、金属色细线和展示字体，强调仪式感与主次节奏。装饰应集中于标题、边框
+- [Art Deco / 装饰艺术](/api/concept/styles/art-deco.json): 装饰艺术风格用对称构图、放射线和阶梯轮廓组织画面，常在深色背景上用金属色细线勾边。爵士晚宴邀请页可以用线框突出活动标题，给日期和预约选项留出清晰的阅读空间。
 - [Aurora Gradient / 极光渐变](/api/concept/styles/aurora.json): 用大面积流动渐变光斑营造氛围的视觉语言：青绿 紫 蓝 多色模糊色块在背景 中缓慢漂移融合，前景内容保持极简克制。色彩是主角——像极光一样柔和 跨 色相 渐次过渡
-- [Bauhaus / 包豪斯](/api/concept/styles/bauhaus.json): 用基础几何与三原色做构成游戏的视觉语言：圆 三角 方三种形状，红 黄 蓝 三原色加黑，不对称但平衡的构图，装饰服从功能。每一块色面与线条都参与 结构，海报像一场
+- [Bauhaus / 包豪斯](/api/concept/styles/bauhaus.json): 包豪斯风格用圆形、三角形和方形搭配红黄蓝三原色，在不对称的画面里取得平衡。设计展览海报时，可以让色块划分信息区域，用几何图形的大小变化引导读者先看主题再看细节。
 - [Bento Grid / 便当盒网格](/api/concept/styles/bento-grid.json): 便当盒网格把大小不同的卡片排在同一套网格上，用面积大小表示内容的主次。做产品概览时，可以用大格介绍核心功能，在旁边的小格里列出数据和次要功能。
 - [Brutalism / 粗野主义](/api/concept/styles/brutalism.json): 粗野主义网页用醒目的大字、直角边框和强烈的明暗对比，直接露出版面的网格结构。用在作品集首页时，项目名称本身就能成为视觉焦点，图片可以放在次要位置。
-- [Claymorphism / 黏土风](/api/concept/styles/claymorphism.json): 把控件捏成软黏土的视觉语言：大圆角、柔和粉彩底色，双重阴影——向内的内 凹阴影加向外的膨胀投影——让元素像充了气的黏土块，圆润 饱满 软乎乎。 它是新拟物与 3
+- [Claymorphism / 黏土风](/api/concept/styles/claymorphism.json): 黏土风用大圆角、柔和的底色和内外阴影，让按钮看起来像手捏的彩色黏土。与从同色底板上微微凸起的新拟态相比，黏土风的轮廓更饱满，适合表现玩具般的立体感。
 - [Corporate Memphis / 企业孟菲斯](/api/concept/styles/corporate-memphis.json): 用扁平抽象人形与受限纯色表示「友好大厂」的插画视觉语言：小头长肢、无面部细节、 紫黄桃等有限色板，圆润色块构图。生产成本低、人人可画，也因此高度同质。
 - [Cyberpunk / 赛博朋克](/api/concept/styles/cyberpunk.json): 赛博朋克界面用近黑背景衬托青色和品红色的霓虹光，配合切角面板和扫描线，营造科幻终端的质感。设计游戏菜单时，可以把发光描边留给当前选中的操作。
 - [Editorial / 杂志编辑风](/api/concept/styles/editorial.json): 杂志编辑风用大标题、分栏和细分隔线组织图文，让读者一眼看出文章的阅读顺序。长篇专题可以用章节编号标出段落层次，再用首字下沉提示正文从哪里开始。
@@ -91,17 +91,17 @@
 - [Glassmorphism / 玻璃拟态](/api/concept/styles/glassmorphism.json): 用 CSS 的 backdrop-filter、半透明填充和细描边做出磨砂玻璃卡片。上手体验 Aurora 的完整页面，再参考实现示例检查不支持模糊时的降级和文
 - [Hand-drawn UI / 手绘涂鸦](/api/concept/styles/hand-drawn.json): 用抖动线条、歪斜描边、纸张纹理和马克笔高亮表示「人手画的」的界面视觉语言。 圆故意画不圆，边框带手感抖动，图标像随手勾的。以人的温度对抗机器级完美。
 - [Liquid Glass / 液态玻璃](/api/concept/styles/liquid-glass.json): 用厚折射玻璃层、镜面高光与液体形变表示「功能浮层」的视觉语言。玻璃像一块厚透镜， 折射底下的内容并反射环境光，边缘带 lensing 变形；强调材质的体积与流动
-- [Memphis Design / 孟菲斯风格](/api/concept/styles/memphis.json): 反功能主义的后现代视觉语言：波浪线 圆点 锯齿 斑点等天真涂鸦元素，与高饱和 撞色、黑色粗描边一起铺满画面，故意打破网格与秩序。它拥抱廉价与热闹，用 "丑得快乐
+- [Memphis Design / 孟菲斯风格](/api/concept/styles/memphis.json): 孟菲斯风格把波点、波浪线和醒目的撞色放在一起，用粗黑描边和错位投影打破规整的排列。与同样使用几何图形的包豪斯相比，它常让涂鸦穿插在色块之间，营造活泼的节奏。
 - [Minimalism / 极简主义](/api/concept/styles/minimalism.json): 看极简风网页如何用留白、字体层级和黑白配色突出主行动。LUMO 整页示例可交互，支持 390px 和 320px 手机预览，可对照首屏、产品规格和选购流程的布局
 - [Neobrutalism / 新粗野主义](/api/concept/styles/neobrutalism.json): 新粗野主义用粗黑描边、鲜艳撞色和错位的实心阴影，让按钮和卡片看起来像贴纸。设计品牌活动页时，可以让按钮按下后移向阴影，给人按下实体按键的感觉。
-- [Neumorphism / 新拟态](/api/concept/styles/neumorphism.json): 通过同色背景上的明暗双阴影表现凸起和凹陷的界面风格。元素像从同一块柔软材质中压出，适合少量控件的展示场景。它的视觉边界较弱，因此不能只靠阴影表达可点击、选中或禁
+- [Neumorphism / 新拟态](/api/concept/styles/neumorphism.json): 新拟态用一明一暗两道阴影，让控件看起来像从同色面板上隆起或向内凹陷。设计播放器时，可以用这种浮雕效果表现按键深浅，同时用图标和文字明确区分播放与暂停状态。
 - [Organic / 有机自然](/api/concept/styles/organic.json): 以自然形态、温暖材质和低饱和大地色建立亲近感的视觉语言。页面通过不规则曲线、圆润容器和宽松留白形成舒展节奏，文字与按钮仍保持明确边界。适合生活方式与可持续主题；
 - [Pixel Art UI / 像素风](/api/concept/styles/pixel-art.json): 像素风界面用边缘分明的色块、有限的色板和点阵字形，还原早期游戏机画面的颗粒感。做复古游戏菜单时，把图标按整数倍放大，可以让每一格像素都保持清晰。
 - [Retro-Futurism / 复古未来主义](/api/concept/styles/retro-futurism.json): "过去的人想象中的未来"的视觉语言：奶油橙棕的暖色底、粗圆角机身、轨道线 与星球贴纸、像素化屏幕与 CRT 荧光，乐观却已过时的科技感。它把登机舱 仪表盘、老式
 - [Retro Web / 复古互联网](/api/concept/styles/retro-web.json): 借用早期个人网站与桌面浏览器的视觉语言：灰色凹凸边框、衬线文字、蓝色下划线链接、侧栏目录和访客计数器。它表达的是手工制作网页的亲切感；不等同于像素艺术，也不需要
-- [Skeuomorphism / 拟物化](/api/concept/styles/skeuomorphism.json): 用现实世界的材质与物理形态表示数字控件的视觉语言：皮革缝线、木质纹理、拉丝 金属、玻璃光泽，按钮做成可以按压的实体，开关做成拨杆。界面元件拥有高光、 投影与倒角
-- [Swiss Style / 瑞士风格](/api/concept/styles/swiss-style.json): 以客观网格与排版传达信息的视觉语言：严密的数学网格、无衬线字体、左对齐、 黑白加一个强调色（经典为红），用留白与字号对比建立秩序。装饰被视为噪音， 设计的目标是
-- [Vaporwave / 蒸汽波](/api/concept/styles/vaporwave.json): 用霓虹粉紫青、透视网格地平线、镀铬 3D 字与棕榈树剪影表示「消费主义怀旧」的视觉语言。 拼贴 80-90 年代商场、早期 CGI 与故障信号，甜腻、迷幻、又带
+- [Skeuomorphism / 拟物化](/api/concept/styles/skeuomorphism.json): 拟物化把皮革纹理、玻璃光泽等材质细节用在数字控件上，借熟悉的外观提示操作方式。与同色浮雕般的新拟态相比，拟物按钮更像实体键，边缘高光和底部投影凸显按压深度。
+- [Swiss Style / 瑞士风格](/api/concept/styles/swiss-style.json): 瑞士风格用严谨的网格、左对齐的无衬线文字和充足留白，让读者一眼看出信息层级。排版展览日程时，可以用字号区分标题与说明，只在关键日期上使用醒目的红色。
+- [Vaporwave / 蒸汽波](/api/concept/styles/vaporwave.json): 蒸汽波用粉紫色渐变、镀铬立体字和延伸到地平线的透视网格，营造早期电脑图形的怀旧感。设计复古音乐封面时，棕榈树剪影配上霓虹色天空，能让画面像一张虚构的度假明信片。
 - [Y2K Aesthetic / Y2K 千禧美学](/api/concept/styles/y2k.json): 复刻千禧年前后数码乐观主义的视觉语言：镀铬液态金属、iMac 糖果半透明塑料、 气泡字与闪光星形、粉紫蓝渐变配银白高光。它混合了对未来的天真想象与低分辨率 3D
 - [About Page / 关于页](/api/concept/pages/about.json): 向访客解释「我们是谁、为什么做这件事」的品牌页面：开头用一句使命宣言定调，中段以创始故事、发展历程或团队照片建立信任，再用价值观与关键数据支撑，结尾导向联系、招
 - [Blog Index / 博客列表页](/api/concept/pages/blog-index.json): 按时间或主题聚合文章的内容索引页：顶部先给一条编辑推荐的头条，再用卡片流或列表铺开全部文章，每项含题图、标题、摘要、分类与日期；分类导航与搜索负责收窄范围，分页
@@ -129,9 +129,9 @@
 - [Settings Page / 设置页](/api/concept/pages/settings.json): 集中管理账号偏好与系统配置的功能页面：一侧是稳定的设置导航（通用、通知、安全等分区）， 另一侧是行式表单列表——每行一个"标签 + 控件 + 说明"，低频修改、
 - [Signup Page / 注册页](/api/concept/pages/signup.json): 把陌生访客变成账号的转化页：表单只保留起步必需的字段（邮箱 + 密码），其余信息 延后到产品内补齐；辅以第三方注册、密码强度提示和服务条款勾选。与登录页共用 布
 - [Team Page / 团队页](/api/concept/pages/team.json): 用人物卡片组介绍组织构成的页面：头像、姓名、职位与一句职责说明构成最小单元，按部门或职能分组， 常附加入职链接与价值观叙述。它把抽象的「我们」换成具体可辨认的人
-- [Accordion Expand / 手风琴展开](/api/concept/motion/accordion-expand.json): 点击标题后内容区在高度方向展开或收起，像手风琴风箱。 关键是用 grid-template-rows 从 0fr 到 1fr 的高度动画， 让内容"推开来"而不
+- [Accordion Expand / 手风琴展开](/api/concept/motion/accordion-expand.json): 手风琴展开是点击标题后让内容区逐渐增高、再次点击时逐渐收起的动效。常见问题列表里，答案展开时会把下方问题往下推，标题旁的箭头也随之转动，提示这一项当前的状态。
 - [Confetti / 撒花彩带](/api/concept/motion/confetti.json): 完成关键动作后从一点爆出彩色纸屑飘落，用一次性高能量庆祝"做成了"。 只在里程碑出现：提交成功、任务完成、订阅达成—— 正因为稀有，才有庆祝的分量。
-- [Drawer Slide / 抽屉滑入](/api/concept/motion/drawer-slide.json): 面板从屏幕边缘（常为右侧或底部）滑入并带遮罩，像从抽屉里拉出来。 转场方向即空间隐喻：从边缘滑入表示"叠加的临时层"， 关闭时原路滑回，保持心智模型不换。
+- [Drawer Slide / 抽屉滑入](/api/concept/motion/drawer-slide.json): 抽屉滑入让临时面板从屏幕边缘移入，关闭时沿原路退出，帮助用户看清面板与原页面的关系。打开筛选项时，面板可以从右侧或底部滑入，遮罩下仍能看到原来的页面。
 - [Elastic Bounce / 弹性回跳](/api/concept/motion/elastic-bounce.json): 元素到位后不是稳稳停住，而是带一两次越过后回弹的振荡， 像有弹性地"Q 一下"。 给界面注入物理感和俏皮感， 常用于成功状态、奖励时刻或品牌化入场。
 - [Hover Glow / 悬停发光](/api/concept/motion/hover-glow.json): 悬停发光是指鼠标移到按钮上时，边缘出现一圈柔和的光晕，提示这个按钮可以点击。深色页面里，如果想突出当前指向的按钮又要保持它的位置，可以只改变光晕。
 - [Hover Lift / 悬浮上浮](/api/concept/motion/hover-lift.json): 鼠标悬停在卡片上时，卡片会向上浮起几像素，底部阴影随之加深。商品列表里多张卡片并排时，这个变化能提示用户当前指向哪一张、点击会打开哪件商品。
@@ -144,14 +144,14 @@
 - [Parallax / 视差滚动](/api/concept/motion/parallax.json): 视差滚动让远景、中景和近景随页面滚动以不同速度移动，在平面上表现距离。设计网页首屏插画时，让远处的背景比近处的物体移动得慢，就能看出前后层次。
 - [Press Feedback / 按压反馈](/api/concept/motion/press-feedback.json): 按压反馈让按钮在按下时轻微缩小或下沉，松开后恢复原状，让用户知道这次按压已被识别。用在提交按钮上时，还要单独显示处理结果，按下并不代表提交成功。
 - [Ripple / 点击涟漪](/api/concept/motion/ripple.json): 点击涟漪是从手指或鼠标按下的位置向外扩散、逐渐淡去的圆形波纹，让用户看清点中了哪里。在宽按钮或整行都能点击的列表里，波纹的起点能标出实际触点。
-- [Scroll-driven Animation / 滚动驱动动画](/api/concept/motion/scroll-driven-animation.json): 动画进度绑定滚动位置而非时间：滚到哪、动到哪，可来回擦洗。能做滚动进度条、随滚动展开的叙事与视差层。与滚动显现不同，它不是触发后播完，而是由滚动位置精确擦洗进度
-- [Scroll Reveal / 滚动显现](/api/concept/motion/scroll-reveal.json): 元素滚动进入视口时才播放淡入、上浮或滑入动画，之前保持隐藏或占位。 把"一次性呈现全部内容"变成"随阅读节奏逐段揭示"，让长页面的信息 更有秩序感。通常由 In
-- [Shared Element Transition / 共享元素转场](/api/concept/motion/shared-element-transition.json): 列表里的缩略图或卡片在打开详情时"飞"成详情页主图—— 同一个元素跨两个视图连续运动， 而不是各自出现。 元素身份在转场中保持连续， 是最强的上下文延续。
+- [Scroll-driven Animation / 滚动驱动动画](/api/concept/motion/scroll-driven-animation.json): 滚动驱动动画把播放进度直接绑定到滚动位置，向回滚动时动画也跟着倒退。阅读长文时，顶部进度条随阅读位置伸缩，而滚动显现通常在内容进入视口后自行播完。
+- [Scroll Reveal / 滚动显现](/api/concept/motion/scroll-reveal.json): 滚动显现是在内容进入视口时触发淡入或上浮，让长页面的各段内容随阅读依次出现。比如标题进入画面后，说明和按钮可以接着浮现，即使用户停止滚动，动画也能播完。
+- [Shared Element Transition / 共享元素转场](/api/concept/motion/shared-element-transition.json): 共享元素转场让同一个视觉元素在两个视图之间连续移动或缩放，帮助用户看清新内容来自哪里。打开列表卡片时，卡片可以放大成详情面板，关闭时再缩回列表中的原位置。
 - [Spring Animation / 弹簧动画](/api/concept/motion/spring-animation.json): 用弹簧物理（刚度、阻尼）驱动的运动：可冲过终点再回落稳定，也可临界阻尼稳稳停住。比固定缓动更有质量感与连续性，适合拖拽落位、开关拨动与强调出现。过冲幅度需克制，
-- [Stagger Reveal / 逐项浮现](/api/concept/motion/stagger-reveal.json): 一组元素不一起出现，而是按固定间隔依次淡入或上浮，像点名一样逐个到位。 间隔 40～120ms 即可让列表"有秩序地醒来"， 比整块淡入更有生命感，也比真实逐项
-- [Text Reveal / 文字显现](/api/concept/motion/text-reveal.json): 把标题或段落按行、按词逐个显现，而不是整块淡入。文字"被说出来"的节奏感让信息有先后与分量， 常用于落地页首屏大标题、章节开场与滚动叙事， 通常进入视口时触发一
+- [Stagger Reveal / 逐项浮现](/api/concept/motion/stagger-reveal.json): 逐项浮现让一组元素以短暂间隔依次淡入或上移，引导视线沿着列表往下看。即使所有数据都已就绪，任务卡片也可以错开出现，用户看到的先后顺序由动画控制。
+- [Text Reveal / 文字显现](/api/concept/motion/text-reveal.json): 文字显现把标题或段落拆成行、词或单字，按顺序露出文字来控制阅读节奏。落地页开场时，可以让每行标题从遮罩下方依次向上滑出，比整段同时淡入更容易突出每一句话。
 - [Toast Slide-in / 提示滑入](/api/concept/motion/toast-slide-in.json): 提示滑入让一条短消息从屏幕边缘进入，停留片刻再沿原路退出，提醒用户刚才的操作有了结果。保存成功后用它显示确认消息，用户可以继续编辑，无需关掉弹窗。
-- [View Transition / 视图过渡](/api/concept/motion/view-transition.json): 用浏览器原生 View Transitions API 在页面状态切换时做平滑过渡：旧视图淡出、新视图淡入，关键元素可共享形变。它把状态跳变藏进连续的空间叙事，
+- [View Transition / 视图过渡](/api/concept/motion/view-transition.json): 视图过渡用淡入淡出或滑动衔接新旧画面，让用户看清页面状态的切换。比如从列表打开详情时，可以让旧视图逐渐淡出、新视图同时淡入，无需指定某张卡片作为共享元素。
 - [Border Radius / 圆角](/api/concept/foundation/border-radius.json): 把盒子四角做成圆弧，半径越大越柔和、越像卡片与气泡。圆角要和组件尺寸成套：按钮小、卡片中、大容器大，才像同一个家族；相邻圆角盒之间会留下难看的凹口，需要用同心圆
 - [Borders & Strokes / 边框与描边](/api/concept/foundation/border-stroke.json): 用线条勾出元素的边界与状态：border 占据盒模型空间、outline 画在盒外不挤动布局、box-shadow 的 ring 用透明阴影描一圈。 普通态用低
 - [Breakpoints / 响应式断点](/api/concept/foundation/breakpoints.json): 断点是布局发生切换的视口宽度临界值：窄于此用一套排版，宽于此换另一套。断点应由内容决定——把窗口慢慢拉宽，哪里开始拥挤、哪里变难看，那里就是断点，而不是照搬 i

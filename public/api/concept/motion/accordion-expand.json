@@ -2,6 +2,7 @@
   "id": "accordion-expand",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "手风琴展开",
     "en": "Accordion Expand"
@@ -18,8 +19,8 @@
     "Disclosure"
   ],
   "description": {
-    "zh": "点击标题后内容区在高度方向展开或收起，像手风琴风箱。 关键是用 grid-template-rows 从 0fr 到 1fr 的高度动画， 让内容\"推开来\"而不是瞬间出现， 同时箭头旋转呼应状态。",
-    "en": "Tapping a header expands or collapses the content vertically, like a bellows. The crux is animating grid-template-rows from 0fr to 1fr so content unfolds instead of popping in, with the chevron rotating in sync."
+    "zh": "手风琴展开是点击标题后让内容区逐渐增高、再次点击时逐渐收起的动效。常见问题列表里，答案展开时会把下方问题往下推，标题旁的箭头也随之转动，提示这一项当前的状态。",
+    "en": "An accordion animation expands or collapses a section below its heading. In an FAQ, the answer pushes later questions down as the arrow turns."
   },
   "use_when": [
     {

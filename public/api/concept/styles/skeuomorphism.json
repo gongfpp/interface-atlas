@@ -2,6 +2,7 @@
   "id": "skeuomorphism",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "拟物化",
     "en": "Skeuomorphism"
@@ -21,8 +22,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "用现实世界的材质与物理形态表示数字控件的视觉语言：皮革缝线、木质纹理、拉丝 金属、玻璃光泽，按钮做成可以按压的实体，开关做成拨杆。界面元件拥有高光、 投影与倒角，\"看起来像什么\"直接暗示\"能怎么用\"。",
-    "en": "A visual language that borrows real-world materials and physical forms for digital controls: leather stitching, wood grain, brushed metal, glass gloss. Buttons look pressable, switches look like levers — highlights, shadows and bevels make \"what it looks like\" teach \"how it works\"."
+    "zh": "拟物化把皮革纹理、玻璃光泽等材质细节用在数字控件上，借熟悉的外观提示操作方式。与同色浮雕般的新拟态相比，拟物按钮更像实体键，边缘高光和底部投影凸显按压深度。",
+    "en": "Skeuomorphism borrows real materials and shapes to suggest how controls work. A beveled button with a glossy rim invites a press like a physical key."
   },
   "use_when": [
     {

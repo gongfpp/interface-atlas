@@ -2,6 +2,7 @@
   "id": "switch",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "开关",
     "en": "Switch"
@@ -19,8 +20,8 @@
     "Input"
   ],
   "description": {
-    "zh": "用滑轨上的圆形滑块表示二元设置的开与关，拨动立即生效，无需确认。 滑块位移与轨道变色同时反馈状态，右侧或内嵌「开 / 关」文字辅助辨认， 是设置页的标准控件。",
-    "en": "A thumb sliding on a track represents a binary setting that takes effect immediately, no confirmation needed. Thumb travel and track color change together signal the state, with an on/off text hint beside or inside — the standard control of settings pages."
+    "zh": "开关用滑块的位置表示一项设置是否开启，拨动后立即生效，无需另点保存。推送通知和自动保存都适合用开关，如果需要等整张表单提交后才应用修改，可以改用复选框。",
+    "en": "A switch turns a setting on or off immediately. Use it for push notifications or autosave, and use a checkbox for changes that wait for submission."
   },
   "use_when": [
     {

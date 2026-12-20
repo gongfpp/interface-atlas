@@ -2,6 +2,7 @@
   "id": "drawer",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "抽屉",
     "en": "Drawer"
@@ -20,8 +21,8 @@
     "Navigation"
   ],
   "description": {
-    "zh": "从屏幕边缘（多为右侧或左侧）滑入、通常带遮罩的面板。比模态框轻：能承载较长内容又不离开当前页面， 关闭后原样回到上下文；移动端常以左滑导航或底部抽屉的形式出现。",
-    "en": "A panel that slides in from a screen edge (usually right or left), usually with a backdrop. Lighter than a modal: it carries longer content without leaving the page, and closing restores the original context. On mobile it appears as a nav drawer or a bottom sheet."
+    "zh": "抽屉是从屏幕边缘打开的临时面板，让用户留在当前页面查看详情或处理任务。浏览订单列表时，可以在侧边打开一笔订单的详情，关闭面板后继续查看原来的列表。",
+    "en": "A drawer opens a panel at the edge of the screen without leaving the page. Inspect an order in the side panel, then close it to resume browsing the list."
   },
   "use_when": [
     {

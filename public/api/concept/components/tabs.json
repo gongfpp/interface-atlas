@@ -2,6 +2,7 @@
   "id": "tabs",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "标签页",
     "en": "Tabs"
@@ -19,8 +20,8 @@
     "Layout"
   ],
   "description": {
-    "zh": "用一排可切换的标签把同一区域的内容分成互斥视图：标签头常驻可点击，仅当前 标签对应的面板可见，其余隐藏。适合把高度相关的几类内容压缩在同一区域内 就地切换，避免整页跳转。键盘上用左右方向键在标签间移动，是可访问性的经典范例。",
-    "en": "A row of switchable labels that divide one region into mutually exclusive views: the tab headers stay visible and clickable, and only the active tab's panel shows while the rest stay hidden. Packs several tightly related contents into one area to switch in place instead of full-page navigation. Arrow-key navigation between tabs makes it a classic accessibility showcase."
+    "zh": "标签页把相关内容放在同一区域，每次只显示当前标签对应的面板，切换时标签栏保持可见。查看项目时，可以在项目概览、最近动态和设计文件之间切换，无需离开当前页面。",
+    "en": "Tabs show one panel at a time beneath a persistent row of labels. Switch between a project overview, recent activity and design files on the same page."
   },
   "use_when": [
     {

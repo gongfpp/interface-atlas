@@ -2,6 +2,7 @@
   "id": "scroll-driven-animation",
   "type": "motion",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "滚动驱动动画",
     "en": "Scroll-driven Animation"
@@ -20,8 +21,8 @@
     "Scroll"
   ],
   "description": {
-    "zh": "动画进度绑定滚动位置而非时间：滚到哪、动到哪，可来回擦洗。能做滚动进度条、随滚动展开的叙事与视差层。与滚动显现不同，它不是触发后播完，而是由滚动位置精确擦洗进度。",
-    "en": "Animation progress is tied to scroll position rather than time: scrub to where you want, even backwards. It powers scroll-linked progress bars, scroll-unfurled storytelling and parallax layers. Unlike scroll reveal it does not play once after a trigger — scroll position scrubs the timeline."
+    "zh": "滚动驱动动画把播放进度直接绑定到滚动位置，向回滚动时动画也跟着倒退。阅读长文时，顶部进度条随阅读位置伸缩，而滚动显现通常在内容进入视口后自行播完。",
+    "en": "Scroll-driven animation ties progress to scroll position. A reading bar shrinks as you scroll back up, while a scroll reveal can play on its own."
   },
   "use_when": [
     {

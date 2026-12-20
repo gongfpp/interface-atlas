@@ -2,6 +2,7 @@
   "id": "accordion",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "手风琴",
     "en": "Accordion"
@@ -20,8 +21,8 @@
     "Layout"
   ],
   "description": {
-    "zh": "由多个可折叠区块组成的垂直列表：点击标题展开内容、再点收起，可互斥（同时只开一项） 也可多开。用于在有限空间里收纳成组内容，让用户按需展开。",
-    "en": "A vertical list of collapsible sections: clicking a header expands its content and clicking again collapses it, either exclusively (one open at a time) or independently. Packs grouped content into limited space for on-demand expansion."
+    "zh": "手风琴把一组内容叠成纵向列表，点击每项标题就能在原处展开或收起详情。常见问题页可以只展开当前问题，也可以允许同时打开多条答案，方便读者来回对照。",
+    "en": "An accordion stacks sections under headings that open and close in place. An FAQ can show one answer at a time or keep several open for comparison."
   },
   "use_when": [
     {

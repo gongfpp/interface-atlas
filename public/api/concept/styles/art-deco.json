@@ -2,6 +2,7 @@
   "id": "art-deco",
   "type": "styles",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "装饰艺术",
     "en": "Art Deco"
@@ -17,8 +18,8 @@
     "Visual Language"
   ],
   "description": {
-    "zh": "以几何秩序、对称构图、放射线和阶梯轮廓构成鲜明装饰感的视觉语言。网页中的现代演绎常使用深色底、金属色细线和展示字体，强调仪式感与主次节奏。装饰应集中于标题、边框和关键视觉；正文、表单和导航仍需保留简洁清楚的阅读与操作方式。",
-    "en": "A decorative visual language built from geometry, symmetry, radiating lines and stepped forms. A contemporary web interpretation often pairs dark surfaces with metallic hairlines and display typography. Concentrate decoration in headings, frames and key visuals while keeping body text, forms and navigation straightforward."
+    "zh": "装饰艺术风格用对称构图、放射线和阶梯轮廓组织画面，常在深色背景上用金属色细线勾边。爵士晚宴邀请页可以用线框突出活动标题，给日期和预约选项留出清晰的阅读空间。",
+    "en": "Art Deco pairs symmetry with sunbursts and stepped outlines. On a jazz invitation, fine metallic lines frame the title and leave dates easy to read."
   },
   "use_when": [
     {
