@@ -2,6 +2,7 @@
   "id": "carousel",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "轮播",
     "en": "Carousel"
@@ -20,8 +21,8 @@
     "Media"
   ],
   "description": {
-    "zh": "用水平滑动的轨道展示一组内容，同一时刻只突出一项，其余滑出视野或露出边缘作暗示。通过分页点、 箭头或自动播放切换，常用于首屏 Banner、图片画廊与推荐位。适合「一组同类内容、逐个浏览」的场景， 不适合需要并排对照的信息。",
-    "en": "A horizontally scrolling track of items where one slide takes focus at a time and the rest slide out or peek at the edge as a hint. Switching uses dots, arrows or autoplay — common in hero banners, image galleries and recommendation rails. Fits \"browse one item after another\" content, not information that must be compared side by side."
+    "zh": "轮播让一组同类内容轮流出现在同一块区域，每次突出其中一项。浏览设计风格画廊时，可以用左右箭头逐张查看示例，也可以通过分页点判断当前位置并跳到感兴趣的一张。",
+    "en": "A carousel shows one item at a time in a shared space. In a style gallery, arrows move between examples and dots let you jump to a specific slide."
   },
   "use_when": [
     {

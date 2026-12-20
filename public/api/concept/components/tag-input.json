@@ -2,6 +2,7 @@
   "id": "tag-input",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "标签输入",
     "en": "Tag Input"
@@ -19,8 +20,8 @@
     "Input"
   ],
   "description": {
-    "zh": "在文本框里回车或输入分隔符，就把当前内容固化成一枚可删除的标签（chip），标签在框内横向排列， 输入光标始终停在末尾。兼顾「自由输入」与「逐项管理」，常用于收件人、话题标签、文件名与 过滤条件。Backspace 删最后一枚，点 × 删指定项。",
-    "en": "Pressing Enter or typing a separator turns the current text into a removable chip; chips line up inside the field while the caret stays at the end. It mixes free typing with per-item management — common for recipients, hashtags, file names and filter terms. Backspace removes the last chip, the × removes a specific one."
+    "zh": "标签输入让用户在同一个输入框中逐项添加和移除独立的值。填写话题时，输入一个词后按回车或逗号就能生成一枚标签，点标签上的叉号可以单独移除它，保留其他话题。",
+    "en": "A tag input turns typed values into separate tags. Press Enter or type a comma to add a topic, then use its remove button to drop just that topic."
   },
   "use_when": [
     {

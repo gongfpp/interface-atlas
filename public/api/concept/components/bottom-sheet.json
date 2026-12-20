@@ -2,6 +2,7 @@
   "id": "bottom-sheet",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "底部抽屉",
     "en": "Bottom Sheet"
@@ -20,8 +21,8 @@
     "Mobile"
   ],
   "description": {
-    "zh": "从屏幕底边升起、覆盖在当前页面之上的面板，顶部有抓手可供拖动或下滑关闭。打断程度介于模态框与 气泡卡片之间：有遮罩但拇指可及、可下滑快速收起。是移动端承接筛选、分享、短表单的默认容器， 桌面端应改用侧边抽屉或居中对话框。",
-    "en": "A panel that rises from the bottom edge over the current page, with a grabber for dragging or swipe-to-dismiss. Its interruption level sits between a modal and a popover: there is a backdrop, yet it is thumb-reachable and collapses on a downward swipe. The default mobile container for filters, sharing and short forms; on desktop prefer a side drawer or centered dialog."
+    "zh": "底部抽屉是从屏幕下沿升起的面板，让用户在当前页面上方处理一组相关操作。分享看板时，可以在面板里选择复制短链或生成二维码，可拖动的抽屉还能下滑收起。",
+    "en": "A bottom sheet slides up over the current screen. When sharing a board, you can choose a short link or a QR code, or drag the handle down to dismiss it."
   },
   "disambiguation": {
     "zh": "「抽屉」有歧义：底部抽屉（Bottom Sheet）指从底边升起的面板；侧边抽屉（Drawer）从左右边缘滑入； 系统对话框的 sheet 是居中弹出的文档式窗口；表格软件的 sheet 则指工作表，与浮层无关。",

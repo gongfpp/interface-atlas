@@ -2,6 +2,7 @@
   "id": "date-picker",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "日期选择器",
     "en": "Date Picker"
@@ -19,8 +20,8 @@
     "Input"
   ],
   "description": {
-    "zh": "用日历网格选择日期的复合控件，通常由输入框触发弹出，也常内嵌展示。 头部提供年月切换，网格按周排列日期并高亮今天与选中日； 范围形态用两个日期夹出区间。避免手输日期的格式错误。",
-    "en": "A composite control picking dates on a calendar grid, usually popped from a trigger input but often shown inline. The header navigates months, the grid lays days out by week highlighting today and the selection; the range form bounds an interval with two dates. It avoids manual date-entry mistakes."
+    "zh": "日期选择器把日期按周排在日历中，让用户直接点选某一天或一段时间。选择日期范围时，先点开始日期再点结束日期，日历会标出两端之间的日期，方便核对选中了哪几天。",
+    "en": "A date picker lets you choose a day or a range on a calendar. Select the start and end dates to see which days fall within the highlighted range."
   },
   "use_when": [
     {

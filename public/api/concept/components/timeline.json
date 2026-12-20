@@ -2,6 +2,7 @@
   "id": "timeline",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "时间线",
     "en": "Timeline"
@@ -16,8 +17,8 @@
     "Data Display"
   ],
   "description": {
-    "zh": "沿时间顺序组织事件的展示组件，通过时间、节点和内容说明事件之间的先后关系。它适合展示活动日志、项目进展或订单状态。时间线呈现已经发生或计划发生的事件，而步骤条强调需要用户完成的任务阶段；当事件可展开时，应保留事件标题和时间，避免用户失去位置。",
-    "en": "A display that orders events by time, using timestamps, markers and content to explain sequence. It works for activity logs, project journals or order history. Unlike a stepper, which emphasizes task stages to complete, a timeline tells an event story. Keep titles and times visible when details expand."
+    "zh": "时间线按时间顺序排列事件，用时间和节点展示事情的先后经过。回顾设计项目时，可以从需求对齐一路看到原型评审，展开某个节点查看详情，也可以反转顺序先看最近的进展。",
+    "en": "A timeline arranges events in time order. Review a design project from initial goals to prototype review, expand an event or show the latest update first."
   },
   "use_when": [
     {

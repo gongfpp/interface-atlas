@@ -2,6 +2,7 @@
   "id": "toolbar",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "工具条",
     "en": "Toolbar"
@@ -19,8 +20,8 @@
     "Controls"
   ],
   "description": {
-    "zh": "把作用于当前视图或选中项的操作按钮压成一条横向（偶尔纵向）控件带，按功能分组并用分隔线 划分。工具条管「动作」，菜单管「选项」，站点导航管「去哪」。典型如编辑器的加粗 / 斜体排版条、 图片查看器的旋转下载条、列表页的批量操作条。",
-    "en": "A strip of controls that act on the current view or selection, grouped by function and split by separators. A toolbar runs actions; a menu lists options; site navigation says where to go. Think of an editor's bold/italic bar, an image viewer's rotate/download bar, or a list page's bulk-action bar."
+    "zh": "工具条把作用于当前内容的常用操作并排放在一起，方便用户连续使用。编辑文字时，可以用工具条设置加粗、斜体和对齐方式，也可以在选中文字后才显示相关的排版操作。",
+    "en": "A toolbar groups common actions for the current content. Text editors can keep formatting buttons in view or show them when you select text."
   },
   "disambiguation": {
     "zh": "工具条（Toolbar）是动作按钮的集合，按钮点了就执行；菜单条（Menubar）是菜单入口的集合， 点开后还要在列表里再选一次；导航条（Navbar）是站点或应用的目的地入口，点击会改变路由或 页面。看「点完之后发生什么」：执行动作 → 工具条；展开选项 → 菜单；换页面 → 导航。",

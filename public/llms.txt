@@ -12,51 +12,51 @@
 ## Concepts
 
 - [Accordion / 手风琴](/api/concept/components/accordion.json): 手风琴把一组内容叠成纵向列表，点击每项标题就能在原处展开或收起详情。常见问题页可以只展开当前问题，也可以允许同时打开多条答案，方便读者来回对照。
-- [Alert / 警告提示](/api/concept/components/alert.json): 嵌在页面流内、带状态色底色的横条，用于必须被看见的消息：错误、警告、重要通知。 它占据文档流而不是覆盖内容，通常常驻直到问题被处理或用户手动关闭。
+- [Alert / 警告提示](/api/concept/components/alert.json): 警告提示是页面内的消息条，用颜色和文字标明操作状态，提醒用户处理问题。保存项目时如果漏填了名称，表单旁的提示会说明保存失败，并指出需要补填的内容。
 - [Avatar / 头像](/api/concept/components/avatar.json): 头像是代表用户或组织的小图，帮助读者在成员列表或评论里快速认出同一个人。没有照片时可以用姓名首字母占位，旁边的状态点则用来区分在线、忙碌和离线。
-- [Badge / 徽标](/api/concept/components/badge.json): 附着在元素角落或行内的小型状态标记：圆点、数字计数或短文字标签。用于表达未读数量、 状态（新、已废弃）或分类；不参与交互，视觉上从属于宿主元素。
-- [Bottom Sheet / 底部抽屉](/api/concept/components/bottom-sheet.json): 从屏幕底边升起、覆盖在当前页面之上的面板，顶部有抓手可供拖动或下滑关闭。打断程度介于模态框与 气泡卡片之间：有遮罩但拇指可及、可下滑快速收起。是移动端承接筛选、
+- [Badge / 徽标](/api/concept/components/badge.json): 徽标是附在图标或文字旁的小标记，用圆点、数字或短标签说明相关内容的状态。消息入口旁的圆点表示有新消息，数字则告诉用户还有多少条未读，方便决定是否现在查看。
+- [Bottom Sheet / 底部抽屉](/api/concept/components/bottom-sheet.json): 底部抽屉是从屏幕下沿升起的面板，让用户在当前页面上方处理一组相关操作。分享看板时，可以在面板里选择复制短链或生成二维码，可拖动的抽屉还能下滑收起。
 - [Breadcrumb / 面包屑](/api/concept/components/breadcrumb.json): 面包屑按层级列出从入口到当前页面的路径，帮助用户看清自己在哪里，并直接返回任意上级。浏览组件库里的导航文件夹时，点击路径中的组件库就能回到上层，无需逐页后退。
-- [Button / 按钮](/api/concept/components/button.json): 用可点击的色块触发一个明确的动作，是界面中最基础的操作入口。 通过填充、描边、幽灵等视觉层级区分主次操作，按压时有即时的下沉反馈， 繁忙时进入加载态并禁用点击，
-- [Card / 卡片](/api/concept/components/card.json): 用圆角边框或底色围出一块自包含内容的矩形容器，一块卡片聚合一组相关信息： 封面图、标题、摘要与操作。是内容流、仪表盘与电商列表的通用显示单元。
-- [Carousel / 轮播](/api/concept/components/carousel.json): 用水平滑动的轨道展示一组内容，同一时刻只突出一项，其余滑出视野或露出边缘作暗示。通过分页点、 箭头或自动播放切换，常用于首屏 Banner、图片画廊与推荐位。适
+- [Button / 按钮](/api/concept/components/button.json): 按钮是点击或用键盘激活后触发操作的控件，文字说明执行什么动作，外观体现操作的主次。编辑发布设置时，可以用实心按钮突出保存更改，让预览和取消在旁边保持可见。
+- [Card / 卡片](/api/concept/components/card.json): 卡片把同一对象的图片、标题、简介和相关操作放在一个有边界的区域里，方便用户逐项浏览。展示摄影合集时，读者可以先看封面和作品数量，再决定查看详情还是保存合集。
+- [Carousel / 轮播](/api/concept/components/carousel.json): 轮播让一组同类内容轮流出现在同一块区域，每次突出其中一项。浏览设计风格画廊时，可以用左右箭头逐张查看示例，也可以通过分页点判断当前位置并跳到感兴趣的一张。
 - [Checkbox / 复选框](/api/concept/components/checkbox.json): 复选框让用户分别勾选或取消多个选项，适合同时选择多项任务。任务清单中，如果只勾选了部分任务，顶部的全选框可以显示一条短横线，表示当前处于半选状态。
-- [Color Picker / 色彩选择器](/api/concept/components/color-picker.json): 用于选定颜色值的控件，形式包括色板网格、渐变取色区加色相滑杆，或直接调用系统取色器。输出十六进制、RGB 或 OKLCH 等颜色值，常与文本输入、透明度滑杆组合
+- [Color Picker / 色彩选择器](/api/concept/components/color-picker.json): 色彩选择器让用户通过色板、渐变区域或输入颜色值来选定颜色。设置品牌色时，可以先用滑杆调整色相，再在渐变区域选取深浅，也可以直接输入已有的十六进制色值。
 - [Combobox / 可搜索选择框](/api/concept/components/combobox.json): 可搜索选择框把输入框和候选列表放在一起，让用户输入部分名称就能缩小选择范围。查找设计风格时，输入关键词只会筛选列表，点击候选项或按回车确认后才算选定。
-- [Command Palette / 命令面板](/api/concept/components/command-palette.json): 用快捷键（⌘K / Ctrl+K）唤出的浮动搜索面板：输入即筛选命令、页面或内容， 键盘上下选择、回车执行。macOS Spotlight 把它带入大众视野， 
-- [Date Picker / 日期选择器](/api/concept/components/date-picker.json): 用日历网格选择日期的复合控件，通常由输入框触发弹出，也常内嵌展示。 头部提供年月切换，网格按周排列日期并高亮今天与选中日； 范围形态用两个日期夹出区间。避免手输
+- [Command Palette / 命令面板](/api/concept/components/command-palette.json): 命令面板把操作和页面入口集中在一个可搜索的列表里，输入关键词就能缩小范围。想找设置页时，输入“设置”即可筛出对应入口，也可以用上下方向键在候选项之间移动。
+- [Date Picker / 日期选择器](/api/concept/components/date-picker.json): 日期选择器把日期按周排在日历中，让用户直接点选某一天或一段时间。选择日期范围时，先点开始日期再点结束日期，日历会标出两端之间的日期，方便核对选中了哪几天。
 - [Drawer / 抽屉](/api/concept/components/drawer.json): 抽屉是从屏幕边缘打开的临时面板，让用户留在当前页面查看详情或处理任务。浏览订单列表时，可以在侧边打开一笔订单的详情，关闭面板后继续查看原来的列表。
 - [Dropdown / 下拉菜单](/api/concept/components/dropdown.json): 下拉菜单在触发按钮旁列出一组可执行的操作，让不常用的命令随手可得。文件旁的更多菜单可以收纳重命名、创建副本和归档等命令，点击命令就能对当前文件执行操作。
 - [Floating Action Button / 悬浮按钮](/api/concept/components/fab.json): 悬浮按钮浮在页面内容上方，通常放在屏幕角落，让用户随时找到当前页面最重要的操作。浏览文档列表时，点击加号可以展开新建草稿、扫描文档和导入文件等快捷操作。
-- [File Upload / 文件上传区](/api/concept/components/file-upload.json): 用于选择文件、展示校验反馈并管理待处理文件列表的表单区域。常见形式为原生文件选择按钮或可拖放区域；拖拽必须有按钮选择作为替代。选择文件不代表已经上传，界面应清楚
-- [Filter Panel / 筛选面板](/api/concept/components/filter-panel.json): 集中承载筛选条件的面板，常驻列表侧边或以抽屉、浮层唤起：复选组、单选、滑杆组合出当前查询。 与列表实时联动刷新结果数，并支持已选条件回显与一键清除。
-- [Input / 输入框](/api/concept/components/input.json): 用一条带边框的水平输入区收集单行文本，是表单的基本单元。 占位符提示期望格式，聚焦时高亮边框引导视线，校验失败时切换错误色 并附提示文案；可内嵌前后缀图标与清除
-- [Lightbox / 灯箱](/api/concept/components/lightbox.json): 以压暗遮罩放大展示图片或视频的媒体浮层，原页面暂时失去交互。内容居中呈现，常配左右切换、缩放与关闭；它是媒体专用的模态框，与通用对话框的区别在于主体是可观赏的视
-- [Menu / 菜单](/api/concept/components/menu.json): 点击或右键触发的临时操作列表浮层：平铺或分组的命令项，选中即执行并关闭。 用于收纳非高频操作（更多、设置、删除），通常以「⋯」按钮或右键唤起。
+- [File Upload / 文件上传区](/api/concept/components/file-upload.json): 文件上传区让用户拖入文件或从设备中选择文件，并在提交前核对文件列表。示例会检查文件格式和大小，允许移除选错的文件，页面只列出文件名和大小，不会上传文件。
+- [Filter Panel / 筛选面板](/api/concept/components/filter-panel.json): 筛选面板把多个条件放在一起，帮助用户从列表中找出符合要求的结果。选购家居用品时，同时选择灯具和金属就能缩小范围，查看匹配数量，清除全部条件后再浏览完整列表。
+- [Input / 输入框](/api/concept/components/input.json): 输入框用来收集单行文字，通常用标签说明填写内容，在格式有误时给出修改提示。填写工作邮箱时，如果提交的地址不完整，用户可以对照提示中的邮箱示例修改后再提交。
+- [Lightbox / 灯箱](/api/concept/components/lightbox.json): 灯箱是在原页面上方放大展示图片或视频的浮层，周围的遮罩压暗背景，让视线集中在作品上。浏览相册时，点开缩略图就能查看大图，还可以用左右箭头切换同组照片。
+- [Menu / 菜单](/api/concept/components/menu.json): 菜单把针对当前对象的操作收进临时展开的列表，方便用户按需选择。点击文件旁的更多操作按钮，可以选择重命名、创建副本或移入归档，选择删除时还会出现确认提示。
 - [Modal / 模态框](/api/concept/components/modal.json): 覆盖在页面之上、带半透明遮罩的对话框，打断用户当前流程，要求先完成弹窗内的任务或决策。 遮罩阻断与底层页面的交互，焦点被暂时困在弹窗内，是容器类浮层中打断程度最
 - [Multi-select / 多选框组](/api/concept/components/multi-select.json): 多选框组允许用户从同一份列表中连续选择多个值，并把已选项显示为可移除的标签。为文章选择主题时，可以同时选中动效和排版，之后单独移除其中一个，保留其余选择。
-- [Navbar / 顶部导航栏](/api/concept/components/navbar.json): 固定在页面顶部的水平导航条：左侧品牌标识，中间主导航链接，右侧搜索、 入口按钮与用户头像。它是网站的"门面导航"，把最重要的三到七个入口压进 一条横向空间，移动
+- [Navbar / 顶部导航栏](/api/concept/components/navbar.json): 顶部导航栏把网站的主要入口横向排在页面上方，常固定在顶部，方便用户切换栏目。浏览产品网站时，可以在产品、资源和定价之间切换，窄屏下则能展开菜单查看这些入口。
 - [Pagination / 分页](/api/concept/components/pagination.json): 分页把长列表分成有编号的页面，用当前页码标明用户正在浏览哪一段内容。查找搜索结果时，可以用上一页和下一页顺序浏览，也可以直接点选页码，回到之前看过的那一页。
 - [Popover / 气泡卡片](/api/concept/components/popover.json): 气泡卡片是点击控件后在它旁边打开的小浮层，可以容纳说明文字和可操作的内容。比如在指标旁放一个详情入口，读者点开就能查看计算方法，关闭后继续阅读原表格。
 - [Progress Bar / 进度条](/api/concept/components/progress-bar.json): 进度条用横条已填充的长度表示任务完成的比例，让用户看出还剩多少。上传文件时，可以用已上传的字节数除以文件总大小来计算百分比，并把它显示在横条旁边。
 - [Radio / 单选框](/api/concept/components/radio.json): 单选框把一组互斥选项同时列出来，选中新选项时会自动取消原来的选择。挑选订阅方案时，用户可以直接比较各档价格和功能，选项较少时比展开下拉选择框更方便。
-- [Rating / 评分](/api/concept/components/rating.json): 用有限等级收集主观评价的输入组件，常见形式是星级或带文字的满意度选项。悬停表示候选分值，点击或键盘选择才提交当前值。应提供每一档的文字含义，区分尚未评分与最低分
+- [Rating / 评分](/api/concept/components/rating.json): 评分让用户从有限的等级中选择一档来表达满意程度，每一档都可以配上文字说明。评价使用体验时，悬停在星星上可以预览对应的评价，点选星级后再提交这次反馈。
 - [Segmented Control / 分段控制器](/api/concept/components/segmented-control.json): 分段控制器把少量互斥选项并排放在一起，选中一项就更新当前内容的呈现方式。查看任务统计时，可按周、月、年切换同一张图的统计周期，标签页则常用来切换不同的内容面板。
 - [Select / 下拉选择](/api/concept/components/select.json): 下拉选择把一组选项收在单行控件里，展开选中一项后，控件会显示当前值。设置时区时，它比平铺所有城市的单选框更省空间，也方便用户在列表收起后核对已选城市。
-- [Sidebar / 侧边栏](/api/concept/components/sidebar.json): 固定在页面一侧（通常左侧）的垂直导航区，承载产品的主要层级入口。 后台管理系统的事实标准：顶部放品牌与全局搜索，侧边栏放模块树，内容区专注任务。
+- [Sidebar / 侧边栏](/api/concept/components/sidebar.json): 侧边栏沿页面一侧纵向排列导航入口，适合把后台中的多个模块按用途分组。用户可以在概览组中选中分析报表，也可以折叠侧边栏，给右侧正在查看的内容留出更多空间。
 - [Slider / 滑块](/api/concept/components/slider.json): 滑块让用户沿轨道拖动手柄来调整数值，手柄的位置和已填充的轨道同时表示当前大小。调节音量时，可以一边拖动一边查看音量数值，无需先想好具体数字再用键盘输入。
 - [Split Button / 分体按钮](/api/concept/components/split-button.json): 分体按钮把常用操作和备选菜单放在相邻的两个点击区域，点击主区就能直接执行默认操作。编辑文档时，点保存即可保留修改，点旁边的箭头还能选择保存并发布或存为模板。
 - [Stepper / 步骤条](/api/concept/components/stepper.json): 步骤条用一组有序节点标出流程中的已完成步骤、当前步骤和剩余步骤，帮助用户估计还有多少工作。创建工作区时，步骤条显示进度，用户通过上一步和下一步按钮在各阶段之间移
 - [Switch / 开关](/api/concept/components/switch.json): 开关用滑块的位置表示一项设置是否开启，拨动后立即生效，无需另点保存。推送通知和自动保存都适合用开关，如果需要等整张表单提交后才应用修改，可以改用复选框。
-- [Table / 表格](/api/concept/components/table.json): 用行与列精确对齐数据的二维表格：一行一条记录、一列一个字段，适合逐列比较、排序与大容量数据浏览。 行可悬停高亮、点击选中，列头通常带排序控制。
+- [Table / 表格](/api/concept/components/table.json): 表格把每条记录排成一行，把同类字段对齐成列，方便用户比较不同记录的数值。查看订单时，点击金额列的表头可以切换升序和降序，再选中一行核对客户和订单状态。
 - [Tabs / 标签页](/api/concept/components/tabs.json): 标签页把相关内容放在同一区域，每次只显示当前标签对应的面板，切换时标签栏保持可见。查看项目时，可以在项目概览、最近动态和设计文件之间切换，无需离开当前页面。
-- [Tag Input / 标签输入](/api/concept/components/tag-input.json): 在文本框里回车或输入分隔符，就把当前内容固化成一枚可删除的标签（chip），标签在框内横向排列， 输入光标始终停在末尾。兼顾「自由输入」与「逐项管理」，常用于收
-- [Textarea / 多行输入框](/api/concept/components/textarea.json): 用一块可多行增长的输入区收集长文本，如简介、备注、留言与反馈。 支持手动或自动增高，常配字数统计与提交按钮；超出上限时计数变红提醒， 内容换行显示而非溢出截断。
-- [Timeline / 时间线](/api/concept/components/timeline.json): 沿时间顺序组织事件的展示组件，通过时间、节点和内容说明事件之间的先后关系。它适合展示活动日志、项目进展或订单状态。时间线呈现已经发生或计划发生的事件，而步骤条强
+- [Tag Input / 标签输入](/api/concept/components/tag-input.json): 标签输入让用户在同一个输入框中逐项添加和移除独立的值。填写话题时，输入一个词后按回车或逗号就能生成一枚标签，点标签上的叉号可以单独移除它，保留其他话题。
+- [Textarea / 多行输入框](/api/concept/components/textarea.json): 多行输入框让用户在同一块区域里分行填写较长的文字，适合撰写留言或产品反馈。内容增加时，输入框可以随行数自动增高，也可以保持固定高度，让用户在框内滚动查看。
+- [Timeline / 时间线](/api/concept/components/timeline.json): 时间线按时间顺序排列事件，用时间和节点展示事情的先后经过。回顾设计项目时，可以从需求对齐一路看到原型评审，展开某个节点查看详情，也可以反转顺序先看最近的进展。
 - [Toast / 轻提示](/api/concept/components/toast.json): 轻提示是一条短暂出现后自动消失的消息，用来告知操作结果，用户无需停下手头的工作。保存成功时可以用它确认结果，需要用户立即处理的错误则应保留在页面上。
-- [Toolbar / 工具条](/api/concept/components/toolbar.json): 把作用于当前视图或选中项的操作按钮压成一条横向（偶尔纵向）控件带，按功能分组并用分隔线 划分。工具条管「动作」，菜单管「选项」，站点导航管「去哪」。典型如编辑器
+- [Toolbar / 工具条](/api/concept/components/toolbar.json): 工具条把作用于当前内容的常用操作并排放在一起，方便用户连续使用。编辑文字时，可以用工具条设置加粗、斜体和对齐方式，也可以在选中文字后才显示相关的排版操作。
 - [Tooltip / 工具提示](/api/concept/components/tooltip.json): 工具提示是鼠标悬停或键盘聚焦时出现在控件旁的简短说明，常用来解释没有文字的图标按钮。如果说明里还需要让用户点击链接或操作按钮，可以改用能交互的浮层。
-- [Tree View / 树形控件](/api/concept/components/tree-view.json): 以嵌套分支展示层级结构的可展开列表，每层节点可折叠或展开，子节点缩进排布于父节点之下。适合文件目录、组织架构、分类体系等天然成树的数据；节点可单选或多选，展开状
+- [Tree View / 树形控件](/api/concept/components/tree-view.json): 树形控件用缩进表示上下级关系，展开一个分支就能看到它下面的项目。浏览文件目录时，可以展开文件夹查找子项，也可以单独选中某个节点，展开分支和选中节点互不影响。
 - [Bulk Actions / 批量操作](/api/concept/patterns/bulk-actions.json): 先用复选框勾选多行数据，再对整个选择集一次性执行同一操作。选择时操作栏浮现，给出已选计数与撤销入口。它把重复的单条点击合并为一次批量决策，适合清理、归档、打标、
 - [Cookie Consent Banner / Cookie 同意条](/api/concept/patterns/cookie-consent.json): 在写入非必要 Cookie 前向用户征求同意的横幅或浮层，属于合规门槛而非系统告警。提供接受、拒绝或颗粒度选项，并记住选择；未作出选择前不得落下追踪类 Cook
 - [Drag & Drop Sorting / 拖拽排序](/api/concept/patterns/drag-and-drop-sorting.json): 用直接拖动的方式调整列表项的先后顺序：按住条目（或把手）拖到目标位置，其余条目实时让位并给出落点提示。 它把"排序"从抽象的上下移按钮变成所见即所得的空间操作，

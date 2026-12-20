@@ -2,6 +2,7 @@
   "id": "card",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "卡片",
     "en": "Card"
@@ -20,8 +21,8 @@
     "Display"
   ],
   "description": {
-    "zh": "用圆角边框或底色围出一块自包含内容的矩形容器，一块卡片聚合一组相关信息： 封面图、标题、摘要与操作。是内容流、仪表盘与电商列表的通用显示单元。",
-    "en": "A self-contained rectangular container outlined by rounded borders or a surface colour, aggregating related content: cover, title, excerpt and actions. The universal display unit of content feeds, dashboards and commerce lists."
+    "zh": "卡片把同一对象的图片、标题、简介和相关操作放在一个有边界的区域里，方便用户逐项浏览。展示摄影合集时，读者可以先看封面和作品数量，再决定查看详情还是保存合集。",
+    "en": "A card groups related content and actions in one panel. A photo collection can show a cover and image count alongside View and Save buttons."
   },
   "use_when": [
     {

@@ -2,6 +2,7 @@
   "id": "textarea",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "多行输入框",
     "en": "Textarea"
@@ -19,8 +20,8 @@
     "Input"
   ],
   "description": {
-    "zh": "用一块可多行增长的输入区收集长文本，如简介、备注、留言与反馈。 支持手动或自动增高，常配字数统计与提交按钮；超出上限时计数变红提醒， 内容换行显示而非溢出截断。",
-    "en": "A growing multi-line field for long text — bios, notes, messages and feedback. It grows manually or automatically, usually paired with a counter and submit button; the count turns red past the limit and content wraps instead of clipping."
+    "zh": "多行输入框让用户在同一块区域里分行填写较长的文字，适合撰写留言或产品反馈。内容增加时，输入框可以随行数自动增高，也可以保持固定高度，让用户在框内滚动查看。",
+    "en": "A text area accepts multiple lines of text for comments or feedback. It can grow as you type or stay at a fixed height and scroll within the field."
   },
   "use_when": [
     {

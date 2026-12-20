@@ -2,6 +2,7 @@
   "id": "sidebar",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "侧边栏",
     "en": "Sidebar"
@@ -19,8 +20,8 @@
     "Navigation"
   ],
   "description": {
-    "zh": "固定在页面一侧（通常左侧）的垂直导航区，承载产品的主要层级入口。 后台管理系统的事实标准：顶部放品牌与全局搜索，侧边栏放模块树，内容区专注任务。",
-    "en": "A vertical navigation area pinned to one side of the page (usually the left), carrying the primary hierarchy of a product. The de facto standard of admin systems: brand and global search on top, module tree in the sidebar, content focused on the task."
+    "zh": "侧边栏沿页面一侧纵向排列导航入口，适合把后台中的多个模块按用途分组。用户可以在概览组中选中分析报表，也可以折叠侧边栏，给右侧正在查看的内容留出更多空间。",
+    "en": "A sidebar groups navigation links vertically beside the main content. In a dashboard, select a report or collapse the sidebar to make room for the view."
   },
   "use_when": [
     {

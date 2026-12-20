@@ -2,6 +2,7 @@
   "id": "lightbox",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "灯箱",
     "en": "Lightbox"
@@ -18,8 +19,8 @@
     "Media"
   ],
   "description": {
-    "zh": "以压暗遮罩放大展示图片或视频的媒体浮层，原页面暂时失去交互。内容居中呈现，常配左右切换、缩放与关闭；它是媒体专用的模态框，与通用对话框的区别在于主体是可观赏的视觉内容而非表单或文案。",
-    "en": "A media overlay that enlarges an image or video over a dimmed, temporarily inert page. The media is centered and usually paired with prev/next, zoom and close. It is a modal specialised for viewing rather than for forms or copy — that is what separates it from a generic dialog."
+    "zh": "灯箱是在原页面上方放大展示图片或视频的浮层，周围的遮罩压暗背景，让视线集中在作品上。浏览相册时，点开缩略图就能查看大图，还可以用左右箭头切换同组照片。",
+    "en": "A lightbox displays media over a dimmed page. Select a thumbnail to see a larger photo, then use the arrows to browse the rest of the gallery."
   },
   "use_when": [
     {

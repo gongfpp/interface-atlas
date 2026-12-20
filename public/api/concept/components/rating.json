@@ -2,6 +2,7 @@
   "id": "rating",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "评分",
     "en": "Rating"
@@ -16,8 +17,8 @@
     "Feedback"
   ],
   "description": {
-    "zh": "用有限等级收集主观评价的输入组件，常见形式是星级或带文字的满意度选项。悬停表示候选分值，点击或键盘选择才提交当前值。应提供每一档的文字含义，区分尚未评分与最低分；只读平均分则应明确标注统计数量，避免让用户误以为可以操作。",
-    "en": "An input for a bounded subjective score, often represented by stars or labeled satisfaction levels. Hover previews a value; pointer or keyboard selection commits it. Give each level a text meaning, distinguish no rating from the lowest score, and label read-only averages and their sample counts clearly."
+    "zh": "评分让用户从有限的等级中选择一档来表达满意程度，每一档都可以配上文字说明。评价使用体验时，悬停在星星上可以预览对应的评价，点选星级后再提交这次反馈。",
+    "en": "A rating control lets you choose a level of satisfaction. Hover over a star to preview its label, then select a score before submitting feedback."
   },
   "use_when": [
     {

@@ -2,6 +2,7 @@
   "id": "navbar",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "顶部导航栏",
     "en": "Navbar"
@@ -19,8 +20,8 @@
     "Navigation"
   ],
   "description": {
-    "zh": "固定在页面顶部的水平导航条：左侧品牌标识，中间主导航链接，右侧搜索、 入口按钮与用户头像。它是网站的\"门面导航\"，把最重要的三到七个入口压进 一条横向空间，移动端折叠为汉堡菜单。常配合 position: sticky 在滚动时保持可见。",
-    "en": "A horizontal navigation bar pinned to the top of the page: brand on the left, primary links in the middle, search, actions and avatar on the right. It is the front door of a site — the 3–7 most important destinations compressed into one strip, folding into a hamburger menu on mobile. Usually kept visible with position: sticky."
+    "zh": "顶部导航栏把网站的主要入口横向排在页面上方，常固定在顶部，方便用户切换栏目。浏览产品网站时，可以在产品、资源和定价之间切换，窄屏下则能展开菜单查看这些入口。",
+    "en": "A navigation bar groups key destinations at the top of a site. Switch between Product, Resources and Pricing or expand the menu on small screens."
   },
   "use_when": [
     {

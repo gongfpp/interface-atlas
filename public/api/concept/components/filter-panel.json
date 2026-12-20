@@ -2,6 +2,7 @@
   "id": "filter-panel",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "筛选面板",
     "en": "Filter Panel"
@@ -20,8 +21,8 @@
     "Navigation"
   ],
   "description": {
-    "zh": "集中承载筛选条件的面板，常驻列表侧边或以抽屉、浮层唤起：复选组、单选、滑杆组合出当前查询。 与列表实时联动刷新结果数，并支持已选条件回显与一键清除。",
-    "en": "A panel concentrating filter controls beside the list (or revealed in a drawer or popover): checkbox groups, radios and sliders compose the current query. It syncs with the list to refresh result counts, echoes selected conditions and offers clear-all."
+    "zh": "筛选面板把多个条件放在一起，帮助用户从列表中找出符合要求的结果。选购家居用品时，同时选择灯具和金属就能缩小范围，查看匹配数量，清除全部条件后再浏览完整列表。",
+    "en": "A filter panel narrows a list by combining criteria. Choose lighting and metal to see matches and their count, or clear all filters to start over."
   },
   "use_when": [
     {

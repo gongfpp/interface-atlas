@@ -2,6 +2,7 @@
   "id": "color-picker",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "色彩选择器",
     "en": "Color Picker"
@@ -18,8 +19,8 @@
     "Input"
   ],
   "description": {
-    "zh": "用于选定颜色值的控件，形式包括色板网格、渐变取色区加色相滑杆，或直接调用系统取色器。输出十六进制、RGB 或 OKLCH 等颜色值，常与文本输入、透明度滑杆组合；设计工具与主题配置中最常见。",
-    "en": "A control for choosing a colour, taking the form of a swatch grid, a gradient canvas with hue sliders, or the OS picker. It outputs hex, RGB or OKLCH values and often pairs with a text field and an opacity slider. Most at home in design tools and theme settings."
+    "zh": "色彩选择器让用户通过色板、渐变区域或输入颜色值来选定颜色。设置品牌色时，可以先用滑杆调整色相，再在渐变区域选取深浅，也可以直接输入已有的十六进制色值。",
+    "en": "A color picker lets you choose a color visually or by value. For a brand color, adjust the hue and pick a shade, or enter a known hex code."
   },
   "use_when": [
     {

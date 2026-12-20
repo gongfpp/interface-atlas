@@ -2,6 +2,7 @@
   "id": "alert",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "警告提示",
     "en": "Alert"
@@ -19,8 +20,8 @@
     "Feedback"
   ],
   "description": {
-    "zh": "嵌在页面流内、带状态色底色的横条，用于必须被看见的消息：错误、警告、重要通知。 它占据文档流而不是覆盖内容，通常常驻直到问题被处理或用户手动关闭。",
-    "en": "An inline, status-coloured banner inside the page flow for messages that must be seen: errors, warnings, important notices. It takes layout space instead of overlaying, and stays until the issue is resolved or the user dismisses it."
+    "zh": "警告提示是页面内的消息条，用颜色和文字标明操作状态，提醒用户处理问题。保存项目时如果漏填了名称，表单旁的提示会说明保存失败，并指出需要补填的内容。",
+    "en": "An alert displays a prominent message within the page. If a project fails to save, it can point out that the project name is missing."
   },
   "use_when": [
     {

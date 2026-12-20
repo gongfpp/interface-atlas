@@ -2,6 +2,7 @@
   "id": "file-upload",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "文件上传区",
     "en": "File Upload"
@@ -16,8 +17,8 @@
     "Form"
   ],
   "description": {
-    "zh": "用于选择文件、展示校验反馈并管理待处理文件列表的表单区域。常见形式为原生文件选择按钮或可拖放区域；拖拽必须有按钮选择作为替代。选择文件不代表已经上传，界面应清楚区分待上传、处理中、成功和失败，并说明允许的格式与大小。",
-    "en": "A form region for selecting files, checking constraints and managing a pending list. It may use a native picker or a drop zone, but drag-and-drop must have a picker alternative. Selection is not upload completion: distinguish pending, processing, success and failure, and explain accepted types and size limits."
+    "zh": "文件上传区让用户拖入文件或从设备中选择文件，并在提交前核对文件列表。示例会检查文件格式和大小，允许移除选错的文件，页面只列出文件名和大小，不会上传文件。",
+    "en": "A file upload area accepts dropped files or opens a file chooser. This demo checks type and size and lists file names without uploading anything."
   },
   "use_when": [
     {

@@ -2,6 +2,7 @@
   "id": "badge",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "徽标",
     "en": "Badge"
@@ -20,8 +21,8 @@
     "Status"
   ],
   "description": {
-    "zh": "附着在元素角落或行内的小型状态标记：圆点、数字计数或短文字标签。用于表达未读数量、 状态（新、已废弃）或分类；不参与交互，视觉上从属于宿主元素。",
-    "en": "A small status marker attached to an element's corner or inline: a dot, a count or a short label. It signals unread counts, status (new, deprecated) or category; non-interactive and visually subordinate to its host element."
+    "zh": "徽标是附在图标或文字旁的小标记，用圆点、数字或短标签说明相关内容的状态。消息入口旁的圆点表示有新消息，数字则告诉用户还有多少条未读，方便决定是否现在查看。",
+    "en": "A badge adds a small status marker to an icon or label. A dot signals new messages, while a number tells you how many are unread."
   },
   "use_when": [
     {

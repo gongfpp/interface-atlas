@@ -1407,6 +1407,7 @@
       "apiUrl": "/api/concept/components/alert.json",
       "md": "/components/alert.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "警告提示",
         "en": "Alert"
@@ -1424,8 +1425,8 @@
         "Feedback"
       ],
       "description": {
-        "zh": "嵌在页面流内、带状态色底色的横条，用于必须被看见的消息：错误、警告、重要通知。 它占据文档流而不是覆盖内容，通常常驻直到问题被处理或用户手动关闭。",
-        "en": "An inline, status-coloured banner inside the page flow for messages that must be seen: errors, warnings, important notices. It takes layout space instead of overlaying, and stays until the issue is resolved or the user dismisses it."
+        "zh": "警告提示是页面内的消息条，用颜色和文字标明操作状态，提醒用户处理问题。保存项目时如果漏填了名称，表单旁的提示会说明保存失败，并指出需要补填的内容。",
+        "en": "An alert displays a prominent message within the page. If a project fails to save, it can point out that the project name is missing."
       },
       "use_when": [
         {
@@ -1866,6 +1867,7 @@
       "apiUrl": "/api/concept/components/badge.json",
       "md": "/components/badge.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "徽标",
         "en": "Badge"
@@ -1884,8 +1886,8 @@
         "Status"
       ],
       "description": {
-        "zh": "附着在元素角落或行内的小型状态标记：圆点、数字计数或短文字标签。用于表达未读数量、 状态（新、已废弃）或分类；不参与交互，视觉上从属于宿主元素。",
-        "en": "A small status marker attached to an element's corner or inline: a dot, a count or a short label. It signals unread counts, status (new, deprecated) or category; non-interactive and visually subordinate to its host element."
+        "zh": "徽标是附在图标或文字旁的小标记，用圆点、数字或短标签说明相关内容的状态。消息入口旁的圆点表示有新消息，数字则告诉用户还有多少条未读，方便决定是否现在查看。",
+        "en": "A badge adds a small status marker to an icon or label. A dot signals new messages, while a number tells you how many are unread."
       },
       "use_when": [
         {
@@ -2060,6 +2062,7 @@
       "apiUrl": "/api/concept/components/bottom-sheet.json",
       "md": "/components/bottom-sheet.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "底部抽屉",
         "en": "Bottom Sheet"
@@ -2078,8 +2081,8 @@
         "Mobile"
       ],
       "description": {
-        "zh": "从屏幕底边升起、覆盖在当前页面之上的面板，顶部有抓手可供拖动或下滑关闭。打断程度介于模态框与 气泡卡片之间：有遮罩但拇指可及、可下滑快速收起。是移动端承接筛选、分享、短表单的默认容器， 桌面端应改用侧边抽屉或居中对话框。",
-        "en": "A panel that rises from the bottom edge over the current page, with a grabber for dragging or swipe-to-dismiss. Its interruption level sits between a modal and a popover: there is a backdrop, yet it is thumb-reachable and collapses on a downward swipe. The default mobile container for filters, sharing and short forms; on desktop prefer a side drawer or centered dialog."
+        "zh": "底部抽屉是从屏幕下沿升起的面板，让用户在当前页面上方处理一组相关操作。分享看板时，可以在面板里选择复制短链或生成二维码，可拖动的抽屉还能下滑收起。",
+        "en": "A bottom sheet slides up over the current screen. When sharing a board, you can choose a short link or a QR code, or drag the handle down to dismiss it."
       },
       "disambiguation": {
         "zh": "「抽屉」有歧义：底部抽屉（Bottom Sheet）指从底边升起的面板；侧边抽屉（Drawer）从左右边缘滑入； 系统对话框的 sheet 是居中弹出的文档式窗口；表格软件的 sheet 则指工作表，与浮层无关。",
@@ -2523,6 +2526,7 @@
       "apiUrl": "/api/concept/components/button.json",
       "md": "/components/button.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "按钮",
         "en": "Button"
@@ -2540,8 +2544,8 @@
         "Form"
       ],
       "description": {
-        "zh": "用可点击的色块触发一个明确的动作，是界面中最基础的操作入口。 通过填充、描边、幽灵等视觉层级区分主次操作，按压时有即时的下沉反馈， 繁忙时进入加载态并禁用点击，防止重复提交。",
-        "en": "A clickable block that triggers one clear action — the most basic interactive element of any interface. Fill, outline and ghost styles rank primary against secondary actions; presses give instant sink-in feedback, and a busy state disables further clicks to prevent double submission."
+        "zh": "按钮是点击或用键盘激活后触发操作的控件，文字说明执行什么动作，外观体现操作的主次。编辑发布设置时，可以用实心按钮突出保存更改，让预览和取消在旁边保持可见。",
+        "en": "A button triggers an action when clicked or activated by keyboard. A solid fill makes Save Changes stand out beside Preview and Cancel."
       },
       "use_when": [
         {
@@ -2803,6 +2807,7 @@
       "apiUrl": "/api/concept/components/card.json",
       "md": "/components/card.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "卡片",
         "en": "Card"
@@ -2821,8 +2826,8 @@
         "Display"
       ],
       "description": {
-        "zh": "用圆角边框或底色围出一块自包含内容的矩形容器，一块卡片聚合一组相关信息： 封面图、标题、摘要与操作。是内容流、仪表盘与电商列表的通用显示单元。",
-        "en": "A self-contained rectangular container outlined by rounded borders or a surface colour, aggregating related content: cover, title, excerpt and actions. The universal display unit of content feeds, dashboards and commerce lists."
+        "zh": "卡片把同一对象的图片、标题、简介和相关操作放在一个有边界的区域里，方便用户逐项浏览。展示摄影合集时，读者可以先看封面和作品数量，再决定查看详情还是保存合集。",
+        "en": "A card groups related content and actions in one panel. A photo collection can show a cover and image count alongside View and Save buttons."
       },
       "use_when": [
         {
@@ -3023,6 +3028,7 @@
       "apiUrl": "/api/concept/components/carousel.json",
       "md": "/components/carousel.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "轮播",
         "en": "Carousel"
@@ -3041,8 +3047,8 @@
         "Media"
       ],
       "description": {
-        "zh": "用水平滑动的轨道展示一组内容，同一时刻只突出一项，其余滑出视野或露出边缘作暗示。通过分页点、 箭头或自动播放切换，常用于首屏 Banner、图片画廊与推荐位。适合「一组同类内容、逐个浏览」的场景， 不适合需要并排对照的信息。",
-        "en": "A horizontally scrolling track of items where one slide takes focus at a time and the rest slide out or peek at the edge as a hint. Switching uses dots, arrows or autoplay — common in hero banners, image galleries and recommendation rails. Fits \"browse one item after another\" content, not information that must be compared side by side."
+        "zh": "轮播让一组同类内容轮流出现在同一块区域，每次突出其中一项。浏览设计风格画廊时，可以用左右箭头逐张查看示例，也可以通过分页点判断当前位置并跳到感兴趣的一张。",
+        "en": "A carousel shows one item at a time in a shared space. In a style gallery, arrows move between examples and dots let you jump to a specific slide."
       },
       "use_when": [
         {
@@ -3464,6 +3470,7 @@
       "apiUrl": "/api/concept/components/color-picker.json",
       "md": "/components/color-picker.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "色彩选择器",
         "en": "Color Picker"
@@ -3480,8 +3487,8 @@
         "Input"
       ],
       "description": {
-        "zh": "用于选定颜色值的控件，形式包括色板网格、渐变取色区加色相滑杆，或直接调用系统取色器。输出十六进制、RGB 或 OKLCH 等颜色值，常与文本输入、透明度滑杆组合；设计工具与主题配置中最常见。",
-        "en": "A control for choosing a colour, taking the form of a swatch grid, a gradient canvas with hue sliders, or the OS picker. It outputs hex, RGB or OKLCH values and often pairs with a text field and an opacity slider. Most at home in design tools and theme settings."
+        "zh": "色彩选择器让用户通过色板、渐变区域或输入颜色值来选定颜色。设置品牌色时，可以先用滑杆调整色相，再在渐变区域选取深浅，也可以直接输入已有的十六进制色值。",
+        "en": "A color picker lets you choose a color visually or by value. For a brand color, adjust the hue and pick a shade, or enter a known hex code."
       },
       "use_when": [
         {
@@ -3860,6 +3867,7 @@
       "apiUrl": "/api/concept/components/command-palette.json",
       "md": "/components/command-palette.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "命令面板",
         "en": "Command Palette"
@@ -3878,8 +3886,8 @@
         "Search"
       ],
       "description": {
-        "zh": "用快捷键（⌘K / Ctrl+K）唤出的浮动搜索面板：输入即筛选命令、页面或内容， 键盘上下选择、回车执行。macOS Spotlight 把它带入大众视野， 现在是效率工具和开发者产品的标配。",
-        "en": "A floating search panel summoned with ⌘K / Ctrl+K: type to filter commands, pages or content, navigate with arrow keys, execute with Enter. Popularized by macOS Spotlight; now standard in power-user products."
+        "zh": "命令面板把操作和页面入口集中在一个可搜索的列表里，输入关键词就能缩小范围。想找设置页时，输入“设置”即可筛出对应入口，也可以用上下方向键在候选项之间移动。",
+        "en": "A command palette filters actions and pages as you type. Search for Settings to narrow the list, or use the arrow keys to highlight a match."
       },
       "use_when": [
         {
@@ -4076,6 +4084,7 @@
       "apiUrl": "/api/concept/components/date-picker.json",
       "md": "/components/date-picker.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "日期选择器",
         "en": "Date Picker"
@@ -4093,8 +4102,8 @@
         "Input"
       ],
       "description": {
-        "zh": "用日历网格选择日期的复合控件，通常由输入框触发弹出，也常内嵌展示。 头部提供年月切换，网格按周排列日期并高亮今天与选中日； 范围形态用两个日期夹出区间。避免手输日期的格式错误。",
-        "en": "A composite control picking dates on a calendar grid, usually popped from a trigger input but often shown inline. The header navigates months, the grid lays days out by week highlighting today and the selection; the range form bounds an interval with two dates. It avoids manual date-entry mistakes."
+        "zh": "日期选择器把日期按周排在日历中，让用户直接点选某一天或一段时间。选择日期范围时，先点开始日期再点结束日期，日历会标出两端之间的日期，方便核对选中了哪几天。",
+        "en": "A date picker lets you choose a day or a range on a calendar. Select the start and end dates to see which days fall within the highlighted range."
       },
       "use_when": [
         {
@@ -4999,6 +5008,7 @@
       "apiUrl": "/api/concept/components/file-upload.json",
       "md": "/components/file-upload.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "文件上传区",
         "en": "File Upload"
@@ -5013,8 +5023,8 @@
         "Form"
       ],
       "description": {
-        "zh": "用于选择文件、展示校验反馈并管理待处理文件列表的表单区域。常见形式为原生文件选择按钮或可拖放区域；拖拽必须有按钮选择作为替代。选择文件不代表已经上传，界面应清楚区分待上传、处理中、成功和失败，并说明允许的格式与大小。",
-        "en": "A form region for selecting files, checking constraints and managing a pending list. It may use a native picker or a drop zone, but drag-and-drop must have a picker alternative. Selection is not upload completion: distinguish pending, processing, success and failure, and explain accepted types and size limits."
+        "zh": "文件上传区让用户拖入文件或从设备中选择文件，并在提交前核对文件列表。示例会检查文件格式和大小，允许移除选错的文件，页面只列出文件名和大小，不会上传文件。",
+        "en": "A file upload area accepts dropped files or opens a file chooser. This demo checks type and size and lists file names without uploading anything."
       },
       "use_when": [
         {
@@ -5160,6 +5170,7 @@
       "apiUrl": "/api/concept/components/filter-panel.json",
       "md": "/components/filter-panel.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "筛选面板",
         "en": "Filter Panel"
@@ -5178,8 +5189,8 @@
         "Navigation"
       ],
       "description": {
-        "zh": "集中承载筛选条件的面板，常驻列表侧边或以抽屉、浮层唤起：复选组、单选、滑杆组合出当前查询。 与列表实时联动刷新结果数，并支持已选条件回显与一键清除。",
-        "en": "A panel concentrating filter controls beside the list (or revealed in a drawer or popover): checkbox groups, radios and sliders compose the current query. It syncs with the list to refresh result counts, echoes selected conditions and offers clear-all."
+        "zh": "筛选面板把多个条件放在一起，帮助用户从列表中找出符合要求的结果。选购家居用品时，同时选择灯具和金属就能缩小范围，查看匹配数量，清除全部条件后再浏览完整列表。",
+        "en": "A filter panel narrows a list by combining criteria. Choose lighting and metal to see matches and their count, or clear all filters to start over."
       },
       "use_when": [
         {
@@ -5360,6 +5371,7 @@
       "apiUrl": "/api/concept/components/input.json",
       "md": "/components/input.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "输入框",
         "en": "Input"
@@ -5377,8 +5389,8 @@
         "Input"
       ],
       "description": {
-        "zh": "用一条带边框的水平输入区收集单行文本，是表单的基本单元。 占位符提示期望格式，聚焦时高亮边框引导视线，校验失败时切换错误色 并附提示文案；可内嵌前后缀图标与清除按钮，受控管理输入值。",
-        "en": "A single-line bordered field for collecting text — the basic unit of every form. Placeholder hints the expected format, focus highlights the border to guide the eye, and failed validation switches to an error color with a hint. Prefix and suffix icons or a clear button can live inside, and the value is controlled state."
+        "zh": "输入框用来收集单行文字，通常用标签说明填写内容，在格式有误时给出修改提示。填写工作邮箱时，如果提交的地址不完整，用户可以对照提示中的邮箱示例修改后再提交。",
+        "en": "A text input collects a single line of text. If you submit an incomplete work email address, an error message shows an example of the expected format."
       },
       "use_when": [
         {
@@ -5603,6 +5615,7 @@
       "apiUrl": "/api/concept/components/lightbox.json",
       "md": "/components/lightbox.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "灯箱",
         "en": "Lightbox"
@@ -5619,8 +5632,8 @@
         "Media"
       ],
       "description": {
-        "zh": "以压暗遮罩放大展示图片或视频的媒体浮层，原页面暂时失去交互。内容居中呈现，常配左右切换、缩放与关闭；它是媒体专用的模态框，与通用对话框的区别在于主体是可观赏的视觉内容而非表单或文案。",
-        "en": "A media overlay that enlarges an image or video over a dimmed, temporarily inert page. The media is centered and usually paired with prev/next, zoom and close. It is a modal specialised for viewing rather than for forms or copy — that is what separates it from a generic dialog."
+        "zh": "灯箱是在原页面上方放大展示图片或视频的浮层，周围的遮罩压暗背景，让视线集中在作品上。浏览相册时，点开缩略图就能查看大图，还可以用左右箭头切换同组照片。",
+        "en": "A lightbox displays media over a dimmed page. Select a thumbnail to see a larger photo, then use the arrows to browse the rest of the gallery."
       },
       "use_when": [
         {
@@ -5838,6 +5851,7 @@
       "apiUrl": "/api/concept/components/menu.json",
       "md": "/components/menu.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "菜单",
         "en": "Menu"
@@ -5856,8 +5870,8 @@
         "Overlay"
       ],
       "description": {
-        "zh": "点击或右键触发的临时操作列表浮层：平铺或分组的命令项，选中即执行并关闭。 用于收纳非高频操作（更多、设置、删除），通常以「⋯」按钮或右键唤起。",
-        "en": "A temporary overlay listing actions, opened by click or right-click: flat or grouped command items that execute and close on selection. It houses infrequent actions (more, settings, delete), usually behind a \"⋯\" button or a context click."
+        "zh": "菜单把针对当前对象的操作收进临时展开的列表，方便用户按需选择。点击文件旁的更多操作按钮，可以选择重命名、创建副本或移入归档，选择删除时还会出现确认提示。",
+        "en": "A menu lists actions for the current item. Open a file’s More actions menu to rename, duplicate or archive it, or choose Delete to see a confirmation."
       },
       "use_when": [
         {
@@ -6591,6 +6605,7 @@
       "apiUrl": "/api/concept/components/navbar.json",
       "md": "/components/navbar.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "顶部导航栏",
         "en": "Navbar"
@@ -6608,8 +6623,8 @@
         "Navigation"
       ],
       "description": {
-        "zh": "固定在页面顶部的水平导航条：左侧品牌标识，中间主导航链接，右侧搜索、 入口按钮与用户头像。它是网站的\"门面导航\"，把最重要的三到七个入口压进 一条横向空间，移动端折叠为汉堡菜单。常配合 position: sticky 在滚动时保持可见。",
-        "en": "A horizontal navigation bar pinned to the top of the page: brand on the left, primary links in the middle, search, actions and avatar on the right. It is the front door of a site — the 3–7 most important destinations compressed into one strip, folding into a hamburger menu on mobile. Usually kept visible with position: sticky."
+        "zh": "顶部导航栏把网站的主要入口横向排在页面上方，常固定在顶部，方便用户切换栏目。浏览产品网站时，可以在产品、资源和定价之间切换，窄屏下则能展开菜单查看这些入口。",
+        "en": "A navigation bar groups key destinations at the top of a site. Switch between Product, Resources and Pricing or expand the menu on small screens."
       },
       "use_when": [
         {
@@ -7788,6 +7803,7 @@
       "apiUrl": "/api/concept/components/rating.json",
       "md": "/components/rating.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "评分",
         "en": "Rating"
@@ -7802,8 +7818,8 @@
         "Feedback"
       ],
       "description": {
-        "zh": "用有限等级收集主观评价的输入组件，常见形式是星级或带文字的满意度选项。悬停表示候选分值，点击或键盘选择才提交当前值。应提供每一档的文字含义，区分尚未评分与最低分；只读平均分则应明确标注统计数量，避免让用户误以为可以操作。",
-        "en": "An input for a bounded subjective score, often represented by stars or labeled satisfaction levels. Hover previews a value; pointer or keyboard selection commits it. Give each level a text meaning, distinguish no rating from the lowest score, and label read-only averages and their sample counts clearly."
+        "zh": "评分让用户从有限的等级中选择一档来表达满意程度，每一档都可以配上文字说明。评价使用体验时，悬停在星星上可以预览对应的评价，点选星级后再提交这次反馈。",
+        "en": "A rating control lets you choose a level of satisfaction. Hover over a star to preview its label, then select a score before submitting feedback."
       },
       "use_when": [
         {
@@ -8374,6 +8390,7 @@
       "apiUrl": "/api/concept/components/sidebar.json",
       "md": "/components/sidebar.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "侧边栏",
         "en": "Sidebar"
@@ -8391,8 +8408,8 @@
         "Navigation"
       ],
       "description": {
-        "zh": "固定在页面一侧（通常左侧）的垂直导航区，承载产品的主要层级入口。 后台管理系统的事实标准：顶部放品牌与全局搜索，侧边栏放模块树，内容区专注任务。",
-        "en": "A vertical navigation area pinned to one side of the page (usually the left), carrying the primary hierarchy of a product. The de facto standard of admin systems: brand and global search on top, module tree in the sidebar, content focused on the task."
+        "zh": "侧边栏沿页面一侧纵向排列导航入口，适合把后台中的多个模块按用途分组。用户可以在概览组中选中分析报表，也可以折叠侧边栏，给右侧正在查看的内容留出更多空间。",
+        "en": "A sidebar groups navigation links vertically beside the main content. In a dashboard, select a report or collapse the sidebar to make room for the view."
       },
       "use_when": [
         {
@@ -9446,6 +9463,7 @@
       "apiUrl": "/api/concept/components/table.json",
       "md": "/components/table.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "表格",
         "en": "Table"
@@ -9464,8 +9482,8 @@
         "Data"
       ],
       "description": {
-        "zh": "用行与列精确对齐数据的二维表格：一行一条记录、一列一个字段，适合逐列比较、排序与大容量数据浏览。 行可悬停高亮、点击选中，列头通常带排序控制。",
-        "en": "A two-dimensional grid aligning data in rows and columns — one record per row, one field per column — built for column-by-column comparison, sorting and high-volume browsing. Rows highlight on hover and support selection; column headers usually carry sort controls."
+        "zh": "表格把每条记录排成一行，把同类字段对齐成列，方便用户比较不同记录的数值。查看订单时，点击金额列的表头可以切换升序和降序，再选中一行核对客户和订单状态。",
+        "en": "A table aligns records in rows and fields in columns. Click the Amount header to sort orders by value, then select a row to check the customer and status."
       },
       "use_when": [
         {
@@ -9921,6 +9939,7 @@
       "apiUrl": "/api/concept/components/tag-input.json",
       "md": "/components/tag-input.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "标签输入",
         "en": "Tag Input"
@@ -9938,8 +9957,8 @@
         "Input"
       ],
       "description": {
-        "zh": "在文本框里回车或输入分隔符，就把当前内容固化成一枚可删除的标签（chip），标签在框内横向排列， 输入光标始终停在末尾。兼顾「自由输入」与「逐项管理」，常用于收件人、话题标签、文件名与 过滤条件。Backspace 删最后一枚，点 × 删指定项。",
-        "en": "Pressing Enter or typing a separator turns the current text into a removable chip; chips line up inside the field while the caret stays at the end. It mixes free typing with per-item management — common for recipients, hashtags, file names and filter terms. Backspace removes the last chip, the × removes a specific one."
+        "zh": "标签输入让用户在同一个输入框中逐项添加和移除独立的值。填写话题时，输入一个词后按回车或逗号就能生成一枚标签，点标签上的叉号可以单独移除它，保留其他话题。",
+        "en": "A tag input turns typed values into separate tags. Press Enter or type a comma to add a topic, then use its remove button to drop just that topic."
       },
       "use_when": [
         {
@@ -10142,6 +10161,7 @@
       "apiUrl": "/api/concept/components/textarea.json",
       "md": "/components/textarea.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "多行输入框",
         "en": "Textarea"
@@ -10159,8 +10179,8 @@
         "Input"
       ],
       "description": {
-        "zh": "用一块可多行增长的输入区收集长文本，如简介、备注、留言与反馈。 支持手动或自动增高，常配字数统计与提交按钮；超出上限时计数变红提醒， 内容换行显示而非溢出截断。",
-        "en": "A growing multi-line field for long text — bios, notes, messages and feedback. It grows manually or automatically, usually paired with a counter and submit button; the count turns red past the limit and content wraps instead of clipping."
+        "zh": "多行输入框让用户在同一块区域里分行填写较长的文字，适合撰写留言或产品反馈。内容增加时，输入框可以随行数自动增高，也可以保持固定高度，让用户在框内滚动查看。",
+        "en": "A text area accepts multiple lines of text for comments or feedback. It can grow as you type or stay at a fixed height and scroll within the field."
       },
       "use_when": [
         {
@@ -10367,6 +10387,7 @@
       "apiUrl": "/api/concept/components/timeline.json",
       "md": "/components/timeline.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "时间线",
         "en": "Timeline"
@@ -10381,8 +10402,8 @@
         "Data Display"
       ],
       "description": {
-        "zh": "沿时间顺序组织事件的展示组件，通过时间、节点和内容说明事件之间的先后关系。它适合展示活动日志、项目进展或订单状态。时间线呈现已经发生或计划发生的事件，而步骤条强调需要用户完成的任务阶段；当事件可展开时，应保留事件标题和时间，避免用户失去位置。",
-        "en": "A display that orders events by time, using timestamps, markers and content to explain sequence. It works for activity logs, project journals or order history. Unlike a stepper, which emphasizes task stages to complete, a timeline tells an event story. Keep titles and times visible when details expand."
+        "zh": "时间线按时间顺序排列事件，用时间和节点展示事情的先后经过。回顾设计项目时，可以从需求对齐一路看到原型评审，展开某个节点查看详情，也可以反转顺序先看最近的进展。",
+        "en": "A timeline arranges events in time order. Review a design project from initial goals to prototype review, expand an event or show the latest update first."
       },
       "use_when": [
         {
@@ -10791,6 +10812,7 @@
       "apiUrl": "/api/concept/components/toolbar.json",
       "md": "/components/toolbar.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "工具条",
         "en": "Toolbar"
@@ -10808,8 +10830,8 @@
         "Controls"
       ],
       "description": {
-        "zh": "把作用于当前视图或选中项的操作按钮压成一条横向（偶尔纵向）控件带，按功能分组并用分隔线 划分。工具条管「动作」，菜单管「选项」，站点导航管「去哪」。典型如编辑器的加粗 / 斜体排版条、 图片查看器的旋转下载条、列表页的批量操作条。",
-        "en": "A strip of controls that act on the current view or selection, grouped by function and split by separators. A toolbar runs actions; a menu lists options; site navigation says where to go. Think of an editor's bold/italic bar, an image viewer's rotate/download bar, or a list page's bulk-action bar."
+        "zh": "工具条把作用于当前内容的常用操作并排放在一起，方便用户连续使用。编辑文字时，可以用工具条设置加粗、斜体和对齐方式，也可以在选中文字后才显示相关的排版操作。",
+        "en": "A toolbar groups common actions for the current content. Text editors can keep formatting buttons in view or show them when you select text."
       },
       "disambiguation": {
         "zh": "工具条（Toolbar）是动作按钮的集合，按钮点了就执行；菜单条（Menubar）是菜单入口的集合， 点开后还要在列表里再选一次；导航条（Navbar）是站点或应用的目的地入口，点击会改变路由或 页面。看「点完之后发生什么」：执行动作 → 工具条；展开选项 → 菜单；换页面 → 导航。",
@@ -11274,6 +11296,7 @@
       "apiUrl": "/api/concept/components/tree-view.json",
       "md": "/components/tree-view.md",
       "status": "published",
+      "updated": "2026-12-20",
       "name": {
         "zh": "树形控件",
         "en": "Tree View"
@@ -11290,8 +11313,8 @@
         "Navigation"
       ],
       "description": {
-        "zh": "以嵌套分支展示层级结构的可展开列表，每层节点可折叠或展开，子节点缩进排布于父节点之下。适合文件目录、组织架构、分类体系等天然成树的数据；节点可单选或多选，展开状态与选中状态相互独立。",
-        "en": "An expandable list that shows hierarchy as nested branches: each node folds or opens and its children indent underneath. Fits file directories, org charts and taxonomies. Nodes may be single- or multi-select, and expanded state stays independent of selection."
+        "zh": "树形控件用缩进表示上下级关系，展开一个分支就能看到它下面的项目。浏览文件目录时，可以展开文件夹查找子项，也可以单独选中某个节点，展开分支和选中节点互不影响。",
+        "en": "A tree view indents child items beneath their parents. In a file tree, expanding a folder reveals its contents without changing the selection."
       },
       "use_when": [
         {

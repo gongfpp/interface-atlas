@@ -2,6 +2,7 @@
   "id": "input",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "输入框",
     "en": "Input"
@@ -19,8 +20,8 @@
     "Input"
   ],
   "description": {
-    "zh": "用一条带边框的水平输入区收集单行文本，是表单的基本单元。 占位符提示期望格式，聚焦时高亮边框引导视线，校验失败时切换错误色 并附提示文案；可内嵌前后缀图标与清除按钮，受控管理输入值。",
-    "en": "A single-line bordered field for collecting text — the basic unit of every form. Placeholder hints the expected format, focus highlights the border to guide the eye, and failed validation switches to an error color with a hint. Prefix and suffix icons or a clear button can live inside, and the value is controlled state."
+    "zh": "输入框用来收集单行文字，通常用标签说明填写内容，在格式有误时给出修改提示。填写工作邮箱时，如果提交的地址不完整，用户可以对照提示中的邮箱示例修改后再提交。",
+    "en": "A text input collects a single line of text. If you submit an incomplete work email address, an error message shows an example of the expected format."
   },
   "use_when": [
     {

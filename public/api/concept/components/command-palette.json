@@ -2,6 +2,7 @@
   "id": "command-palette",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "命令面板",
     "en": "Command Palette"
@@ -20,8 +21,8 @@
     "Search"
   ],
   "description": {
-    "zh": "用快捷键（⌘K / Ctrl+K）唤出的浮动搜索面板：输入即筛选命令、页面或内容， 键盘上下选择、回车执行。macOS Spotlight 把它带入大众视野， 现在是效率工具和开发者产品的标配。",
-    "en": "A floating search panel summoned with ⌘K / Ctrl+K: type to filter commands, pages or content, navigate with arrow keys, execute with Enter. Popularized by macOS Spotlight; now standard in power-user products."
+    "zh": "命令面板把操作和页面入口集中在一个可搜索的列表里，输入关键词就能缩小范围。想找设置页时，输入“设置”即可筛出对应入口，也可以用上下方向键在候选项之间移动。",
+    "en": "A command palette filters actions and pages as you type. Search for Settings to narrow the list, or use the arrow keys to highlight a match."
   },
   "use_when": [
     {

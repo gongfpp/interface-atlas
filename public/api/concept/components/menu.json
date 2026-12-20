@@ -2,6 +2,7 @@
   "id": "menu",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "菜单",
     "en": "Menu"
@@ -20,8 +21,8 @@
     "Overlay"
   ],
   "description": {
-    "zh": "点击或右键触发的临时操作列表浮层：平铺或分组的命令项，选中即执行并关闭。 用于收纳非高频操作（更多、设置、删除），通常以「⋯」按钮或右键唤起。",
-    "en": "A temporary overlay listing actions, opened by click or right-click: flat or grouped command items that execute and close on selection. It houses infrequent actions (more, settings, delete), usually behind a \"⋯\" button or a context click."
+    "zh": "菜单把针对当前对象的操作收进临时展开的列表，方便用户按需选择。点击文件旁的更多操作按钮，可以选择重命名、创建副本或移入归档，选择删除时还会出现确认提示。",
+    "en": "A menu lists actions for the current item. Open a file’s More actions menu to rename, duplicate or archive it, or choose Delete to see a confirmation."
   },
   "use_when": [
     {

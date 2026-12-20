@@ -2,6 +2,7 @@
   "id": "table",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "表格",
     "en": "Table"
@@ -20,8 +21,8 @@
     "Data"
   ],
   "description": {
-    "zh": "用行与列精确对齐数据的二维表格：一行一条记录、一列一个字段，适合逐列比较、排序与大容量数据浏览。 行可悬停高亮、点击选中，列头通常带排序控制。",
-    "en": "A two-dimensional grid aligning data in rows and columns — one record per row, one field per column — built for column-by-column comparison, sorting and high-volume browsing. Rows highlight on hover and support selection; column headers usually carry sort controls."
+    "zh": "表格把每条记录排成一行，把同类字段对齐成列，方便用户比较不同记录的数值。查看订单时，点击金额列的表头可以切换升序和降序，再选中一行核对客户和订单状态。",
+    "en": "A table aligns records in rows and fields in columns. Click the Amount header to sort orders by value, then select a row to check the customer and status."
   },
   "use_when": [
     {

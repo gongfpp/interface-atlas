@@ -2,6 +2,7 @@
   "id": "tree-view",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "树形控件",
     "en": "Tree View"
@@ -18,8 +19,8 @@
     "Navigation"
   ],
   "description": {
-    "zh": "以嵌套分支展示层级结构的可展开列表，每层节点可折叠或展开，子节点缩进排布于父节点之下。适合文件目录、组织架构、分类体系等天然成树的数据；节点可单选或多选，展开状态与选中状态相互独立。",
-    "en": "An expandable list that shows hierarchy as nested branches: each node folds or opens and its children indent underneath. Fits file directories, org charts and taxonomies. Nodes may be single- or multi-select, and expanded state stays independent of selection."
+    "zh": "树形控件用缩进表示上下级关系，展开一个分支就能看到它下面的项目。浏览文件目录时，可以展开文件夹查找子项，也可以单独选中某个节点，展开分支和选中节点互不影响。",
+    "en": "A tree view indents child items beneath their parents. In a file tree, expanding a folder reveals its contents without changing the selection."
   },
   "use_when": [
     {

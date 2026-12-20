@@ -2,6 +2,7 @@
   "id": "button",
   "type": "components",
   "status": "published",
+  "updated": "2026-12-20",
   "name": {
     "zh": "按钮",
     "en": "Button"
@@ -19,8 +20,8 @@
     "Form"
   ],
   "description": {
-    "zh": "用可点击的色块触发一个明确的动作，是界面中最基础的操作入口。 通过填充、描边、幽灵等视觉层级区分主次操作，按压时有即时的下沉反馈， 繁忙时进入加载态并禁用点击，防止重复提交。",
-    "en": "A clickable block that triggers one clear action — the most basic interactive element of any interface. Fill, outline and ghost styles rank primary against secondary actions; presses give instant sink-in feedback, and a busy state disables further clicks to prevent double submission."
+    "zh": "按钮是点击或用键盘激活后触发操作的控件，文字说明执行什么动作，外观体现操作的主次。编辑发布设置时，可以用实心按钮突出保存更改，让预览和取消在旁边保持可见。",
+    "en": "A button triggers an action when clicked or activated by keyboard. A solid fill makes Save Changes stand out beside Preview and Cancel."
   },
   "use_when": [
     {
