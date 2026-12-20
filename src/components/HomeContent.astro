@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { getConcepts, POPULAR_IDS, type Concept, type ConceptType } from '@/lib/content';
 import ConceptCard from '@/components/ConceptCard.astro';
 import StyleThumb from '@/components/StyleThumb.astro';
@@ -23,6 +25,21 @@ const all = await Promise.all(
 const total = all.reduce((n, g) => n + g.concepts.length, 0);
 const { getCollection: getCol } = await import('astro:content');
 const gallery = (await getCol('gallery')).filter((e) => e.data.status === 'published');
+// 只导入首页精选的封面，避免把整套公开图库再输出一份。
+const gallerySources = import.meta.glob<ImageMetadata>([
+  '/public/images/button-motion/reference-01.webp',
+  '/public/images/gallery/component-design/overview.webp',
+  '/public/images/gallery/input/1.webp',
+  '/public/images/gallery/landing-page/01.webp',
+  '/public/images/gallery/menu-dropdown/0.webp',
+], { import: 'default' });
+const galleryCards = await Promise.all(gallery.slice(0, 5).map(async (entry) => {
+  const file = entry.data.images[0]?.file ?? '';
+  const image = await gallerySources[`/public${file}`]?.();
+  return { entry, file, image };
+}));
+const gallerySizes = '(min-width: 48rem) calc((min(100vw, 72rem) - 128px) / 5 - 2px), (min-width: 40rem) calc((100vw - 72px) / 3 - 2px), calc((100vw - 56px) / 2 - 2px)';
+const galleryImageClass = 'aspect-[4/5] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]';
 const styleSpecs = await getStylePreviews();
 const popular = (await Promise.all(
   (Object.keys(TYPE_LABELS) as ConceptType[]).map((t2) => getConcepts(t2)),
@@ -83,7 +100,7 @@ const allIds: Array<{ type: string; id: string }> = all.flatMap((g) =>
         title={`${spec.nameZh} ${spec.nameEn}`}
         aria-label={locale === 'zh' ? `查看${spec.nameZh}的风格与交互` : `Explore ${spec.nameEn}: visual style and interactions`}
       >
-        <StyleThumb spec={spec} locale={locale} />
+        <StyleThumb spec={spec} locale={locale} cardLayout="home" />
         <p class="mt-2.5 flex items-baseline justify-between px-0.5">
           <span class="font-serif text-lg font-semibold transition-colors group-hover:text-accent">{locale === 'zh' ? spec.nameZh : spec.nameEn}</span>
           <span class="text-sm text-ink-3">{locale === 'zh' ? spec.nameEn : spec.nameZh}</span>
@@ -123,19 +140,27 @@ const allIds: Array<{ type: string; id: string }> = all.flatMap((g) =>
     <a href={localePath('/gallery', locale)} class="text-sm text-accent hover:underline">{t('viewAll', locale)} →</a>
   </div>
   <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
-    {gallery.slice(0, 5).map((entry) => (
+    {galleryCards.map(({ entry, file, image }) => (
       <a
         href={localePath(`/gallery/${entry.id}`, locale)}
         class="group overflow-hidden rounded-lg border border-line bg-raised transition-all hover:-translate-y-0.5 hover:border-accent"
       >
-        <img
-          src={withBase(entry.data.images[0]?.file ?? '')}
-          alt={entry.data.name[locale]}
-          loading="lazy"
-          width="800"
-          height="1000"
-          class="aspect-[4/5] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-        />
+        {image
+          ? <Image
+              src={image}
+              alt={entry.data.name[locale]}
+              format="webp"
+              width={240}
+              height={300}
+              widths={[160, 240, 360, 480, 720]}
+              sizes={gallerySizes}
+              loading="lazy"
+              fit="cover"
+              position="top"
+              class={galleryImageClass}
+            />
+          : <img src={withBase(file)} alt={entry.data.name[locale]} loading="lazy" width="800" height="1000" class={galleryImageClass} />
+        }
         <p class="truncate p-2.5 text-sm font-medium group-hover:text-accent">{entry.data.name[locale]}</p>
       </a>
     ))}
@@ -146,7 +171,7 @@ const allIds: Array<{ type: string; id: string }> = all.flatMap((g) =>
   <section class="pb-16">
     <h2 class="mb-5 font-serif text-2xl font-semibold md:text-3xl">{t('popularConcepts', locale)}</h2>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-      {popular.map((c) => <ConceptCard concept={c} locale={locale} />)}
+      {popular.map((c) => <ConceptCard concept={c} locale={locale} styleCardLayout="home-popular" />)}
     </div>
   </section>
 )}

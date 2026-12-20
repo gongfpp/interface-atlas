@@ -7,6 +7,7 @@ import StyleSignatureArt from '@/components/StyleSignatureArt.astro';
 import '@/styles/generic-style-pages.css';
 import '@/styles/style-signatures.css';
 import type { Locale } from '@/lib/i18n';
+import type { StyleCardLayout } from '@/lib/style-card-images';
 import { getTeamSceneData, getTeamCalendarDays, teamDate, teamMonthLabel, TEAM_INITIAL_DATE, TEAM_INITIAL_YEAR, TEAM_INITIAL_MONTH } from '@/lib/team-scene-data';
 
 interface Props {
@@ -15,9 +16,10 @@ interface Props {
   compact?: boolean;
   locale?: Locale;
   interactive?: boolean;
+  cardLayout?: StyleCardLayout;
   imageLoading?: 'eager' | 'lazy';
 }
-const { spec: sourceSpec, compact = false, locale = 'zh', interactive = false, imageLoading } = Astro.props;
+const { spec: sourceSpec, compact = false, locale = 'zh', interactive = false, cardLayout, imageLoading } = Astro.props;
 const spec = localizeStylePreview(sourceSpec, locale);
 const referenceScene = REFERENCE_STYLE_SLUGS.includes(spec.slug);
 const text = (zh: string, en: string) => locale === 'zh' ? zh : en;
@@ -40,7 +42,7 @@ const inkOn = (background: string) => {
 };
 ---
 
-{referenceScene ? <ReferenceStyleScene slug={spec.slug} locale={locale} interactive={interactive} imageLoading={imageLoading} /> : (
+{referenceScene ? <ReferenceStyleScene slug={spec.slug} locale={locale} interactive={interactive} cardLayout={cardLayout} imageLoading={imageLoading} /> : (
 
 <div data-style-scene={spec.slug} data-scene-locale={locale} data-generic-style data-scene-interactive={interactive ? 'true' : undefined} class="overflow-hidden border" style={`background:#fff;border-color:${t.cardBorder};border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.09)`}>
   <!-- 浏览器 chrome -->
@@ -211,7 +213,7 @@ const inkOn = (background: string) => {
 
           <!-- 右侧视觉面板 -->
           <div data-generic-art data-art-panel={spec.panel} class="col-span-3 relative flex h-[120px] items-center justify-center overflow-hidden" style={`background:${t.card};border:1px solid ${t.cardBorder};border-radius:${t.radius};backdrop-filter:${t.blur ?? 'none'};box-shadow:${t.shadow ?? 'none'}`}>
-            {['art-deco','cyberpunk','organic','bauhaus','retro-futurism'].includes(spec.slug) && <StyleSignatureArt slug={spec.slug} locale={locale} imageLoading={imageLoading} />}
+            {['art-deco','cyberpunk','organic','bauhaus','retro-futurism'].includes(spec.slug) && <StyleSignatureArt slug={spec.slug} locale={locale} cardLayout={cardLayout} imageLoading={imageLoading} />}
             {spec.panel === 'shapes' && !['art-deco','bauhaus'].includes(spec.slug) && (() => {
               const c = t.triCards ?? [t.accent, t.accent, t.accent];
               return (
