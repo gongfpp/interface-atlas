@@ -35,12 +35,14 @@ const compareMembers = d.compare
     ]
   : [];
 
+const allStylePreviews = await getStylePreviews();
+const stylePreviewMap = new Map(allStylePreviews.map((s) => [s.slug, s]));
 const styleOptions = all
   .filter((c) => c.conceptType === 'styles')
   .map((c) => ({ id: c.id, name: c.data.name[locale], guide: c.data.prompts.design[locale] }))
   .sort((a, b) => a.name.localeCompare(b.name));
 const styleSpec = concept.conceptType === 'styles'
-  ? (await getStylePreviews()).find((s) => s.slug === concept.id)
+  ? stylePreviewMap.get(concept.id)
   : undefined;
 
 const references = (await getCollection('gallery')).filter(g => g.data.status === 'published' && (g.data.related_component === concept.id || (concept.id === 'menu' && g.data.related_component === 'dropdown')));
@@ -113,16 +115,19 @@ const jsonLd = buildArticleJsonLd({
     {concept.id === 'button' && concept.conceptType === 'components' && <ButtonMotionEntry locale={locale} />}
     {['menu', 'dropdown'].includes(concept.id) && concept.conceptType === 'components' && <MenuExampleEntry locale={locale} />}
 
-    <nav class="detail-nav" style={styleSpec ? 'position:static' : undefined} aria-label={locale === 'zh' ? '本页目录' : 'On this page'}>
-      <a href="#overview">{locale === 'zh' ? '概览' : 'Overview'}</a>
-      {d.demo && <a href="#playground">{styleSpec ? (locale === 'zh' ? '风格演示' : 'Style lab') : locale === 'zh' ? '交互实验室' : 'Playground'}</a>}
-      <a href="#variants">{locale === 'zh' ? '形式与用法' : 'Variants'}</a>
-      {references.length > 0 && <a href="#references">{locale === 'zh' ? '设计参考' : 'Visual references'}</a>}
-      <a href="#implementation">{locale === 'zh' ? '实现要点' : 'Implementation'}</a>
-      <a href="#prompts">{locale === 'zh' ? '复制 Prompt' : 'Prompts'}</a>
-    </nav>
+    <div class="detail-nav-wrap" style={styleSpec ? 'position:static' : undefined}>
+      <nav class="detail-nav" aria-label={locale === 'zh' ? '本页目录' : 'On this page'}>
+        <a href="#overview">{locale === 'zh' ? '概览' : 'Overview'}</a>
+        {d.demo && <a href="#playground">{styleSpec ? (locale === 'zh' ? '风格演示' : 'Style lab') : locale === 'zh' ? '交互实验室' : 'Playground'}</a>}
+        <a href="#variants">{locale === 'zh' ? '形式与用法' : 'Variants'}</a>
+        {references.length > 0 && <a href="#references">{locale === 'zh' ? '设计参考' : 'Visual references'}</a>}
+        <a href="#implementation">{locale === 'zh' ? '实现要点' : 'Implementation'}</a>
+        <a href="#prompts">{locale === 'zh' ? '复制 Prompt' : 'Prompts'}</a>
+      </nav>
+      {!styleSpec && <div id="read-progress" class="read-progress" aria-hidden="true"></div>}
+    </div>
     <section id="overview" class="py-8">
-      <h2 class={sectionTitle}>{locale === 'zh' ? '这是什么' : 'What is it'}</h2>
+      <h2 class={`detail-section-title ${sectionTitle}`} data-number="01">{locale === 'zh' ? '这是什么' : 'What is it'}</h2>
       <p class="max-w-3xl leading-relaxed text-ink-2">{d.description[locale]}</p>
       {d.disambiguation && (
         <div class="mt-5 max-w-3xl rounded-xl border border-line bg-raised p-5">
@@ -159,7 +164,7 @@ const jsonLd = buildArticleJsonLd({
     {d.demo && (
       <section id="playground" class="pb-10">
         <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="detail-section-title font-serif text-2xl font-semibold" data-number="01">{styleSpec ? (locale === 'zh' ? '风格演示' : 'Style in action') : locale === 'zh' ? '交互实验室' : 'Interactive playground'}</h2>
+          <h2 class="detail-section-title font-serif text-2xl font-semibold" data-number="02">{styleSpec ? (locale === 'zh' ? '风格演示' : 'Style in action') : locale === 'zh' ? '交互实验室' : 'Interactive playground'}</h2>
           <span class="text-xs text-ink-3">{styleSpec ? (locale === 'zh' ? '同一张页面，直接操作' : 'The same page, ready to use') : locale === 'zh' ? '试一试，再决定怎么用' : 'Try it. Make an informed choice.'}</span>
         </div>
         {d.playground && <p class="mb-4 max-w-3xl text-sm leading-relaxed text-ink-2">{d.playground.task[locale]}</p>}
@@ -204,16 +209,16 @@ const jsonLd = buildArticleJsonLd({
     </section>}
 
     <section class="grid grid-cols-1 gap-5 pb-10 md:grid-cols-2">
-      <div class={card}>
-        <h2 class={`mb-3 font-serif text-lg font-semibold text-green-700 dark:text-green-400`}>
+      <div class={`${card} border-t-2`} style="border-top-color: var(--color-ok)">
+        <h2 class="mb-3 font-serif text-lg font-semibold" style="color: var(--color-ok)">
           ✓ {locale === 'zh' ? '适用场景' : 'When to use'}
         </h2>
         <ul class="space-y-2 text-sm leading-relaxed text-ink-2">
           {d.use_when.map((item) => <li>{item[locale]}</li>)}
         </ul>
       </div>
-      <div class={card}>
-        <h2 class={`mb-3 font-serif text-lg font-semibold text-accent`}>
+      <div class={`${card} detail-card-avoid border-t-2`} style="border-top-color: var(--color-accent)">
+        <h2 class="mb-3 font-serif text-lg font-semibold text-accent">
           ✕ {locale === 'zh' ? '不适用场景' : 'When not to use'}
         </h2>
         <ul class="space-y-2 text-sm leading-relaxed text-ink-2">
@@ -224,7 +229,7 @@ const jsonLd = buildArticleJsonLd({
 
     {d.variants.length > 0 && (
       <section id="variants" class="pb-10">
-        <h2 class={sectionTitle}>{locale === 'zh' ? '常见形式' : 'Variants'}</h2>
+        <h2 class={`detail-section-title ${sectionTitle}`} data-number="03">{locale === 'zh' ? '常见形式' : 'Variants'}</h2>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
           {d.variants.map((v) => (
             <div class="rounded-lg border border-line bg-raised p-4">
@@ -256,7 +261,7 @@ const jsonLd = buildArticleJsonLd({
 
     {d.implementation && (
       <section id="implementation" class="pb-10">
-        <h2 class={sectionTitle}>{locale === 'zh' ? '实现要点' : 'Implementation'}</h2>
+        <h2 class={`detail-section-title ${sectionTitle}`} data-number="04">{locale === 'zh' ? '实现要点' : 'Implementation'}</h2>
         <div class={card}>
           <div class="mb-3 flex flex-wrap gap-2">
             {d.implementation.css.map((css) => (
@@ -270,7 +275,13 @@ const jsonLd = buildArticleJsonLd({
             <h3 class="mb-2 font-semibold">{d.implementation.example.title[locale]}</h3>
             <p class="max-w-3xl text-sm leading-relaxed text-ink-2">{d.implementation.example.summary[locale]}</p>
             {d.implementation.example.css && (
-              <pre tabindex="0" class="mt-4 max-w-full overflow-x-auto rounded bg-code-bg p-4 text-xs leading-relaxed"><code>{d.implementation.example.css}</code></pre>
+              <div class="mt-4 overflow-hidden rounded-lg border border-line bg-code-bg">
+                <div class="flex items-center justify-between border-b border-line px-3.5 py-1.5 text-[11px] font-mono text-ink-3">
+                  <span>CSS</span>
+                  <button type="button" data-copy-css class="rounded px-2 py-0.5 text-ink-2 transition-colors hover:bg-raised hover:text-accent">{locale === 'zh' ? '复制代码' : 'Copy'}</button>
+                </div>
+                <pre tabindex="0" class="max-w-full overflow-x-auto p-4 text-xs leading-relaxed"><code>{d.implementation.example.css}</code></pre>
+              </div>
             )}
             {d.demo && <a class="mt-4 inline-block text-sm text-accent underline" href="#playground">{locale === 'zh' ? '体验上面的整页示例' : 'Try the interactive page example'}</a>}
           </div>
@@ -384,12 +395,17 @@ const jsonLd = buildArticleJsonLd({
       <section class="pb-10">
         <h2 class={sectionTitle}>{locale === 'zh' ? '可搭配的风格' : 'Applicable styles'}</h2>
         <div class="flex flex-wrap gap-2">
-          {d.applicable_styles.map((sid) => (
-            <a href={conceptPath({ id: sid, conceptType: 'styles' } as Concept, locale)}
-               class="rounded-full border border-line px-3 py-1 text-sm text-ink-2 hover:border-accent hover:text-accent">
-              {sid}
-            </a>
-          ))}
+          {d.applicable_styles.map((sid) => {
+            const sp = stylePreviewMap.get(sid);
+            const label = sp ? (locale === 'zh' ? sp.nameZh : sp.nameEn) : sid;
+            return (
+              <a href={conceptPath({ id: sid, conceptType: 'styles' } as Concept, locale)}
+                 class="inline-flex items-center gap-2 rounded-full border border-line bg-raised px-3.5 py-1.5 text-sm text-ink-2 transition-colors hover:border-accent hover:text-accent">
+                {sp && <span class="h-2.5 w-2.5 rounded-full border border-black/15" style={`background:${sp.tokens.accent || sp.tokens.bg}`} aria-hidden="true"></span>}
+                <span>{label}</span>
+              </a>
+            );
+          })}
         </div>
       </section>
     )}
@@ -464,10 +480,15 @@ const jsonLd = buildArticleJsonLd({
       }
 
       var btt = document.getElementById('back-to-top');
-      if (btt) {
+      var prog = document.getElementById('read-progress');
+      if (btt || prog) {
         var ticking = false;
         var update = function () {
-          btt.classList.toggle('is-visible', window.scrollY > 500);
+          if (btt) btt.classList.toggle('is-visible', window.scrollY > 500);
+          if (prog) {
+            var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            prog.style.transform = 'scaleX(' + Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) + ')';
+          }
           ticking = false;
         };
         window.addEventListener('scroll', function () {
@@ -477,11 +498,25 @@ const jsonLd = buildArticleJsonLd({
           }
         }, { passive: true });
         update();
-        btt.addEventListener('click', function () {
-          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
-        });
+        if (btt) {
+          btt.addEventListener('click', function () {
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+          });
+        }
       }
+
+      document.querySelectorAll('[data-copy-css]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var code = btn.parentElement && btn.parentElement.nextElementSibling;
+          if (!code || !navigator.clipboard) return;
+          navigator.clipboard.writeText(code.textContent || '').then(function () {
+            var orig = btn.textContent;
+            btn.textContent = document.documentElement.lang.startsWith('zh') ? '已复制 ✓' : 'Copied ✓';
+            setTimeout(function () { btn.textContent = orig; }, 1600);
+          }).catch(function () {});
+        });
+      });
     })();
   </script>
 </BaseLayout>

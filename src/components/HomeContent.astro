@@ -52,6 +52,15 @@ const popular = (await Promise.all(
 const allIds: Array<{ type: string; id: string }> = all.flatMap((g) =>
   g.concepts.map((c: Concept) => ({ type: g.type, id: c.id })),
 );
+const TYPE_BLURBS: Record<string, { zh: string; en: string }> = {
+  styles: { zh: '25 套完整视觉语言', en: '25 visual languages' },
+  components: { zh: '可交互标准控件与状态', en: 'Interactive controls' },
+  patterns: { zh: '高频任务流程范式', en: 'Proven UX flows' },
+  motion: { zh: '缓动曲线与反馈节奏', en: 'Easing & feedback' },
+  pages: { zh: '经典页面骨架与区块', en: 'Page skeletons' },
+  foundation: { zh: '色彩、排版、间距与栅格', en: 'Color, type & grids' },
+  a11y: { zh: '键盘导航与无障碍实践', en: 'Keyboard & inclusive UI' },
+};
 ---
 
 <section class="home-hero" data-track-region="home-hero">
@@ -60,21 +69,55 @@ const allIds: Array<{ type: string; id: string }> = all.flatMap((g) =>
     <h1 class="font-serif text-4xl font-semibold leading-[1.2] tracking-tight md:text-5xl">{locale === 'zh' ? '看见好设计，' : 'Discover the design.'}<br/><span class="text-accent">{locale === 'zh' ? '也看懂好设计。' : 'Understand the details.'}</span></h1>
     <p class="mt-5 max-w-lg text-sm leading-7 text-ink-2">{locale === 'zh' ? '从「这个叫什么」到「我也能实现」。探索视觉风格，亲手试用组件，把灵感变成下一次创作。' : 'From “what is that called?” to “I can build that.” Explore visual styles, try real components and turn inspiration into your next creation.'}</p>
     <HeroSearch client:load locale={locale} />
+<<<<<<< HEAD
     {featuredTask && <a href={localePath(`/tasks/${featuredTask.id}`, locale)} class="mt-4 inline-block rounded text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
       {featuredTask.title[locale]} <span aria-hidden="true">→</span>
     </a>}
     <div class="mt-6 flex flex-wrap gap-2">{[['/components', '探索组件', 'Explore components'], ['/styles', '寻找风格', 'Find a style'], ['/gallery', '浏览参考图', 'Visual references'], ['/motion/buttons', '40 种按钮动效', '40 button effects']].map(([path,zh,en]) => <a href={localePath(path,locale)} class="rounded-full border border-line bg-raised px-4 py-2 text-xs transition-colors hover:border-accent hover:text-accent">{locale === 'zh' ? zh : en} ↗</a>)}</div>
     <p class="mt-6 font-mono text-[11px] text-ink-3" data-testid="stats">{total} {t('entriesCount', locale)} · {all.length} {locale === 'zh' ? '大类型' : 'types'} · 中 / EN</p>
+=======
+    <p class="mt-3 text-xs text-ink-3">{t('searchHint', locale)}</p>
+    <div class="mt-6 flex flex-wrap gap-2">{[['/components', '探索组件', 'Explore components'], ['/styles', '寻找风格', 'Find a style'], ['/gallery', '浏览参考图', 'Visual references'], ['/motion/buttons', '40 种按钮动效', '40 button effects']].map(([path,zh,en]) => <a href={localePath(path,locale)} class="group rounded-full border border-line bg-raised px-4 py-2 text-xs transition-colors hover:border-accent hover:text-accent">{locale === 'zh' ? zh : en} <span class="arrow-shift" aria-hidden="true">↗</span></a>)}</div>
+    <p class="tabular-nums mt-6 font-mono text-[11px] text-ink-3" data-testid="stats">{total} {t('entriesCount', locale)} · {all.length} {locale === 'zh' ? '大类型' : 'types'} · 中 / EN</p>
+>>>>>>> a15b448 (feat(ui): elevate editorial visual polish, live hero specimens, taxonomy icons and mobile explore bar)
   </div>
   <div class="home-specimens" role="group" aria-label={locale === 'zh' ? '设计标本' : 'Design specimens'}>
-    <a href={localePath('/styles/organic', locale)} class="home-organic"><span class="font-mono text-[9px] tracking-widest">01 / ORGANIC</span><span class="mt-5 block font-serif text-4xl leading-tight">Closer to<br/><i>nature.</i></span><span class="home-leaf" aria-hidden="true"></span><span class="mt-6 block text-xs">{locale === 'zh' ? '有机自然 · 探索风格' : 'Organic · Explore the style'} ↗</span></a>
-    <a href={localePath('/components/tabs', locale)} class="home-mini"><span class="font-mono text-[9px] text-ink-3">02 / COMPONENTS</span><div class="my-4 flex gap-1 rounded-lg bg-code-bg p-1 text-[10px]"><span class="rounded-md bg-raised px-3 py-1.5 shadow-sm">{locale === 'zh' ? '概览' : 'Overview'}</span><span class="px-3 py-1.5 text-ink-3">{locale === 'zh' ? '动态' : 'Activity'}</span></div><span class="font-serif text-xl">{locale === 'zh' ? '细节，可以亲手体验。' : 'Details you can feel.'}</span><span class="mt-4 block text-xs text-accent">{locale === 'zh' ? '试用标签页' : 'Try tabs'} ↗</span></a>
-    <a href={localePath('/styles/art-deco',locale)} class="home-deco"><span class="font-mono text-[9px] tracking-widest">03 / ART DECO</span><span class="my-4 block font-serif text-2xl">The art of<br/>the extraordinary.</span><span class="text-[10px] tracking-widest">{locale === 'zh' ? '装饰艺术' : 'ART DECO'} ↗</span></a>
+    <a href={localePath('/styles/organic', locale)} class="home-organic group">
+      <span class="font-mono text-[9px] tracking-[.2em] opacity-80">01 / ORGANIC</span>
+      <span class="mt-5 block font-serif text-4xl leading-tight">Closer to<br/><i>nature.</i></span>
+      <svg class="home-leaf" viewBox="0 0 160 190" fill="none" aria-hidden="true">
+        <path d="M126 16C74 22 30 66 26 138c46 8 98-20 112-84 4-14 3-28-12-38Z" fill="url(#leafGradA)" />
+        <path d="M118 28C88 66 64 102 36 146" stroke="#f2f4e8" stroke-width="1.4" stroke-linecap="round" opacity=".75" />
+        <path d="M94 60c-18-3-32 1-42 9M78 86c-17-2-30 2-38 11M96 64c6 14 5 28-1 40" stroke="#f2f4e8" stroke-width="1" stroke-linecap="round" opacity=".55" />
+        <defs>
+          <linearGradient id="leafGradA" x1="132" y1="18" x2="26" y2="144" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#b8c591" />
+            <stop offset="1" stop-color="#49603b" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="mt-6 block text-xs font-medium">{locale === 'zh' ? '有机自然 · 探索风格' : 'Organic · Explore the style'} <span class="arrow-shift" aria-hidden="true">↗</span></span>
+    </a>
+    <div class="home-mini" data-hero-mini-tabs>
+      <span class="font-mono text-[9px] tracking-[.16em] text-ink-3">02 / COMPONENTS</span>
+      <div class="my-4 flex gap-1 rounded-lg bg-code-bg p-1 text-[10px]" role="tablist" aria-label={locale === 'zh' ? '交互标本预览' : 'Interactive specimen preview'}>
+        <button type="button" role="tab" aria-selected="true" data-mini-tab="0" class="home-mini-tab flex-1 rounded-md px-2.5 py-1.5 text-ink-3">{locale === 'zh' ? '概览' : 'Overview'}</button>
+        <button type="button" role="tab" aria-selected="false" data-mini-tab="1" class="home-mini-tab flex-1 rounded-md px-2.5 py-1.5 text-ink-3">{locale === 'zh' ? '动态' : 'Activity'}</button>
+      </div>
+      <span class="font-serif text-xl leading-snug" data-mini-panel-title>{locale === 'zh' ? '细节，可以亲手体验。' : 'Details you can feel.'}</span>
+      <span class="mt-1 text-[11px] text-ink-3" data-mini-panel-sub>{locale === 'zh' ? '点上面的标签试试切换' : 'Tap the tabs above to try'}</span>
+      <a href={localePath('/components/tabs', locale)} class="group mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline">{locale === 'zh' ? '试用标签页' : 'Try tabs'} <span class="arrow-shift" aria-hidden="true">↗</span></a>
+    </div>
+    <a href={localePath('/styles/art-deco',locale)} class="home-deco group">
+      <span class="font-mono text-[9px] tracking-[.2em] opacity-80">03 / ART DECO</span>
+      <span class="my-4 block font-serif text-2xl leading-snug">The art of<br/>the extraordinary.</span>
+      <span class="text-[10px] tracking-[.18em]">{locale === 'zh' ? '装饰艺术' : 'ART DECO'} <span class="arrow-shift" aria-hidden="true">↗</span></span>
+    </a>
   </div>
 </section>
 
 <section class="mb-12 border-y border-line py-5">
-  <div class="grid grid-cols-1 gap-4 md:grid-cols-3">{(locale === 'zh' ? [['01','发现','按风格、组件或口语描述找到灵感。'],['02','体验','切换形式与尺寸，在真实交互中理解细节。'],['03','实现','复制说明与 Prompt，接入自己的项目。']] : [['01','Discover','Find an idea by style, component or plain language.'],['02','Explore','Try forms and sizes through real interactions.'],['03','Build','Bring the guidance and prompts into your own project.']]).map(([num,title,desc]) => <div class="flex gap-4"><span class="pt-1 font-mono text-xs text-accent">{num}</span><div><p class="text-sm font-medium">{title}</p><p class="mt-1 text-xs leading-6 text-ink-3">{desc}</p></div></div>)}</div>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-3">{(locale === 'zh' ? [['01','发现','按风格、组件或口语描述找到灵感。'],['02','体验','切换形式与尺寸，在真实交互中理解细节。'],['03','实现','复制说明与 Prompt，接入自己的项目。']] : [['01','Discover','Find an idea by style, component or plain language.'],['02','Explore','Try forms and sizes through real interactions.'],['03','Build','Bring the guidance and prompts into your own project.']]).map(([num,title,desc]) => <div class="flex gap-4"><span class="tabular-nums pt-1 font-mono text-xs text-accent">{num}</span><div><p class="text-sm font-medium">{title}</p><p class="mt-1 text-xs leading-6 text-ink-3">{desc}</p></div></div>)}</div>
 </section>
 
 <section class="home-tasks" aria-labelledby="home-tasks-heading" data-track-region="home-tasks">
@@ -83,56 +126,79 @@ const allIds: Array<{ type: string; id: string }> = all.flatMap((g) =>
   <div class="home-task-grid">{TASK_GUIDES.map((guide, index) => <a class="home-task-card" href={localePath(`/tasks/${guide.id}`, locale)}><span class="task-number">0{index + 1} / START HERE</span><strong>{guide.title[locale]}</strong><p>{guide.intro[locale]}</p><span>{locale === 'zh' ? '打开精选路径' : 'Open the curated path'} →</span></a>)}</div>
 </section>
 
-<!-- 风格 = 首页主视觉 -->
+<!-- 风格 = 首页主视觉（精选 6 种高反差风格，保持阅读节奏） -->
 <section class="pb-16" data-home-styles data-track-region="home-styles">
   <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
     <div>
       <p class="mb-2 font-mono text-[10px] tracking-[.2em] text-ink-3">A FIELD GUIDE TO VISUAL LANGUAGES</p>
       <h2 class="font-serif text-2xl font-semibold md:text-3xl">{locale === 'zh' ? '先看风格' : 'Start with a style'}</h2>
-      <p class="mt-1 text-sm text-ink-3">{locale === 'zh' ? `从 ${styleSpecs.length} 种视觉语言中精选 10 种，先看画面，再点开试交互。` : `10 studies from ${styleSpecs.length} visual languages. See the composition, then open the interactive demo.`}</p>
+      <p class="mt-1 text-sm text-ink-3">{locale === 'zh' ? `从 ${styleSpecs.length} 种视觉语言中精选 6 种代表作，先看画面，再点开试交互。` : `6 curated studies from ${styleSpecs.length} visual languages. See the composition, then open the interactive demo.`}</p>
     </div>
-    <a href={localePath('/styles', locale)} class="text-sm text-accent hover:underline">{t('viewAll', locale)} →</a>
+    <a href={localePath('/styles', locale)} class="group text-sm font-medium text-accent hover:underline">{locale === 'zh' ? `浏览全部 ${styleSpecs.length} 种风格` : `Browse all ${styleSpecs.length} styles`} <span class="arrow-shift" aria-hidden="true">→</span></a>
   </div>
-  <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-    {styleSpecs.slice(0, 10).map((spec) => (
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    {styleSpecs.slice(0, 6).map((spec, idx) => (
       <a
         href={localePath(`/styles/${spec.slug}`, locale)}
         class="home-style-card group transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         title={`${spec.nameZh} ${spec.nameEn}`}
         aria-label={locale === 'zh' ? `查看${spec.nameZh}的风格与交互` : `Explore ${spec.nameEn}: visual style and interactions`}
       >
+<<<<<<< HEAD
         <StyleThumb spec={spec} locale={locale} cardLayout="home" />
         <p class="mt-2.5 flex items-baseline justify-between px-0.5">
           <span class="font-serif text-lg font-semibold transition-colors group-hover:text-accent">{locale === 'zh' ? spec.nameZh : spec.nameEn}</span>
           <span class="text-sm text-ink-3">{locale === 'zh' ? spec.nameEn : spec.nameZh}</span>
+=======
+        <StyleThumb spec={spec} locale={locale} />
+        <p class="mt-2.5 flex items-baseline justify-between gap-3 px-0.5">
+          <span class="flex items-baseline gap-2.5">
+            <span class="tabular-nums font-mono text-[10px] text-accent">0{idx + 1}</span>
+            <span class="font-serif text-lg font-semibold transition-colors group-hover:text-accent">{locale === 'zh' ? spec.nameZh : spec.nameEn}</span>
+          </span>
+          <span class="text-xs text-ink-3">{locale === 'zh' ? spec.nameEn : spec.nameZh} <span class="arrow-shift" aria-hidden="true">↗</span></span>
+>>>>>>> a15b448 (feat(ui): elevate editorial visual polish, live hero specimens, taxonomy icons and mobile explore bar)
         </p>
       </a>
     ))}
   </div>
-</section>
-
-<section class="pb-16">
-  <div class="mb-5 flex flex-wrap items-end justify-between gap-3"><div><p class="mb-2 font-mono text-[10px] tracking-[.18em] text-accent">FRESH IN THE ATLAS</p><h2 class="font-serif text-2xl font-semibold">{locale === 'zh' ? '让界面更完整的六个组件' : 'Six more pieces of a complete interface'}</h2></div><a href={localePath('/components',locale)} class="text-sm text-accent">{t('viewAll',locale)} →</a></div>
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">{all.flatMap(g=>g.concepts).filter(c=>['combobox','stepper','file-upload','rating','segmented-control','timeline'].includes(c.id)).map(c=><ConceptCard concept={c} locale={locale} />)}</div>
 </section>
 
 <section class="pb-16">
   <div class="mb-6 flex items-baseline justify-between">
-    <h2 class="font-serif text-2xl font-semibold md:text-3xl">{t('exploreByType', locale)}</h2>
+    <div>
+      <p class="mb-2 font-mono text-[10px] tracking-[.2em] text-ink-3">INDEX BY TAXONOMY</p>
+      <h2 class="font-serif text-2xl font-semibold md:text-3xl">{t('exploreByType', locale)}</h2>
+    </div>
   </div>
-  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+  <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
     {all.map(({ type, concepts }) => (
       <a
         href={localePath(`/${type}`, locale)}
-        class="group rounded-lg border border-line bg-raised p-4 transition-all hover:-translate-y-0.5 hover:border-accent"
+        class="group flex flex-col rounded-xl border border-line bg-raised p-4 transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-sm"
       >
+        <span class="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-code-bg text-ink-2 transition-colors group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent" aria-hidden="true">
+          {type === 'components' && <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="4" rx="1.5"/><rect x="2" y="9.5" width="5.5" height="3.5" rx="1"/><rect x="9.5" y="9.5" width="4.5" height="3.5" rx="1"/></svg>}
+          {type === 'pages' && <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M6 2.5v11M6 7.5h8"/></svg>}
+          {type === 'styles' && <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6.2" cy="8" r="4"/><circle cx="9.8" cy="8" r="4"/></svg>}
+          {type === 'motion' && <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 12C5 12 6 4 8.5 4c2 0 2.5 5 5 5" stroke-linecap="round"/><circle cx="13.5" cy="9" r="1.3" fill="currentColor"/></svg>}
+          {type === 'patterns' && <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="9" width="4.5" height="4.5" rx="1"/><path d="M6.5 4.75h3v4.25" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+          {type === 'foundation' && <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 4h11M2.5 8h11M2.5 12h11M6 2.5v11M10 2.5v11" stroke-linecap="round"/></svg>}
+          {type === 'a11y' && <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="4" r="1.5"/><path d="M3.5 6.8h9M8 7v3.2m0 0-2 3.3m2-3.3 2 3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+        </span>
         <p class="font-serif text-lg font-semibold group-hover:text-accent">{TYPE_LABELS[type][locale]}</p>
-        <p class="text-xs text-ink-3">
-          {concepts.length} {t('entriesCount', locale)}
+        <p class="mt-1 text-xs leading-relaxed text-ink-3">{TYPE_BLURBS[type]?.[locale] ?? ''}</p>
+        <p class="tabular-nums mt-auto pt-3 font-mono text-[11px] text-ink-3">
+          {concepts.length} {t('entriesCount', locale)} <span class="arrow-shift" aria-hidden="true">↗</span>
         </p>
       </a>
     ))}
   </div>
+</section>
+
+<section class="pb-16">
+  <div class="mb-5 flex flex-wrap items-end justify-between gap-3"><div><p class="mb-2 font-mono text-[10px] tracking-[.18em] text-accent">FRESH IN THE ATLAS</p><h2 class="font-serif text-2xl font-semibold">{locale === 'zh' ? '让界面更完整的六个组件' : 'Six more pieces of a complete interface'}</h2></div><a href={localePath('/components',locale)} class="text-sm text-accent hover:underline">{t('viewAll',locale)} →</a></div>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">{all.flatMap(g=>g.concepts).filter(c=>['combobox','stepper','file-upload','rating','segmented-control','timeline'].includes(c.id)).map(c=><ConceptCard concept={c} locale={locale} />)}</div>
 </section>
 
 <section class="pb-16">
@@ -178,16 +244,23 @@ const allIds: Array<{ type: string; id: string }> = all.flatMap((g) =>
 )}
 
 <section class="pb-20">
-  <button
-    id="random-btn"
-    data-track-label="random-explore"
-    type="button"
-    data-entries={JSON.stringify(allIds)}
-    data-locale={locale}
-    class="rounded-full border border-line px-5 py-2 text-sm text-ink-2 transition-colors hover:border-accent hover:text-accent"
-  >
-    🎲 {t('random', locale)}
-  </button>
+  <div class="home-random-banner">
+    <div>
+      <p class="tabular-nums font-mono text-[10px] tracking-[.2em] text-accent">SERENDIPITY · {total} SPECIMENS</p>
+      <h2 class="mt-1.5 font-serif text-xl font-semibold md:text-2xl">{locale === 'zh' ? '不知道先看哪一页？随手翻开一份标本' : 'Not sure where to start? Flip to a random page'}</h2>
+      <p class="mt-1 text-sm text-ink-2">{locale === 'zh' ? '在全部组件、布局、风格、动效与范式中随机打开一条图谱词条。' : 'Jump straight into a random component, layout, style, motion or pattern entry.'}</p>
+    </div>
+    <button
+      id="random-btn"
+      data-track-label="random-explore"
+      type="button"
+      data-entries={JSON.stringify(allIds)}
+      data-locale={locale}
+      class="shrink-0 rounded-full border border-accent bg-accent px-6 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+    >
+      🎲 {t('random', locale)} →
+    </button>
+  </div>
 </section>
 
 <script>
@@ -203,4 +276,28 @@ const allIds: Array<{ type: string; id: string }> = all.flatMap((g) =>
     trackNavigation(destination, 'random-explore');
     window.location.href = withBase(destination);
   });
+  const miniRoot = document.querySelector('[data-hero-mini-tabs]');
+  if (miniRoot) {
+    const tabs = Array.from(miniRoot.querySelectorAll<HTMLButtonElement>('[data-mini-tab]'));
+    const title = miniRoot.querySelector('[data-mini-panel-title]');
+    const sub = miniRoot.querySelector('[data-mini-panel-sub]');
+    const zh = document.documentElement.lang.startsWith('zh');
+    const copy = zh
+      ? [
+          ['细节，可以亲手体验。', '点击切换视图，观察反馈节奏'],
+          ['状态切换，即时响应。', '每个词条都能直接动手试'],
+        ]
+      : [
+          ['Details you can feel.', 'Switch views to feel the rhythm'],
+          ['Live state, zero guesswork.', 'Every entry has a real interactive demo'],
+        ];
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.dataset.miniTab || '0');
+        tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === idx)));
+        if (title) title.textContent = copy[idx][0];
+        if (sub) sub.textContent = copy[idx][1];
+      });
+    });
+  }
 </script>

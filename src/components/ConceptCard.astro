@@ -26,22 +26,26 @@ const Demo = !Astro.slots.has('thumbnail') && concept.data.demo ? demos[concept.
       <div class="pointer-events-none select-none origin-top-left w-[160%] scale-[.625]">
         <Demo mode="default" locale={locale} />
       </div>
-      <div class="absolute inset-0 bg-gradient-to-t from-transparent to-transparent transition-colors group-hover:bg-accent/5"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-raised via-raised/45 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-0 bg-accent/0 transition-colors duration-200 group-hover:bg-accent/[0.03]"></div>
     </div>
   )}
   <div class="flex flex-1 flex-col gap-1.5 p-4">
     <div class="flex items-baseline justify-between gap-3">
-      <span class="font-serif text-base font-semibold">{concept.data.name[locale]}</span>
-      <span class="text-xs text-ink-3">{concept.data.name[locale === 'zh' ? 'en' : 'zh']}</span>
+      <span class="font-serif text-base font-semibold transition-colors group-hover:text-accent">{concept.data.name[locale]}</span>
+      <span class="shrink-0 text-xs text-ink-3">{concept.data.name[locale === 'zh' ? 'en' : 'zh']}</span>
     </div>
-    <p class="line-clamp-2 text-sm text-ink-2">{concept.data.description[locale]}</p>
-    <span class="mt-auto flex items-center justify-between gap-2 pt-1 text-[11px] uppercase tracking-wider text-ink-3">
+    <p class="line-clamp-2 text-sm leading-relaxed text-ink-2">{concept.data.description[locale]}</p>
+    <span class="mt-auto flex items-center justify-between gap-2 pt-2 text-[11px] uppercase tracking-wider text-ink-3">
       <span class="transition-colors group-hover:text-accent">{TYPE_LABELS[concept.conceptType][locale]}</span>
-      {relation && (
-        <span class="rounded-full border border-line px-1.5 py-0.5 text-[10px] normal-case tracking-normal">
-          {RELATION_LABELS[relation][locale]}
-        </span>
-      )}
+      <span class="flex items-center gap-1.5">
+        {relation && (
+          <span class="rounded-full border border-line px-1.5 py-0.5 text-[10px] normal-case tracking-normal">
+            {RELATION_LABELS[relation][locale]}
+          </span>
+        )}
+        <span class="arrow-shift text-xs text-ink-3 group-hover:text-accent" aria-hidden="true">↗</span>
+      </span>
     </span>
   </div>
 </a>
