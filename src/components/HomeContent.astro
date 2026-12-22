@@ -69,17 +69,11 @@ const TYPE_BLURBS: Record<string, { zh: string; en: string }> = {
     <h1 class="font-serif text-4xl font-semibold leading-[1.2] tracking-tight md:text-5xl">{locale === 'zh' ? '看见好设计，' : 'Discover the design.'}<br/><span class="text-accent">{locale === 'zh' ? '也看懂好设计。' : 'Understand the details.'}</span></h1>
     <p class="mt-5 max-w-lg text-sm leading-7 text-ink-2">{locale === 'zh' ? '从「这个叫什么」到「我也能实现」。探索视觉风格，亲手试用组件，把灵感变成下一次创作。' : 'From “what is that called?” to “I can build that.” Explore visual styles, try real components and turn inspiration into your next creation.'}</p>
     <HeroSearch client:load locale={locale} />
-<<<<<<< HEAD
     {featuredTask && <a href={localePath(`/tasks/${featuredTask.id}`, locale)} class="mt-4 inline-block rounded text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
       {featuredTask.title[locale]} <span aria-hidden="true">→</span>
     </a>}
-    <div class="mt-6 flex flex-wrap gap-2">{[['/components', '探索组件', 'Explore components'], ['/styles', '寻找风格', 'Find a style'], ['/gallery', '浏览参考图', 'Visual references'], ['/motion/buttons', '40 种按钮动效', '40 button effects']].map(([path,zh,en]) => <a href={localePath(path,locale)} class="rounded-full border border-line bg-raised px-4 py-2 text-xs transition-colors hover:border-accent hover:text-accent">{locale === 'zh' ? zh : en} ↗</a>)}</div>
-    <p class="mt-6 font-mono text-[11px] text-ink-3" data-testid="stats">{total} {t('entriesCount', locale)} · {all.length} {locale === 'zh' ? '大类型' : 'types'} · 中 / EN</p>
-=======
-    <p class="mt-3 text-xs text-ink-3">{t('searchHint', locale)}</p>
     <div class="mt-6 flex flex-wrap gap-2">{[['/components', '探索组件', 'Explore components'], ['/styles', '寻找风格', 'Find a style'], ['/gallery', '浏览参考图', 'Visual references'], ['/motion/buttons', '40 种按钮动效', '40 button effects']].map(([path,zh,en]) => <a href={localePath(path,locale)} class="group rounded-full border border-line bg-raised px-4 py-2 text-xs transition-colors hover:border-accent hover:text-accent">{locale === 'zh' ? zh : en} <span class="arrow-shift" aria-hidden="true">↗</span></a>)}</div>
     <p class="tabular-nums mt-6 font-mono text-[11px] text-ink-3" data-testid="stats">{total} {t('entriesCount', locale)} · {all.length} {locale === 'zh' ? '大类型' : 'types'} · 中 / EN</p>
->>>>>>> a15b448 (feat(ui): elevate editorial visual polish, live hero specimens, taxonomy icons and mobile explore bar)
   </div>
   <div class="home-specimens" role="group" aria-label={locale === 'zh' ? '设计标本' : 'Design specimens'}>
     <a href={localePath('/styles/organic', locale)} class="home-organic group">
@@ -98,7 +92,7 @@ const TYPE_BLURBS: Record<string, { zh: string; en: string }> = {
       </svg>
       <span class="mt-6 block text-xs font-medium">{locale === 'zh' ? '有机自然 · 探索风格' : 'Organic · Explore the style'} <span class="arrow-shift" aria-hidden="true">↗</span></span>
     </a>
-    <div class="home-mini" data-hero-mini-tabs>
+    <div class="home-mini cursor-pointer" data-hero-mini-tabs>
       <span class="font-mono text-[9px] tracking-[.16em] text-ink-3">02 / COMPONENTS</span>
       <div class="my-4 flex gap-1 rounded-lg bg-code-bg p-1 text-[10px]" role="tablist" aria-label={locale === 'zh' ? '交互标本预览' : 'Interactive specimen preview'}>
         <button type="button" role="tab" aria-selected="true" data-mini-tab="0" class="home-mini-tab flex-1 rounded-md px-2.5 py-1.5 text-ink-3">{locale === 'zh' ? '概览' : 'Overview'}</button>
@@ -126,38 +120,31 @@ const TYPE_BLURBS: Record<string, { zh: string; en: string }> = {
   <div class="home-task-grid">{TASK_GUIDES.map((guide, index) => <a class="home-task-card" href={localePath(`/tasks/${guide.id}`, locale)}><span class="task-number">0{index + 1} / START HERE</span><strong>{guide.title[locale]}</strong><p>{guide.intro[locale]}</p><span>{locale === 'zh' ? '打开精选路径' : 'Open the curated path'} →</span></a>)}</div>
 </section>
 
-<!-- 风格 = 首页主视觉（精选 6 种高反差风格，保持阅读节奏） -->
+<!-- 风格 = 首页主视觉（精选 10 种高反差风格，保持阅读节奏） -->
 <section class="pb-16" data-home-styles data-track-region="home-styles">
   <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
     <div>
       <p class="mb-2 font-mono text-[10px] tracking-[.2em] text-ink-3">A FIELD GUIDE TO VISUAL LANGUAGES</p>
       <h2 class="font-serif text-2xl font-semibold md:text-3xl">{locale === 'zh' ? '先看风格' : 'Start with a style'}</h2>
-      <p class="mt-1 text-sm text-ink-3">{locale === 'zh' ? `从 ${styleSpecs.length} 种视觉语言中精选 6 种代表作，先看画面，再点开试交互。` : `6 curated studies from ${styleSpecs.length} visual languages. See the composition, then open the interactive demo.`}</p>
+      <p class="mt-1 text-sm text-ink-3">{locale === 'zh' ? `从 ${styleSpecs.length} 种视觉语言中精选 10 种代表作，先看画面，再点开试交互。` : `10 curated studies from ${styleSpecs.length} visual languages. See the composition, then open the interactive demo.`}</p>
     </div>
     <a href={localePath('/styles', locale)} class="group text-sm font-medium text-accent hover:underline">{locale === 'zh' ? `浏览全部 ${styleSpecs.length} 种风格` : `Browse all ${styleSpecs.length} styles`} <span class="arrow-shift" aria-hidden="true">→</span></a>
   </div>
   <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-    {styleSpecs.slice(0, 6).map((spec, idx) => (
+    {styleSpecs.slice(0, 10).map((spec, idx) => (
       <a
         href={localePath(`/styles/${spec.slug}`, locale)}
         class="home-style-card group transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         title={`${spec.nameZh} ${spec.nameEn}`}
         aria-label={locale === 'zh' ? `查看${spec.nameZh}的风格与交互` : `Explore ${spec.nameEn}: visual style and interactions`}
       >
-<<<<<<< HEAD
         <StyleThumb spec={spec} locale={locale} cardLayout="home" />
-        <p class="mt-2.5 flex items-baseline justify-between px-0.5">
-          <span class="font-serif text-lg font-semibold transition-colors group-hover:text-accent">{locale === 'zh' ? spec.nameZh : spec.nameEn}</span>
-          <span class="text-sm text-ink-3">{locale === 'zh' ? spec.nameEn : spec.nameZh}</span>
-=======
-        <StyleThumb spec={spec} locale={locale} />
         <p class="mt-2.5 flex items-baseline justify-between gap-3 px-0.5">
           <span class="flex items-baseline gap-2.5">
-            <span class="tabular-nums font-mono text-[10px] text-accent">0{idx + 1}</span>
+            <span class="tabular-nums font-mono text-[10px] text-accent">{String(idx + 1).padStart(2, '0')}</span>
             <span class="font-serif text-lg font-semibold transition-colors group-hover:text-accent">{locale === 'zh' ? spec.nameZh : spec.nameEn}</span>
           </span>
           <span class="text-xs text-ink-3">{locale === 'zh' ? spec.nameEn : spec.nameZh} <span class="arrow-shift" aria-hidden="true">↗</span></span>
->>>>>>> a15b448 (feat(ui): elevate editorial visual polish, live hero specimens, taxonomy icons and mobile explore bar)
         </p>
       </a>
     ))}
@@ -298,6 +285,11 @@ const TYPE_BLURBS: Record<string, { zh: string; en: string }> = {
         if (title) title.textContent = copy[idx][0];
         if (sub) sub.textContent = copy[idx][1];
       });
+    });
+    miniRoot.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('button, a')) return;
+      const link = miniRoot.querySelector<HTMLAnchorElement>('a[href]');
+      link?.click();
     });
   }
 </script>

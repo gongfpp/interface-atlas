@@ -18,7 +18,7 @@ export function EdgeAwareMenu({locale}: DemoProps) {
 export function ResponsiveOverflow({locale}: DemoProps) {
  const m=useMenu();const [requested,setRequested]=useState(400);const [available,setAvailable]=useState(400);const [selected,setSelected]=useState('');const bar=useRef<HTMLDivElement>(null);
  const labels=locale==='zh'?['文件','编辑','视图','排列','导出','分享']:['File','Edit','View','Arrange','Export','Share'];
- useEffect(()=>{const el=bar.current;if(!el)return;const observer=new ResizeObserver(()=>setAvailable(el.clientWidth));observer.observe(el);return()=>observer.disconnect();},[]);
+ useEffect(()=>{const el=bar.current;if(!el)return;setAvailable(el.clientWidth);const observer=new ResizeObserver(()=>setAvailable(el.clientWidth));observer.observe(el);return()=>observer.disconnect();},[]);
  const count=available>=546?6:Math.max(1,Math.floor((available-64)/92));const hidden=labels.slice(count);
  return <MenuRoot menu={m} className="mc-wide"><label className="mc-width-control">{w(locale,'工具栏宽度','Toolbar width')}<input type="range" min="180" max="560" value={requested} aria-label={w(locale,'工具栏宽度','Toolbar width')} onChange={e=>setRequested(Number(e.target.value))}/></label><div ref={bar} className="mc-toolbar" style={{width:requested}}>{labels.slice(0,count).map(s=><button data-action={s} key={s} onClick={()=>setSelected(s)}>{s}</button>)}{hidden.length>0&&<MenuTrigger menu={m} aria-label={w(locale,'更多操作','More actions')}>•••</MenuTrigger>}</div>{hidden.length>0&&<MenuPanel menu={m} label={w(locale,'溢出操作','Overflow actions')}>{hidden.map(s=><Item key={s} data-action={s} onClick={()=>{setSelected(s);m.close();}}>{s}</Item>)}</MenuPanel>}{selected&&<output className="mc-result">{selected}</output>}</MenuRoot>;
 }

@@ -248,7 +248,7 @@ export default function SolutionLab(props: Props) {
           </div>
           <div className="flex flex-wrap gap-1">
             <button
-              className="demo-tool hidden md:inline-flex"
+              className="demo-tool"
               aria-pressed={narrow}
               data-track-label="solution-width-toggle"
               onClick={() => setNarrow(!narrow)}
@@ -256,22 +256,13 @@ export default function SolutionLab(props: Props) {
               {zh ? "窄容器" : "Narrow container"}
             </button>
             <button
-              className="demo-tool hidden md:inline-flex"
+              className="demo-tool"
               aria-expanded={device}
               data-track-label="solution-device-toggle"
               onClick={() => setDevice(!device)}
             >
               {zh ? "设备视口" : "Device viewport"}
             </button>
-            <a
-              className="demo-tool md:hidden"
-              href={previewURL}
-              target="_blank"
-              rel="noreferrer"
-              data-track-label="solution-mobile-preview"
-            >
-              {zh ? "独立预览 ↗" : "Preview ↗"}
-            </a>
             <button
               className="demo-tool"
               data-track-label="solution-reset"
